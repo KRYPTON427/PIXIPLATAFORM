@@ -1,0 +1,22 @@
+.contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 22px 28px 32px;
+}
+
+.titulo {
+  margin: 0 0 14px;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--noche);
+}
+
+@media (max-width: 640px) {
+  .contenido {
+    padding: 18px 16px 28px;
+  }
+}

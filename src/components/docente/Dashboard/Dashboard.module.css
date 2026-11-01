@@ -1,0 +1,450 @@
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: 18px;
+  padding: 18px 24px 28px;
+  align-items: start;
+}
+
+.izquierda,
+.derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.tarjeta {
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.05);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+a.pareja:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1.5px rgba(134, 82, 253, 0.45);
+}
+
+.seccionCab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--noche);
+}
+
+.enlace {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.enlace:hover {
+  color: var(--noche);
+}
+
+/* Retos de la clase */
+.retos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reto {
+  display: block;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.05);
+  transition: transform 0.15s;
+}
+
+.reto:hover {
+  transform: translateY(-2px);
+}
+
+.retoCab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.retoIcono {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.retoIcono img {
+  height: 26px;
+  width: auto;
+}
+
+.retoCab b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--noche);
+}
+
+.retoCab small {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.retoDatos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.retoDatos span {
+  display: block;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.retoDatos b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+/* Gráfico de actividad */
+.grafNota {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.grafico {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  height: 180px;
+}
+
+.grafEje {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.grafBarras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+.grafCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.grafPista {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.grafBarra {
+  width: 10px;
+  border-radius: 999px;
+  background: var(--noche);
+  transition: height 0.4s ease;
+}
+
+.grafBarraHoy {
+  background: var(--lima);
+  box-shadow: 0 0 0 1px var(--lima-o) inset;
+}
+
+.grafGlobo {
+  position: absolute;
+  bottom: calc(100% - 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--noche);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.grafDia {
+  font-size: 11px;
+  color: var(--gris);
+}
+
+/* Parejas */
+.parejas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pareja {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 84px 84px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.05);
+}
+
+.parejaNombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.parejaNombre b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.parejaNombre small,
+.parejaReto span {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.parejaReto b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.inicial {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--lila-c);
+  color: var(--morado-2);
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Tarjeta oscura */
+.promo {
+  position: relative;
+  min-height: 170px;
+  padding: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--noche);
+}
+
+.promo h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 62%;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.promo p {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 14px;
+  max-width: 60%;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #B9B3CC;
+}
+
+.promoBoton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.promoImagen {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 92px;
+  height: auto;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.4));
+}
+
+/* Alertas */
+.alertas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.05);
+}
+
+.alerta b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.alerta small {
+  font-size: 11.5px;
+  color: var(--gris);
+}
+
+.alerta > :last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 1180px) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .derecha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .retos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pareja {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .parejaReto {
+    display: none;
+  }
+
+  .rejilla {
+    padding: 14px 12px 24px;
+  }
+}
+
+/* Tarjetas de reto que se pueden elegir: la elegida queda oscura y con etiqueta */
+.retoBoton {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.retoBoton:hover {
+  box-shadow: 0 0 0 1.5px rgba(134, 82, 253, 0.45);
+}
+
+.retoActivo,
+.retoActivo:hover {
+  background: var(--noche);
+  box-shadow: 0 16px 30px -18px rgba(14, 10, 24, 0.7);
+  transform: translateY(-2px);
+}
+
+.retoActivo .retoCab b,
+.retoActivo .retoDatos b {
+  color: #fff;
+}
+
+.retoActivo .retoCab small,
+.retoActivo .retoDatos span {
+  color: #BFB9D0;
+}
+
+.retoMarca {
+  position: absolute;
+  top: -9px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.notasEntrada {
+  animation: notasEntrada 0.35s ease-out;
+}
+
+@keyframes notasEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notasEntrada {
+    animation: none;
+  }
+}

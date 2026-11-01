@@ -1,0 +1,53 @@
+/* Orbes difusos de fondo */
+.orbe {
+  position: absolute;
+  left: 34%;
+  top: -90px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFC68A 0%, #FFB067 45%, rgba(255, 176, 103, 0) 70%);
+  filter: blur(8px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.orbeLila {
+  left: auto;
+  right: 8%;
+  top: 320px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(170, 134, 249, 0.55), rgba(170, 134, 249, 0) 70%);
+}
+
+/* Destellos que parpadean */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brilla {
+  animation: brillo 3.2s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brilla {
+    animation: none !important;
+    opacity: 1;
+  }
+}

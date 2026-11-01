@@ -1,0 +1,129 @@
+.precarga {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 26px;
+  background: #fff;
+  transition: opacity 0.45s ease, visibility 0.45s;
+}
+
+.precarga[data-saliendo] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.codigo {
+  position: relative;
+  margin: 0;
+  min-width: 220px;
+  padding: 16px 20px 16px 14px;
+  border-radius: 16px;
+  background: var(--noche);
+  font-family: var(--font-pixi-mono), monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #E9E5F5;
+  box-shadow: 0 30px 60px -30px rgba(14, 10, 24, 0.55);
+}
+
+.linea {
+  display: block;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: escribir 0.3s steps(14, end) forwards;
+}
+
+.num {
+  display: inline-block;
+  width: 2.5ch;
+  margin-right: 1ch;
+  color: #6F6888;
+  text-align: right;
+}
+
+.deco { color: #F5C542; }
+.clave { color: #B794FF; }
+.funcion { color: var(--lima); }
+.texto { color: #FF9C8A; }
+.normal { color: #E9E5F5; }
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  margin-left: 3.5ch;
+  vertical-align: -3px;
+  background: var(--lima);
+  animation: parpadeo 0.9s steps(1) infinite;
+}
+
+
+@keyframes escribir {
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .linea {
+    animation-duration: 0.01s;
+  }
+
+  .cursor {
+    animation: none;
+  }
+}
+
+/* Botón Run: aparece al terminar de escribir y se hunde al pulsarse */
+.run {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: aparecer 0.25s ease 0.65s forwards;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--lima-o);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.run[data-pulsado] .boton {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--lima-o);
+}
+
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}

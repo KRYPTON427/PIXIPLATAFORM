@@ -1,0 +1,22 @@
+.hoja {
+  position: relative;
+  background: var(--perla);
+  overflow-x: clip;
+  line-height: normal;
+}
+
+.hoja a:focus-visible,
+.hoja button:focus-visible {
+  outline: 3px solid var(--morado);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.primera {
+  position: relative;
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo-holo);
+}

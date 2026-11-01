@@ -1,0 +1,93 @@
+/*
+ * Marca «Pixi Code».
+ * Pixi: las dos «i» llevan un píxel en vez de punto (gráficos, videojuegos).
+ * Code: la misma familia en peso medio, con el cursor de un editor de código.
+ */
+.logo {
+  --tam: 26px;
+  --tinta: var(--noche);
+  --pixel: var(--morado);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--tinta);
+}
+
+.claro {
+  --tinta: #fff;
+  --pixel: var(--lima);
+}
+
+.sm {
+  --tam: 20px;
+  gap: 8px;
+}
+
+.palabras {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-size: var(--tam);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pixi {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* La «i»: un palo del alto de la x y un píxel encima */
+.i {
+  position: relative;
+  display: inline-block;
+  width: 0.16em;
+  height: 0.5em;
+  margin: 0 0.07em;
+  background: currentColor;
+  border-radius: 0.03em;
+}
+
+.i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  width: 0.16em;
+  height: 0.16em;
+  background: var(--pixel);
+}
+
+.code {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Cursor de edición, como en un editor de código */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.14em;
+  margin-left: 0.12em;
+  background: var(--pixel);
+  animation: parpadeo 1.2s steps(2, start) infinite;
+}
+
+@keyframes parpadeo {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

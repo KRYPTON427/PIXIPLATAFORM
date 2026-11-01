@@ -1,0 +1,68 @@
+.cab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.7));
+  border-bottom: 1px solid #ECEBF1;
+}
+
+.nube svg {
+  width: 30px;
+  height: 30px;
+}
+
+.nube {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: radial-gradient(circle at 35% 30%, #fff, #E8F2FF);
+  box-shadow:
+    0 8px 16px -8px rgba(77, 165, 254, 0.6),
+    0 0 0 1px rgba(14, 10, 24, 0.05);
+}
+
+.prog {
+  min-width: 0;
+}
+
+.prog b {
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.conteo {
+  margin-left: 18px;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.barra {
+  margin-top: 9px;
+  width: min(270px, 100%);
+  height: 7px;
+  background: var(--lila-c);
+}
+
+.barra > * {
+  background: linear-gradient(90deg, var(--morado-2), var(--morado));
+  box-shadow: 0 0 12px rgba(134, 82, 253, 0.6);
+}
+
+@media (max-width: 640px) {
+  .cab {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+
+  .conteo {
+    display: block;
+    margin: 4px 0 0;
+  }
+}

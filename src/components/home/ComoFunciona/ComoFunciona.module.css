@@ -1,0 +1,325 @@
+.seccion {
+  position: relative;
+  z-index: 2;
+  padding: 80px clamp(16px, 4vw, 64px) 72px;
+  background: #F7F7FA;
+  text-align: center;
+  overflow: hidden;
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--noche);
+}
+
+.resalte {
+  color: var(--morado);
+}
+
+.sub {
+  margin: 12px auto 0;
+  font-size: 16px;
+  color: #3A3746;
+}
+
+.filas {
+  display: grid;
+  gap: 64px;
+  max-width: 1080px;
+  margin: 56px auto 0;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  text-align: left;
+}
+
+.invertida .visual {
+  order: 2;
+}
+
+.texto h3 {
+  margin: 12px 0 0;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--noche);
+}
+
+.texto p {
+  margin: 10px 0 0;
+  max-width: 42ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3A3746;
+}
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lima);
+  color: var(--noche);
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--morado-2);
+}
+
+.enlace svg {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.15s;
+}
+
+.enlace:hover svg {
+  transform: translateX(3px);
+}
+
+/* Vista: ventana de la plataforma sobre fondo holográfico */
+.visual {
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--fondo-holo);
+}
+
+.ventana {
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px -36px rgba(14, 10, 24, 0.45),
+    0 0 0 1px rgba(14, 10, 24, 0.06);
+}
+
+.barra {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #F1F0F4;
+}
+
+.barra i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D9D6E2;
+}
+
+.pantalla {
+  padding: 18px;
+  min-height: 250px;
+}
+
+/* Plan */
+.pixi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--lila-c);
+}
+
+.pixi img {
+  height: 30px;
+  width: auto;
+  flex: none;
+}
+
+.pixi p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #2E2A3B;
+}
+
+.pixi b {
+  color: var(--morado-2);
+}
+
+.preguntas {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.preguntas li {
+  display: flex;
+  gap: 10px;
+}
+
+.preguntas li > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--noche);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.preguntas b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--noche);
+}
+
+.preguntas p {
+  margin: 4px 0 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--perla);
+  font-size: 13px;
+  color: #3A3746;
+}
+
+/* Bloques */
+.bloques {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.globo {
+  align-self: stretch;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--noche);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Bloques y Python lado a lado */
+.traduccion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.pythonVista {
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.08);
+}
+
+/* Docente */
+.docente ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.docenteTitulo {
+  margin: 0;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.docente li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--perla);
+}
+
+.inicial {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--lila-c);
+  color: var(--morado-2);
+  font-weight: 700;
+}
+
+.docenteNombre b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--noche);
+}
+
+.docenteNombre small {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.barraAvance {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lila-c);
+  overflow: hidden;
+}
+
+.barraAvance i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--morado);
+}
+
+.codigo {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--noche);
+  color: #CFC9DE;
+  font-size: 13px;
+}
+
+.codigo b {
+  margin-left: 6px;
+  font-family: var(--font-pixi-mono), monospace;
+  letter-spacing: 0.15em;
+  color: var(--lima);
+}
+
+@media (max-width: 860px) {
+  .fila {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .invertida .visual {
+    order: 0;
+  }
+
+  .traduccion {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}

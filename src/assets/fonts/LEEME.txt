@@ -1,0 +1,8 @@
+Fuentes de la plataforma Pixi Code (alojadas en el propio sitio, cargadas con next/font/local).
+
+- Satoshi-Variable.woff2      Texto e interfaz. Indian Type Foundry, vía Fontshare. Licencia: ITF Free Font License.
+- ClashDisplay-Variable.woff2 Títulos y marca. Indian Type Foundry, vía Fontshare. Licencia: ITF Free Font License.
+- JetBrainsMono-Variable.woff2 Código y bloques. JetBrains, vía Fontshare. Licencia: SIL Open Font License 1.1.
+
+Origen: https://www.fontshare.com/ (descargadas el 2026-10-14 con la API de Fontshare).
+Las fuentes de Fontshare son gratuitas para uso personal y comercial; no se pueden revender ni redistribuir como fuentes.

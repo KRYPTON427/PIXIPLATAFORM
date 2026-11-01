@@ -1,0 +1,104 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px clamp(16px, 3vw, 40px);
+}
+
+.tarjeta,
+.banner,
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.06);
+}
+
+.banner {
+  background: #F6F4FA;
+}
+
+.rejilla3,
+.rejilla2,
+.docente {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rejilla2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.docente {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 12px;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.docente > .columna {
+  gap: 16px;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.acceso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100svh;
+  background: #fff;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  width: min(420px, 100%);
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.ilustracion {
+  height: auto;
+  margin: 16px;
+  border-radius: 28px;
+}
+
+@media (max-width: 900px) {
+  .rejilla3,
+  .rejilla2,
+  .docente,
+  .acceso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ilustracion {
+    display: none;
+  }
+}

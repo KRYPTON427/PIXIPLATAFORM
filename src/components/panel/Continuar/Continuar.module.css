@@ -1,0 +1,87 @@
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  color: #fff;
+  background: var(--noche);
+  box-shadow: 0 20px 40px -28px rgba(14, 10, 24, 0.8);
+}
+
+.mascota {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mascota img {
+  height: 50px;
+  width: auto;
+}
+
+.texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.antes {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lima);
+}
+
+.titulo {
+  margin: 2px 0 0;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.paso {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #CFC9DE;
+}
+
+.pasos {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.marca {
+  width: 36px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.listo {
+  background: var(--lima);
+}
+
+.enCurso {
+  background: var(--lila);
+}
+
+.boton {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .tarjeta {
+    flex-wrap: wrap;
+  }
+
+  .boton {
+    width: 100%;
+  }
+}

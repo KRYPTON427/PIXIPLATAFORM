@@ -1,0 +1,110 @@
+.carrusel {
+  width: 100%;
+  padding: 6px 0 10px;
+  overflow: visible;
+}
+
+.slide {
+  width: 190px;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 14px 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 10px 20px -14px rgba(14, 10, 24, 0.4),
+    0 0 0 1.5px rgba(14, 10, 24, 0.06);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 18px 28px -16px rgba(14, 10, 24, 0.45),
+    0 0 0 1.5px rgba(14, 10, 24, 0.08);
+}
+
+.actual {
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 14px 24px -14px rgba(134, 82, 253, 0.5),
+    0 0 0 2.5px var(--morado);
+}
+
+.numero {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--noche);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.actual .numero {
+  background: var(--morado);
+}
+
+.vista {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F3F2F7, #E9E8EF);
+}
+
+.vista img {
+  height: 80px;
+  width: auto;
+}
+
+.tarjeta b {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--noche);
+}
+
+.tarjeta small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.tarjeta small svg {
+  width: 11px;
+  height: 11px;
+}
+
+.listo small {
+  color: #4E7A12;
+}
+
+.actual small {
+  color: var(--morado-2);
+  font-weight: 600;
+}

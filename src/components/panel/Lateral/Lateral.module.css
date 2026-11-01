@@ -1,0 +1,618 @@
+.lateral {
+  position: relative;
+  min-width: 0;
+  height: calc(100svh / var(--escala, 1));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: #EDEAF6;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--noche) 0%, var(--noche-2) 55%, var(--noche-3) 100%);
+}
+
+.lateral::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--ruido);
+  opacity: 0.06;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.lateral::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: -20%;
+  width: 120%;
+  height: 60%;
+  background: radial-gradient(closest-side, rgba(134, 82, 253, 0.18), transparent);
+  pointer-events: none;
+}
+
+.lateral > * {
+  position: relative;
+  z-index: 1;
+}
+
+.latTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sesion {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #BFB9D0;
+}
+
+.sesion b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sesion a {
+  color: var(--lima);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.latTop h1 {
+  margin: 0;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.circulo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  color: #EDEAF6;
+}
+
+.circulo svg {
+  width: 13px;
+  height: 13px;
+}
+
+.buscar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -14px 14px;
+  padding: 10px 14px 12px;
+  font-size: 14px;
+  color: #BFB9D0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.buscar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kbd {
+  margin-left: auto;
+  background: #2C243B;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #DCD6EA;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.navOn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(180deg, #9366FF, var(--morado));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 14px 28px -12px rgba(134, 82, 253, 0.8);
+}
+
+.navOn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.chevNav {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.navOn[data-state="closed"] .chevNav {
+  transform: rotate(180deg);
+}
+
+.arbol {
+  position: relative;
+  margin: 6px 0 0 16px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arbol::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 22px;
+  width: 1.5px;
+  background: #4A4260;
+}
+
+.rama {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #CFC9DE;
+  font-size: 13.5px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.rama::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 14px;
+  height: 12px;
+  border-left: 1.5px solid #4A4260;
+  border-bottom: 1.5px solid #4A4260;
+  border-bottom-left-radius: 8px;
+  transform: translateY(-100%);
+}
+
+.rama:hover {
+  color: #fff;
+}
+
+.ramaOn {
+  background: #241C35;
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+.rama svg {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+}
+
+.num {
+  margin-left: auto;
+  background: #3A3150;
+  border-radius: 7px;
+  padding: 1px 8px;
+  font-size: 13px;
+  color: #EDEAF6;
+}
+
+.brillo {
+  height: 1px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, transparent, rgba(170, 134, 249, 0.6), transparent);
+}
+
+.tituloSec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #BFB9D0;
+  margin-bottom: 6px;
+}
+
+.tituloSec svg {
+  width: 15px;
+  height: 15px;
+}
+
+.carp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 14px;
+  color: #EDEAF6;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.carp:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.carp svg {
+  width: 16px;
+  height: 16px;
+}
+
+.carp .chev {
+  color: #9E97B3;
+}
+
+
+@media (max-width: 860px) {
+  .lateral {
+    height: auto;
+    overflow: visible;
+  }
+
+  .espacio {
+    flex-basis: 72px;
+  }
+}
+
+.espacio {
+  flex: 1;
+  min-height: 24px;
+}
+
+/* Tarjeta de Pixi abajo: actividades extra que dan puntos para el examen */
+.promo {
+  position: relative;
+  margin-top: 36px;
+  padding: 46px 16px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(134, 82, 253, 0.22), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pjCaja {
+  position: absolute;
+  left: 14px;
+  top: -40px;
+  width: 76px;
+}
+
+.pj {
+  display: block;
+  width: 76px;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+  transition: filter 0.4s, transform 0.4s;
+}
+
+/* Pixi triste: apagada, cabizbaja y con una lágrima */
+.animo_triste .pj {
+  filter: grayscale(0.65) brightness(0.85) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+  transform: rotate(-10deg) translateY(4px);
+}
+
+.lagrima {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #8EC8FF;
+  animation: lagrima 1.8s ease-in infinite;
+}
+
+/* Pixi alegre: salta y suelta chispas */
+.animo_alegre .pj {
+  animation: saltito 1.6s ease-in-out infinite;
+}
+
+.chispa {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--lima);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: chispa 1.6s ease-in-out infinite;
+}
+
+.chispa:nth-of-type(1) {
+  right: -6px;
+  top: 6px;
+}
+
+.chispa:nth-of-type(2) {
+  left: -4px;
+  top: 26px;
+  animation-delay: 0.6s;
+}
+
+@keyframes lagrima {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes saltito {
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+@keyframes chispa {
+  50% {
+    transform: scale(1.5) rotate(45deg);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lagrima,
+  .chispa,
+  .animo_alegre .pj {
+    animation: none;
+  }
+}
+
+.promoPuntos {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.promo h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.promo p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #CFC9DE;
+}
+
+.promoBoton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  margin-top: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.promoBoton:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.promoBoton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.promoNegativo {
+  background: #FFD9D2;
+  color: #B5321F;
+}
+
+/* Aviso de actividad nueva, con un punto que late */
+.promoAviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.promo p.promoAviso {
+  color: #fff;
+}
+
+.promoAviso i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-top: 6px;
+  border-radius: 50%;
+  animation: latido 1.4s ease-in-out infinite;
+}
+
+.avisoRecuperar {
+  background: rgba(255, 128, 104, 0.18);
+}
+
+.avisoRecuperar i {
+  background: #FF8068;
+}
+
+.avisoDesafio {
+  background: rgba(214, 247, 122, 0.14);
+}
+
+.avisoDesafio i {
+  background: var(--lima);
+}
+
+.promo p.promoUltima {
+  font-size: 12.5px;
+  color: #A9A2BE;
+}
+
+@keyframes latido {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promoAviso i {
+    animation: none;
+  }
+}
+
+.promo p.promoFrase {
+  margin-top: 4px;
+  font-weight: 600;
+  color: #E9E3FA;
+}
+
+/* Tarjeta sin mascota encima, como «Comparte el código» del docente */
+.promoSinMascota {
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.promoSinMascota p {
+  margin-bottom: 12px;
+}
+
+.buscador {
+  margin: 12px 0 14px;
+}
+
+/*
+ * Portátiles con escalado al 125 % o pantallas bajas: la barra se compacta para que
+ * la tarjeta de Pixi se vea completa sin hacer scroll.
+ */
+@media (max-height: 820px) {
+  .lateral {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .latTop {
+    margin-bottom: 6px;
+  }
+
+  .sesion {
+    margin-bottom: 8px;
+  }
+
+  .buscador {
+    margin: 8px 0 10px;
+  }
+
+  .brillo {
+    margin: 10px 0;
+  }
+
+  .navOn {
+    padding: 8px 12px;
+  }
+
+  .carp {
+    padding: 5px 4px;
+  }
+
+  .promo {
+    margin-top: 26px;
+    padding: 34px 14px 12px;
+  }
+
+  .pjCaja,
+  .pj {
+    width: 58px;
+  }
+
+  .pjCaja {
+    top: -32px;
+  }
+
+  .promo h2 {
+    font-size: 15px;
+  }
+
+  /* El texto de bienvenida se oculta; los avisos y la frase de Pixi se quedan. */
+  .promo > p:not(.promoAviso):not(.promoFrase):not(.promoUltima) {
+    display: none;
+  }
+
+  .promoBoton {
+    height: 38px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-height: 700px) {
+  .arbol {
+    display: none;
+  }
+
+  .promo p.promoUltima {
+    display: none;
+  }
+}
+
+.carpBoton {
+  width: 100%;
+  text-align: left;
+}
+
+/* Clase abierta: se distingue a simple vista */
+.carpActiva {
+  background: rgba(134, 82, 253, 0.28);
+  color: #fff;
+  font-weight: 600;
+}
+
+.carpActiva .chev {
+  color: var(--lima);
+}
+
+.carpNuevo {
+  margin-top: 4px;
+  color: var(--lima);
+  font-weight: 600;
+}

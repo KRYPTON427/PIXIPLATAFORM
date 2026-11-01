@@ -1,0 +1,112 @@
+.figuras {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Cada figura entra con rebote y deriva lentamente; su imagen flota aparte */
+.fig {
+  position: absolute;
+  left: var(--left, auto);
+  right: var(--right, auto);
+  top: var(--top);
+  width: clamp(64px, calc(var(--w) * 0.9), var(--w));
+  opacity: 0;
+  will-change: transform;
+  animation-name: entra, deriva;
+  animation-duration: 0.8s, calc(var(--t) * 1.7);
+  animation-timing-function: cubic-bezier(0.2, 1.4, 0.4, 1), ease-in-out;
+  animation-delay: var(--d), calc(var(--d) * -10);
+  animation-iteration-count: 1, infinite;
+  animation-direction: normal, alternate;
+  animation-fill-mode: forwards, none;
+}
+
+.figImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation-name: flota;
+  animation-duration: var(--t);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--d) * -8);
+  filter: drop-shadow(0 12px 14px rgba(14, 10, 24, 0.12));
+  pointer-events: auto;
+  cursor: grab;
+  transition: transform 0.25s;
+}
+
+.figImg:hover {
+  animation-play-state: paused;
+  transform: scale(1.12) rotate(var(--r));
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 30px;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes deriva {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(12px, -6px);
+  }
+
+  100% {
+    transform: translate(-10px, 8px);
+  }
+}
+
+@keyframes flota {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(calc(var(--r) * -1));
+  }
+}
+
+@media (max-width: 1560px) {
+  .ocultaEnMedio {
+    display: none;
+  }
+
+  .desplazaEnMedio {
+    right: 5%;
+    top: 30%;
+  }
+}
+
+@media (max-width: 860px) {
+  .figuras {
+    opacity: 0.35;
+  }
+
+  .fig {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig,
+  .figImg {
+    animation: none !important;
+    opacity: 1;
+  }
+}

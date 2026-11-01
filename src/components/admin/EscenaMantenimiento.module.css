@@ -1,0 +1,156 @@
+.escena {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Cada pieza gira o se mueve alrededor de su propio centro o base */
+.giraDerecha,
+.giraIzquierda,
+.herramientas {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.balanceo,
+.balanceoInverso,
+.cono {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.giraDerecha {
+  animation: girar 6s linear infinite;
+}
+
+.giraIzquierda {
+  animation: girar 4s linear infinite reverse;
+}
+
+/* El carro recorre el brazo de la grúa y el gancho sube y baja con el bloque */
+.carro {
+  animation: carro 7s ease-in-out infinite;
+}
+
+.gancho {
+  animation: gancho 3.5s ease-in-out infinite;
+}
+
+.balanceo {
+  animation: balanceo 2.6s ease-in-out infinite;
+}
+
+.balanceoInverso {
+  animation: balanceo 3s ease-in-out infinite reverse;
+}
+
+.herramientas {
+  animation: martillo 1.2s ease-in-out infinite;
+}
+
+.rayas {
+  animation: rayas 1.6s linear infinite;
+}
+
+.luz {
+  animation: luz 1s steps(1) infinite;
+}
+
+.cono {
+  animation: cono 1.8s ease-in-out infinite;
+}
+
+.flechaIzq {
+  animation: flechaIzq 1.2s ease-in-out infinite;
+}
+
+.flechaDer {
+  animation: flechaDer 1.2s ease-in-out infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes carro {
+  0%,
+  100% {
+    transform: translateX(150px);
+  }
+  50% {
+    transform: translateX(236px);
+  }
+}
+
+@keyframes gancho {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(46px);
+  }
+}
+
+@keyframes balanceo {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes martillo {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes rayas {
+  to {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes luz {
+  50% {
+    fill: #fff2b3;
+    filter: drop-shadow(0 0 8px #ffb800);
+  }
+}
+
+@keyframes cono {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+@keyframes flechaIzq {
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes flechaDer {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena * {
+    animation: none !important;
+  }
+}

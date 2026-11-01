@@ -1,0 +1,66 @@
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.interactivo {
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.interactivo:hover {
+  transform: translateX(3px);
+}
+
+.interactivo:focus-visible {
+  outline: 3px solid var(--morado);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.probado {
+  opacity: 0.45;
+}
+
+/* Pieza suelta del rompecabezas, ligeramente girada */
+.suelto {
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.15s;
+}
+
+.suelto:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Entrada de cada bloque al armar un programa */
+.entra {
+  opacity: 0;
+  transform-box: view-box;
+  animation: entra 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) forwards;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translate(24px, 6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    animation: none;
+    opacity: 1;
+  }
+
+  .interactivo:hover,
+  .suelto:hover {
+    transform: none;
+  }
+}

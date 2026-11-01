@@ -1,0 +1,247 @@
+.riel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  height: calc(100svh / var(--escala, 1));
+  padding: 20px 0 14px;
+  overflow: hidden auto;
+}
+
+.pista {
+  position: relative;
+  width: 40px;
+}
+
+.indicador {
+  position: absolute;
+  inset: 0;
+}
+
+.lista {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #4A4658;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 6px 14px -8px rgba(14, 10, 24, 0.35),
+    0 0 0 1px rgba(14, 10, 24, 0.05);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.rb:not(.rbOn):hover {
+  background: var(--lila-c);
+  color: var(--morado-2);
+}
+
+.rb svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rbOn {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.activoBarra {
+  position: absolute;
+  left: -12px;
+  width: 3px;
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background: var(--morado);
+}
+
+.abajo {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.fantasma {
+  background: transparent;
+  box-shadow: none;
+}
+
+.fantasma:hover {
+  background: #fff;
+}
+
+@media (max-width: 860px) {
+  /* Barra de secciones fija arriba en el celular; si no caben, se desliza de lado. */
+  .riel {
+    position: sticky;
+    top: 0;
+    z-index: 75;
+    flex-direction: row;
+    justify-content: flex-start;
+    height: 64px;
+    padding: 12px 12px;
+    overflow: auto hidden;
+    background: rgba(246, 246, 248, 0.94);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(14, 10, 24, 0.06);
+  }
+
+  .sep,
+  .indicador,
+  .activoBarra,
+  .abajo {
+    display: none;
+  }
+
+  .pista {
+    width: auto;
+    height: auto !important;
+  }
+
+  .lista {
+    position: static;
+    flex-direction: row;
+  }
+
+  .rbOn {
+    background: var(--noche);
+  }
+}
+
+/* Vuelve a mostrar la barra lateral plegada */
+.desplegar {
+  margin-top: 14px;
+  background: var(--noche);
+  color: #fff;
+}
+
+.desplegar:hover {
+  background: var(--morado);
+}
+
+/* Avisos de la campana: se abren a la derecha del riel */
+.avisos {
+  position: relative;
+}
+
+.avisosPanel {
+  position: fixed;
+  left: 76px;
+  bottom: 70px;
+  z-index: 60;
+  width: 300px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 24px 48px -16px rgba(14, 10, 24, 0.35),
+    0 0 0 1px rgba(14, 10, 24, 0.06);
+}
+
+.avisosTitulo {
+  margin: 0 4px 8px;
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.avisosVacio {
+  margin: 0 4px 4px;
+  font-size: 13.5px;
+  color: var(--gris);
+}
+
+.avisosLista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.avisoFila {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.avisoFila:hover {
+  background: var(--perla);
+}
+
+.avisoFila b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--noche);
+}
+
+.avisoFila small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
+.avisoIcono {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--lila-c);
+  color: var(--morado-2);
+}
+
+.avisoIcono svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Sección bloqueada hasta elegir un curso */
+.rbBloqueado,
+.rbBloqueado:hover {
+  background: #F1F0F4;
+  color: #C4BFD1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Botón de menú: solo en el celular */
+.menuMovil {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .menuMovil {
+    display: grid;
+    flex: none;
+    background: var(--noche);
+    color: #fff;
+  }
+}

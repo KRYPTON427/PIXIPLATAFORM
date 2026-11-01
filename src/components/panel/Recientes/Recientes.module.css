@@ -1,0 +1,189 @@
+/* Carpetas de retos, según la guía «Carpetas-Pixi» */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 26px 22px;
+  padding-top: 8px;
+}
+
+.carpeta {
+  --c: #fff;
+  --t: var(--noche);
+  --hoja-1: var(--lila);
+  --hoja-2: var(--morado);
+  position: relative;
+  display: block;
+  aspect-ratio: 300 / 230;
+  min-height: 210px;
+  outline: none;
+  transition: transform 0.2s ease;
+}
+
+.carpeta:hover,
+.carpeta:focus-visible {
+  transform: translateY(-4px);
+}
+
+.carpeta:focus-visible .cuerpo path {
+  stroke: var(--lima);
+  stroke-width: 5;
+}
+
+.oscura {
+  --c: #271B43;
+  --t: #fff;
+}
+
+.clara {
+  --c: #fff;
+  --t: var(--noche);
+}
+
+.lima {
+  --c: var(--lima);
+  --t: var(--noche);
+  --hoja-1: #fff;
+  --hoja-2: var(--lila);
+}
+
+.hojas > span {
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  width: 56%;
+  height: 30%;
+  border-radius: 14px;
+  background: var(--hoja-1);
+  transform: rotate(-3deg);
+  transition: top 0.2s ease;
+}
+
+.hojas > span + span {
+  right: 26px;
+  top: 14px;
+  background: var(--hoja-2);
+  transform: rotate(2deg);
+}
+
+.carpeta:hover .hojas > span {
+  top: -4px;
+}
+
+.carpeta:hover .hojas > span + span {
+  top: 6px;
+}
+
+.cuerpo {
+  position: absolute;
+  inset: 18px 0 0 0;
+  width: 100%;
+  height: calc(100% - 18px);
+  filter: drop-shadow(0 18px 24px rgba(14, 10, 24, 0.22));
+}
+
+.cuerpo path {
+  fill: var(--c);
+  transition: stroke 0.2s;
+}
+
+.clara .cuerpo path {
+  stroke: rgba(14, 10, 24, 0.06);
+  stroke-width: 1.5;
+}
+
+.contenido {
+  position: absolute;
+  inset: 42px 20px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  color: var(--t);
+}
+
+.ico {
+  width: 46px;
+  height: auto;
+  margin: 0 0 8px -4px;
+}
+
+.titulo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.detalle {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.72;
+}
+
+.pie {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.avance {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.pasos i {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(127, 120, 150, 0.28);
+}
+
+.oscura .pasos i {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pasos i.listo {
+  background: var(--lima-o);
+}
+
+.oscura .pasos i.listo {
+  background: var(--lima);
+}
+
+.lima .pasos i.listo {
+  background: var(--noche);
+}
+
+.pasos i.enCurso {
+  background: var(--morado);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carpeta,
+  .hojas > span {
+    transition: none;
+  }
+}
+
+.icoFila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.nuevo {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lima .nuevo {
+  background: var(--noche);
+  color: var(--lima);
+}

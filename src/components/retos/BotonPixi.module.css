@@ -1,0 +1,106 @@
+/* Mismo efecto que Boton-aprender.html: relieve que se eleva y se hunde */
+.boton {
+  --base: #93B83A;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 0;
+  font-family: var(--font-pixi-text), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 var(--base),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 var(--base),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.boton:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--base),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--morado);
+  outline-offset: 5px;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.boton svg {
+  flex: none;
+}
+
+.lima {
+  --base: #93B83A;
+  background: linear-gradient(180deg, #E3FB96 0%, #C9F25B 100%);
+  color: #111014;
+}
+
+.morado {
+  --base: #5B35C7;
+  background: linear-gradient(180deg, #9F79FF 0%, #8652FD 100%);
+  color: #fff;
+  box-shadow:
+    0 6px 0 var(--base),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.noche {
+  --base: #3A3150;
+  background: linear-gradient(180deg, #2A2140 0%, #0E0A18 100%);
+  color: #fff;
+  box-shadow:
+    0 6px 0 var(--base),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.blanco {
+  --base: #CFCBDA;
+  background: #fff;
+  color: #111014;
+  box-shadow:
+    0 0 0 2px #DAD6E4,
+    0 6px 0 var(--base);
+}
+
+.blanco:hover {
+  box-shadow:
+    0 0 0 2px #DAD6E4,
+    0 8px 0 var(--base);
+}
+
+.blanco:active {
+  box-shadow:
+    0 0 0 2px #DAD6E4,
+    0 1px 0 var(--base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .boton:hover,
+  .boton:active {
+    transform: none;
+  }
+}

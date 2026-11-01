@@ -1,0 +1,27 @@
+.esqueleto {
+  display: block;
+  height: 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #EDEBF2 0%, #F7F6FA 40%, #EDEBF2 80%) 0 0 / 300% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+.redondo {
+  border-radius: 50%;
+}
+
+@keyframes brillo {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}

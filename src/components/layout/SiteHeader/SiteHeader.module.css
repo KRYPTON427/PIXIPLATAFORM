@@ -1,0 +1,228 @@
+/* Barra superior blanca, siempre visible arriba al hacer scroll */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: var(--noche);
+  background: #fff;
+  border-bottom: 1px solid rgba(14, 10, 24, 0.06);
+}
+
+.interior {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border-radius: 10px;
+}
+
+/* Menú junto al logotipo, como la barra de mBlock */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.enlace,
+.disparador {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--noche);
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.enlace:hover,
+.disparador:hover,
+.disparador[aria-expanded="true"] {
+  background: rgba(14, 10, 24, 0.06);
+}
+
+.disparador[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+
+.menu {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  min-width: 280px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--noche);
+  box-shadow:
+    0 24px 48px -16px rgba(14, 10, 24, 0.35),
+    0 0 0 1px rgba(14, 10, 24, 0.06);
+  transform-origin: top left;
+  z-index: 30;
+}
+
+.opcion {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.opcion:hover,
+.opcion:focus-visible {
+  background: var(--lila-c);
+}
+
+.opcion b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.opcion span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.acciones {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entrar {
+  composes: enlace;
+}
+
+/* Botón principal con el mismo degradado oscuro del pie de página */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background:
+    radial-gradient(70% 140% at 95% 130%, rgba(64, 52, 255, 0.9) 0%, rgba(64, 52, 255, 0) 70%),
+    radial-gradient(60% 120% at 40% -20%, rgba(134, 82, 253, 0.55) 0%, rgba(134, 82, 253, 0) 70%),
+    #0B0816;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -12px rgba(64, 52, 255, 0.7);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -12px rgba(64, 52, 255, 0.85);
+}
+
+.cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+.hamburguesa {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  place-items: center;
+  color: var(--noche);
+  margin-left: auto;
+}
+
+.hamburguesa:hover {
+  background: rgba(14, 10, 24, 0.06);
+}
+
+.hamburguesa svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Menú móvil */
+.movil {
+  display: none;
+  border-top: 1px solid rgba(14, 10, 24, 0.08);
+  padding: 12px 24px 20px;
+  background: var(--perla);
+}
+
+.movil[data-abierto="true"] {
+  display: block;
+}
+
+.movilGrupo {
+  padding: 10px 0;
+}
+
+.movilTitulo {
+  display: block;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--gris);
+}
+
+.movilEnlace {
+  display: block;
+  padding: 10px 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--noche);
+}
+
+.movilAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .nav,
+  .acciones {
+    display: none;
+  }
+
+  .hamburguesa {
+    display: grid;
+  }
+
+  .interior {
+    height: 68px;
+    padding: 0 16px;
+  }
+}

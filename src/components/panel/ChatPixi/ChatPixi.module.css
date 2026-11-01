@@ -1,0 +1,348 @@
+/* Chat de Pixi: se abre junto a la barra lateral, abajo, sin tapar el contenido */
+.raiz {
+  position: fixed;
+  left: 312px;
+  bottom: 16px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.raiz > * {
+  pointer-events: auto;
+}
+
+.raizPlegada {
+  left: 80px;
+}
+
+@media (max-width: 1100px) {
+  .raiz:not(.raizPlegada) {
+    left: 288px;
+  }
+}
+
+/* Ventana del chat */
+.panel {
+  width: 360px;
+  height: min(560px, calc(100svh / var(--escala, 1) - 120px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #F7F6FA;
+  box-shadow:
+    0 30px 60px -24px rgba(14, 10, 24, 0.5),
+    0 0 0 1px rgba(14, 10, 24, 0.08);
+  transform-origin: bottom left;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: var(--noche);
+  color: #fff;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lila-c);
+}
+
+.avatar img {
+  width: 30px;
+  height: auto;
+}
+
+.titulo {
+  flex: 1;
+  display: grid;
+}
+
+.marca {
+  margin-bottom: 4px;
+}
+
+.titulo b {
+  font-family: var(--font-pixi-display), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.titulo small {
+  font-size: 12.5px;
+  color: #CFC9DE;
+}
+
+.cerrar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.cerrar:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cerrar svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Puntos y canje */
+.marcador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid rgba(14, 10, 24, 0.06);
+}
+
+.puntos {
+  display: grid;
+  gap: 3px;
+}
+
+.puntos b {
+  font-size: 14px;
+  color: var(--noche);
+}
+
+.puntos small {
+  font-size: 11.5px;
+  color: var(--gris);
+}
+
+.bono {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--lima);
+  color: var(--noche);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.bonoNegativo {
+  background: #FFE1DC;
+  color: #B5321F;
+}
+
+/* Conversación */
+.mensajes {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.burbuja {
+  max-width: 85%;
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.dePixi {
+  align-self: flex-start;
+  border-radius: 4px 16px 16px 16px;
+  background: #fff;
+  color: #2E2A3B;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.06);
+}
+
+.dePareja {
+  align-self: flex-end;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--morado);
+  color: #fff;
+}
+
+.enlace {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--morado-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tarjetaReto {
+  align-self: flex-start;
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px 16px 16px 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.06);
+}
+
+.tarjetaReto p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--noche);
+}
+
+.bloques {
+  padding: 10px;
+  border-radius: 12px;
+  background: #F4F3F8;
+  overflow-x: auto;
+}
+
+.python {
+  box-shadow: 0 0 0 1px rgba(14, 10, 24, 0.08);
+}
+
+.python code {
+  font-size: 12px;
+}
+
+/* Pixi está escribiendo */
+.escribiendo {
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.escribiendo i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lila);
+  animation: rebote 1s ease-in-out infinite;
+}
+
+.escribiendo i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.escribiendo i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes rebote {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Respuestas para elegir */
+.respuestas {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px 14px;
+  background: #fff;
+  border-top: 1px solid rgba(14, 10, 24, 0.06);
+}
+
+.opcion {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--lila-c);
+  color: var(--morado-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.opcion:hover:not(:disabled) {
+  background: #D9D0FF;
+}
+
+.opcion:disabled {
+  background: #F1F0F4;
+  color: #B4AEC4;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.opcion small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7C6BB0;
+}
+
+.opcionRiesgo {
+  background: var(--noche);
+  color: #fff;
+}
+
+.opcionRiesgo small {
+  color: var(--lima);
+}
+
+.opcionRiesgo:hover:not(:disabled) {
+  background: #241A3A;
+}
+
+.tarjetaRiesgo {
+  box-shadow: 0 0 0 2px var(--noche);
+}
+
+.etiquetaRiesgo {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--noche);
+  color: var(--lima);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+
+@media (max-width: 860px) {
+  .raiz,
+  .raiz:not(.raizPlegada) {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .panel {
+    width: calc(100vw - 24px);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escribiendo i {
+    animation: none;
+  }
+}
+
+/* Botones de grado: 6° a 11° en una rejilla */
+.grados {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grados .opcion {
+  text-align: center;
+  font-size: 15px;
+}
