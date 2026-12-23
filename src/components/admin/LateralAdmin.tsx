@@ -6,13 +6,15 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { BotonPlegar } from "@/components/panel/MarcoPanel/MarcoPanel";
 import { useAdmin } from "@/lib/admin/admin";
+import { useMantenimiento } from "@/lib/admin/useMantenimiento";
 import { SECCIONES_ADMIN } from "@/components/panel/Riel/Riel";
 import { cn } from "@/lib/utils";
 import styles from "@/components/panel/Lateral/Lateral.module.css";
 
 /** Barra lateral del administrador: secciones y estado de la plataforma. */
 export function LateralAdmin() {
-  const { mantenimiento, colegios } = useAdmin();
+  const { colegios } = useAdmin();
+  const mantenimiento = useMantenimiento();
   return (
     <aside className={styles.lateral} aria-label="Administración">
       <div className={styles.latTop}>

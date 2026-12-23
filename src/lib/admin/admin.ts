@@ -11,7 +11,7 @@ import {
   type FuncionesPlataforma,
 } from "@/lib/retos/estado-local";
 
-/** Estado del administrador: sesión, mantenimiento, funciones, colegios y docentes. */
+/** Estado del administrador: sesión, funciones, colegios y docentes. */
 export function useAdmin() {
   const [estado, actualizar, cargado] = useEstadoLocal();
   const admin = estado.admin ?? {};
@@ -38,12 +38,7 @@ export function useAdmin() {
       void fetch("/api/admin", { method: "DELETE", keepalive: true }).catch(() => {});
       cambiar(({ activo: _fuera, ...resto }) => (void _fuera, resto));
     },
-    mantenimiento: admin.mantenimiento ?? { activo: false, mensaje: "" },
-    ponerMantenimiento: (m: { activo: boolean; mensaje: string; hasta?: string }) =>
-      cambiar(
-        (a) => ({ ...a, mantenimiento: m }),
-        (admin.mantenimiento?.activo ?? false) === m.activo ? "Cambió el mensaje de mantenimiento" : m.activo ? "Encendió el mantenimiento" : "Apagó el mantenimiento",
-      ),
+    anotar: (accion: string) => cambiar((a) => a, accion),
     funciones: { ...FUNCIONES_POR_DEFECTO, ...admin.funciones } as FuncionesPlataforma,
     cambiarFuncion: (clave: keyof FuncionesPlataforma, valor: boolean) =>
       cambiar((a) => ({ ...a, funciones: { ...a.funciones, [clave]: valor } }), `${valor ? "Encendió" : "Apagó"} la función «${clave}»`),

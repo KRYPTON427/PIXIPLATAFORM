@@ -193,7 +193,6 @@ export interface EstadoAdmin {
   bitacora?: { fecha: string; accion: string }[];
   /** Hay un administrador con sesión en este equipo. */
   activo?: { iniciada: string };
-  mantenimiento?: { activo: boolean; mensaje: string; hasta?: string };
   funciones?: Partial<FuncionesPlataforma>;
   /** Colegios agregados o cambiados por el administrador. */
   colegios?: import("@/lib/admin/datos").Colegio[];

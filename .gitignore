@@ -51,3 +51,6 @@ node_modules/
 
 # Python que copia scripts/copiar-python.mjs
 /public/python/pyodide-*/
+
+# Estado que guarda el servidor (mantenimiento)
+/datos/

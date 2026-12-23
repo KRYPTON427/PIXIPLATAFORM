@@ -4,6 +4,7 @@ import { iCodigo, iColegio, Icono, iDocente, iPareja } from "@/components/ui/Ico
 import Link from "next/link";
 import { useAdmin } from "@/lib/admin/admin";
 import { ACTIVIDAD_PLATAFORMA, DOCENTES_ADMIN, EVENTOS_RECIENTES } from "@/lib/admin/datos";
+import { useMantenimiento } from "@/lib/admin/useMantenimiento";
 import { cn } from "@/lib/utils";
 
 const COLOR_EVENTO = { docente: "bg-lila-c text-morado-2", estudiantes: "bg-lima text-noche", sistema: "bg-perla text-gris" };
@@ -11,7 +12,8 @@ const NOMBRE_EVENTO = { docente: "Docente", estudiantes: "Estudiantes", sistema:
 
 /** Actividad de la plataforma: cifras, pasos por día y lo último que pasó. */
 export function ResumenAdmin() {
-  const { colegios, inactivos, mantenimiento, funciones } = useAdmin();
+  const { colegios, inactivos, funciones } = useAdmin();
+  const mantenimiento = useMantenimiento();
   const activos = DOCENTES_ADMIN.filter((d) => d.activo && !inactivos.includes(d.id));
   const estudiantes = colegios.reduce((s, c) => s + c.estudiantes, 0);
   const max = Math.max(...ACTIVIDAD_PLATAFORMA.map((d) => d.pasos));
