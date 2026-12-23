@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   headers() {
     return [
       {
+        /* La versión va en el nombre de la carpeta, así que el navegador la puede guardar siempre. */
+        source: "/python/pyodide-:version/:archivo*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/:ruta*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },

@@ -4,7 +4,7 @@ import type { EstadoReto } from "@/lib/retos/types";
 const ESTILOS: Record<EstadoReto, { etiqueta: string; clase: string }> = {
   nuevo: {
     etiqueta: "Nuevo",
-    clase: "border border-lila bg-white text-morado",
+    clase: "border border-lila bg-white text-morado-2",
   },
   "en-curso": {
     etiqueta: "En curso",

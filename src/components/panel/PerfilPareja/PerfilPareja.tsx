@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGaugeHigh, faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iNivel, iSalir } from "@/components/ui/Icono";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -163,11 +162,11 @@ export function PerfilPareja() {
             <div className="mt-4 grid grid-cols-2 gap-2 text-center">
               <span className="rounded-xl bg-noche px-2 py-2 text-white">
                 <b className="block font-heading text-[18px] leading-none text-lima">{mio?.pixiPoints ?? 0}</b>
-                <small className="text-[11.5px]">PixiPoints{mio ? `, ${mio.puesto}.º puesto` : ""}</small>
+                <small className="text-[13px]">PixiPoints{mio ? `, ${mio.puesto}.º puesto` : ""}</small>
               </span>
               <span className="rounded-xl bg-perla px-2 py-2 text-noche">
                 <b className="block font-heading text-[18px] leading-none">{perfil.grado ? `${perfil.grado}°` : "—"}</b>
-                <small className="text-[11.5px] text-gris">Grado</small>
+                <small className="text-[13px] text-gris">Grado</small>
               </span>
             </div>
             <button
@@ -195,12 +194,12 @@ export function PerfilPareja() {
                 onClick={() => setAbierto(false)}
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-morado-2 underline underline-offset-4"
               >
-                <FontAwesomeIcon icon={faGaugeHigh} className="size-3" />
+                <Icono icono={iNivel} className="size-3" />
                 {nivel ? "Repetir prueba" : "Hacer prueba"}
               </Link>
             </div>
 
-            <p className="mt-3 mb-0 text-[12px] text-gris">
+            <p className="mt-3 mb-0 text-[13px] text-gris">
               ¿No son estos nombres? Pídanle al docente que cambie la pareja de este computador.
             </p>
 
@@ -212,7 +211,7 @@ export function PerfilPareja() {
               }}
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border py-2.5 text-[14px] font-semibold text-noche transition-colors hover:bg-perla"
             >
-              <FontAwesomeIcon icon={faRightFromBracket} className="size-3.5" />
+              <Icono icono={iSalir} className="size-3.5" />
               Salir
             </button>
           </motion.div>

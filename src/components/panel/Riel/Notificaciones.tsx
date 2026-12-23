@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBullhorn, faFileCircleCheck, faWandMagicSparkles } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iExamen, iMegafono, iVarita } from "@/components/ui/Icono";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +14,7 @@ import styles from "./Riel.module.css";
 
 interface Aviso {
   id: string;
-  icono: typeof faFileCircleCheck;
+  icono: typeof iExamen;
   titulo: string;
   detalle: string;
   href?: string;
@@ -41,7 +40,7 @@ export function Notificaciones() {
       if (estado === "cerrado" || resultadoDePareja(examen.id)) continue;
       avisos.push({
         id: examen.id,
-        icono: faFileCircleCheck,
+        icono: iExamen,
         titulo: estado === "abierto" ? `Examen abierto: ${examen.titulo}` : `Nuevo examen: ${examen.titulo}`,
         detalle: estado === "abierto" ? "Pueden presentarlo ahora." : `Empieza el ${fechaDelExamen(examen.inicio)}.`,
         href: estado === "abierto" ? `/retos/examen/${examen.id}` : "/retos",
@@ -51,7 +50,7 @@ export function Notificaciones() {
     if (puntos !== 0) {
       avisos.push({
         id: "pixi",
-        icono: faWandMagicSparkles,
+        icono: iVarita,
         titulo: puntos < 0 ? "Pixi: actividad para recuperar nota" : "Pixi: reto más difícil",
         detalle:
           puntos < 0
@@ -64,7 +63,7 @@ export function Notificaciones() {
 
   const anuncio = estadoGlobal.admin?.config?.anuncio?.trim();
   if (anuncio) {
-    avisos.unshift({ id: `anuncio-${anuncio.length}-${anuncio.slice(0, 12)}`, icono: faBullhorn, titulo: "Aviso de Pixi Code", detalle: anuncio });
+    avisos.unshift({ id: `anuncio-${anuncio.length}-${anuncio.slice(0, 12)}`, icono: iMegafono, titulo: "Aviso de Pixi Code", detalle: anuncio });
   }
   const vistos = estadoGlobal.avisosVistos ?? [];
   const pendientes = avisos.filter((a) => !vistos.includes(a.id));
@@ -122,7 +121,7 @@ export function Notificaciones() {
             <div className="flex items-baseline justify-between">
               <p className={styles.avisosTitulo}>Avisos</p>
               {pendientes.length > 0 && (
-                <button type="button" onClick={marcarVistos} className="text-[12.5px] font-semibold text-morado-2 underline underline-offset-4">
+                <button type="button" onClick={marcarVistos} className="text-[13px] font-semibold text-morado-2 underline underline-offset-4">
                   Marcar como vistos
                 </button>
               )}
@@ -135,7 +134,7 @@ export function Notificaciones() {
                   const contenido = (
                     <>
                       <span className={styles.avisoIcono}>
-                        <FontAwesomeIcon icon={aviso.icono} />
+                        <Icono icono={aviso.icono} />
                       </span>
                       <span>
                         <b>{aviso.titulo}</b>

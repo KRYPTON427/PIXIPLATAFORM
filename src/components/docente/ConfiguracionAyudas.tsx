@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLightbulb } from "@fortawesome/free-solid-svg-icons";
+import { iBombillo, Icono } from "@/components/ui/Icono";
 import { useId } from "react";
 import { useEstadoLocal } from "@/lib/retos/estado-local";
 import { useConfigPlataforma } from "@/lib/admin/admin";
@@ -22,7 +21,7 @@ export function ConfiguracionAyudas() {
       className="rounded-[16px] bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.05)]"
     >
       <h2 id={id} className="m-0 inline-flex items-center gap-2 font-heading text-[16px] font-semibold text-noche">
-        <FontAwesomeIcon icon={faLightbulb} className="size-4 text-[#CF8B17]" />
+        <Icono icono={iBombillo} className="size-4 text-[#CF8B17]" />
         Ayudas por reto
       </h2>
       <p className="mt-1 mb-0 text-[13px] text-gris">

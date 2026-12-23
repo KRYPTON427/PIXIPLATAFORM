@@ -2,7 +2,7 @@
 .app {
   --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   display: grid;
-  grid-template-columns: 64px 264px minmax(0, 1fr);
+  grid-template-columns: 84px 264px minmax(0, 1fr);
   height: calc(100svh / var(--escala, 1));
   overflow: hidden;
   background: radial-gradient(1200px 700px at 20% -10%, #FFFFFF 0%, var(--perla) 55%, #E7E6EC 100%);
@@ -11,7 +11,7 @@
 
 /* Barra lateral plegada: el contenido de la actividad ocupa ese espacio */
 .app[data-plegada] {
-  grid-template-columns: 64px 0 minmax(0, 1fr);
+  grid-template-columns: 84px 0 minmax(0, 1fr);
 }
 
 .app[data-plegada] > :nth-child(2) {
@@ -55,11 +55,11 @@
 
 @media (max-width: 1100px) {
   .app {
-    grid-template-columns: 64px 240px minmax(0, 1fr);
+    grid-template-columns: 84px 240px minmax(0, 1fr);
   }
 
   .app[data-plegada] {
-    grid-template-columns: 64px 0 minmax(0, 1fr);
+    grid-template-columns: 84px 0 minmax(0, 1fr);
   }
 }
 
@@ -73,7 +73,7 @@
   /* En el celular la barra lateral es un cajón: escondida hasta tocar el botón de menú. */
   .app > :nth-child(2) {
     position: fixed;
-    top: 64px;
+    top: 70px;
     left: 0;
     bottom: 0;
     z-index: 70;
@@ -92,7 +92,7 @@
   .app[data-menu]::after {
     content: "";
     position: fixed;
-    inset: 64px 0 0 0;
+    inset: 70px 0 0 0;
     z-index: 65;
     background: rgba(14, 10, 24, 0.35);
   }

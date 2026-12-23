@@ -2,56 +2,36 @@ import { AtajosEstudiante } from "@/components/panel/Atajos/AtajosEstudiante";
 import { AvisoSinSesion } from "@/components/panel/AvisoSinSesion";
 import { ExamenesClase } from "@/components/panel/Examenes/ExamenesClase";
 import { Continuar } from "@/components/panel/Continuar/Continuar";
-import { Migas } from "@/components/panel/Migas/Migas";
 import { Progreso } from "@/components/panel/Progreso/Progreso";
 import { Recientes } from "@/components/panel/Recientes/Recientes";
-import { listarRetos, obtenerResumen, obtenerRetoActual } from "@/lib/retos/repositorio";
+import { listarRetos } from "@/lib/retos/repositorio";
 import styles from "./page.module.css";
 
-const NOMBRE_PLATAFORMA = { mblock: "mBlock", microbit: "micro:bit" } as const;
-const RECIENTES = 3;
+const GRUPOS = [
+  { id: "mblock", titulo: "Retos de mBlock" },
+  { id: "microbit", titulo: "Retos de micro:bit" },
+] as const;
 
 export default async function PanelRetosPage() {
-  const [resumen, retos, actual] = await Promise.all([
-    obtenerResumen(),
-    listarRetos(),
-    obtenerRetoActual(),
-  ]);
-
-  const recientes = retos.slice(0, RECIENTES);
-  const demas = retos.slice(RECIENTES);
+  const retos = await listarRetos();
 
   return (
     <>
-      <Progreso resumen={resumen} />
-      <Migas
-        items={[
-          { label: "Mis retos", href: "/retos" },
-          { label: NOMBRE_PLATAFORMA[actual.reto.plataforma], href: "/retos", menu: true },
-          { label: "Actividad reciente", chip: retos.length * 2 },
-        ]}
-      />
+      <Progreso retos={retos} />
       <div className={styles.contenido}>
         <AvisoSinSesion />
         <ExamenesClase />
+        <Continuar retos={retos} />
         <AtajosEstudiante />
-        <Continuar actual={actual} />
 
-        <section aria-labelledby="recientes-titulo">
-          <h3 id="recientes-titulo" className={styles.titulo}>
-            Trabajado recientemente
-          </h3>
-          <Recientes retos={recientes} />
-        </section>
-
-        {demas.length > 0 && (
-          <section aria-labelledby="demas-titulo">
-            <h3 id="demas-titulo" className={styles.titulo}>
-              Más retos del curso
-            </h3>
-            <Recientes retos={demas} />
+        {GRUPOS.map((grupo) => (
+          <section key={grupo.id} id={grupo.id} aria-labelledby={`${grupo.id}-titulo`} className="scroll-mt-20">
+            <h2 id={`${grupo.id}-titulo`} className={styles.titulo}>
+              {grupo.titulo}
+            </h2>
+            <Recientes retos={retos.filter(({ reto }) => reto.plataforma === grupo.id)} />
           </section>
-        )}
+        ))}
       </div>
     </>
   );

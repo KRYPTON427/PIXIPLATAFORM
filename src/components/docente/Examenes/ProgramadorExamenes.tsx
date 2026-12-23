@@ -1,8 +1,7 @@
 "use client";
 
 import { useClasesDocente } from "@/lib/retos/clases-docente";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
+import { iBasura, Icono } from "@/components/ui/Icono";
 import { useState } from "react";
 import { Selector } from "@/components/ui/Selector/Selector";
 import { BotonPixi } from "@/components/retos/BotonPixi";
@@ -90,7 +89,7 @@ export function ProgramadorExamenes({ clases: clasesBase }: { clases: ClaseOpcio
         }}
       >
         <h2 className="m-0 font-heading text-[22px] font-semibold tracking-tight text-noche">Programar un examen</h2>
-        <p className="m-0 -mt-3 text-[14px] text-gris">
+        <p className="mt-1 text-[14px] text-gris">
           Las preguntas cambian según el grado: en grado {infoGrado(grado).nombre} se evalúan {infoGrado(grado).temas}.
         </p>
 
@@ -149,7 +148,7 @@ export function ProgramadorExamenes({ clases: clasesBase }: { clases: ClaseOpcio
 
         <label className="block space-y-1.5">
           <span className="text-[14px] font-semibold text-noche">Día y hora de inicio</span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 sm:flex-nowrap">
             <input
               type="datetime-local"
               className={campo}
@@ -213,7 +212,7 @@ export function ProgramadorExamenes({ clases: clasesBase }: { clases: ClaseOpcio
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {estado && (
-                      <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold", estado.clase)}>
+                      <span className={cn("rounded-full px-2.5 py-1 text-[13px] font-semibold", estado.clase)}>
                         {estado.texto}
                       </span>
                     )}
@@ -224,7 +223,7 @@ export function ProgramadorExamenes({ clases: clasesBase }: { clases: ClaseOpcio
                           const transcurrido = Math.ceil((Date.now() - new Date(examen.inicio).getTime()) / 60_000);
                           editar(examen.id, { duracionMin: Math.max(0, transcurrido - 1) });
                         }}
-                        className="rounded-full bg-[#FFF1EC] px-3 py-1 text-[12px] font-semibold text-[#B5321F]"
+                        className="rounded-full bg-[#FFF1EC] px-3 py-1 text-[13px] font-semibold text-[#B5321F]"
                       >
                         Cerrar ahora
                       </button>
@@ -239,17 +238,17 @@ export function ProgramadorExamenes({ clases: clasesBase }: { clases: ClaseOpcio
                         setAviso("Copia lista en el formulario: elijan la nueva fecha y prográmenla.");
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="rounded-full bg-perla px-3 py-1 text-[12px] font-semibold text-noche"
+                      className="rounded-full bg-perla px-3 py-1 text-[13px] font-semibold text-noche"
                     >
                       Duplicar
                     </button>
                     <button
                       type="button"
                       onClick={() => eliminar(examen.id)}
-                      className="grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-coral"
+                      className="grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-error"
                       aria-label={`Eliminar el examen ${examen.titulo}`}
                     >
-                      <FontAwesomeIcon icon={faTrashCan} className="size-3.5" />
+                      <Icono icono={iBasura} className="size-3.5" />
                     </button>
                   </div>
                 </div>

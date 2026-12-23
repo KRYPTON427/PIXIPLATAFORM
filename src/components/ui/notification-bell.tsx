@@ -1,5 +1,6 @@
 "use client";
 
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
 import { useEffect, useRef } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
@@ -8,7 +9,6 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   useVelocity,
@@ -296,7 +296,7 @@ export function NotificationBell({
   children,
   ...props
 }: NotificationBellProps) {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = useMovimientoReducido();
   const total = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
   // use the total so a weird count cannot ring the bell
   const { swing, clapper } = useBellRing(total, reduced);

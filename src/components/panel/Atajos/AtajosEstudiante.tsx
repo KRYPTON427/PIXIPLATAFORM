@@ -1,8 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPython } from "@fortawesome/free-brands-svg-icons";
-import { faArrowRight, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iFlecha, iPython, iTrofeo } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useFunciones } from "@/lib/admin/admin";
 import { ACTIVIDADES_PYTHON } from "@/lib/python/actividades";
@@ -27,7 +25,7 @@ export function AtajosEstudiante() {
           className="group flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)] transition-transform hover:-translate-y-0.5"
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-noche text-lima">
-            <FontAwesomeIcon icon={faPython} className="size-5" />
+            <Icono icono={iPython} className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
             <b className="block text-[15px] text-noche">
@@ -37,7 +35,7 @@ export function AtajosEstudiante() {
               {siguiente ? `Sigue: ${siguiente.titulo}` : "¡Terminaron todas! Practiquen en el espacio libre."}
             </small>
           </span>
-          <FontAwesomeIcon icon={faArrowRight} className="size-3.5 text-morado-2 transition-transform group-hover:translate-x-1" />
+          <Icono icono={iFlecha} className="size-3.5 text-morado-2 transition-transform group-hover:translate-x-1" />
         </Link>
       )}
       {funciones.competencia && mio && (
@@ -46,15 +44,15 @@ export function AtajosEstudiante() {
           className="group flex items-center gap-3 rounded-2xl bg-noche p-4 text-white transition-transform hover:-translate-y-0.5"
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lima text-noche">
-            <FontAwesomeIcon icon={faTrophy} className="size-5" />
+            <Icono icono={iTrofeo} className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
             <b className="block text-[15px]">
-              Van de {ordinal(mio.puesto)} de {ranking.length}
+              {mio.pixiPoints === 0 ? "La competencia de la clase" : `Van de ${ordinal(mio.puesto)} de ${ranking.length}`}
             </b>
-            <small className="block text-[13px] text-lima">{mio.pixiPoints} PixiPoints</small>
+            <small className="block text-[13px] text-lima">{mio.pixiPoints === 0 ? "Terminen un paso y ganen PixiPoints" : `${mio.pixiPoints} PixiPoints`}</small>
           </span>
-          <FontAwesomeIcon icon={faArrowRight} className="size-3.5 text-lima transition-transform group-hover:translate-x-1" />
+          <Icono icono={iFlecha} className="size-3.5 text-lima transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </div>

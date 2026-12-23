@@ -10,7 +10,6 @@ import { infoNivel } from "@/lib/retos/niveles";
 import {
   listarCarpetas,
   listarRetos,
-  obtenerRetoActual,
 } from "@/lib/retos/repositorio";
 import { AnuncioPlataforma } from "@/components/admin/Mantenimiento";
 import { MarcoPanel } from "@/components/panel/MarcoPanel/MarcoPanel";
@@ -26,8 +25,7 @@ export default async function RetosLayout({
 }: {
   children: ReactNode;
 }) {
-  const [actual, carpetas, retos] = await Promise.all([
-    obtenerRetoActual(),
+  const [carpetas, retos] = await Promise.all([
     listarCarpetas(),
     listarRetos(),
   ]);
@@ -54,7 +52,7 @@ export default async function RetosLayout({
   return (
     <MarcoPanel className={styles.app}>
       <Riel />
-      <Lateral actual={actual} carpetas={carpetas} buscables={buscables} />
+      <Lateral retos={retos} carpetas={carpetas} buscables={buscables} />
       <main id="contenido" className={styles.principal}>
         <AnuncioPlataforma />
         <Suspense fallback={null}>

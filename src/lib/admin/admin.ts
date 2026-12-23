@@ -34,7 +34,10 @@ export function useAdmin() {
     entrar: () => cambiar((a) => ({ ...a, activo: { iniciada: new Date().toISOString() } }), "Entró al panel de administración"),
     bitacora: admin.bitacora ?? [],
     iniciada: admin.activo?.iniciada,
-    salir: () => cambiar(({ activo: _fuera, ...resto }) => (void _fuera, resto)),
+    salir: () => {
+      void fetch("/api/admin", { method: "DELETE", keepalive: true }).catch(() => {});
+      cambiar(({ activo: _fuera, ...resto }) => (void _fuera, resto));
+    },
     mantenimiento: admin.mantenimiento ?? { activo: false, mensaje: "" },
     ponerMantenimiento: (m: { activo: boolean; mensaje: string; hasta?: string }) =>
       cambiar(

@@ -1,36 +1,37 @@
-import { timingSafeEqual } from "node:crypto";
+import { cookies } from "next/headers";
+import { claveCorrecta, COOKIE_ADMIN, crearSesion, DURACION_SEGUNDOS } from "@/lib/admin/sesion-servidor";
+import { crearLimite } from "@/lib/limite-ip";
 
 /*
- * Comprueba la clave del administrador en el servidor (variable ADMIN_CLAVE).
- * Sin la variable, en desarrollo se usa «pixi-admin»; en producción no deja entrar.
+ * POST   /api/admin { clave }  comprueba la clave (variable ADMIN_CLAVE) y abre la sesión.
+ * DELETE /api/admin            cierra la sesión.
  */
-const intentos = new Map<string, { cuenta: number; desde: number }>();
-
-function permitido(ip: string): boolean {
-  const ahora = Date.now();
-  const r = intentos.get(ip);
-  if (!r || ahora - r.desde > 10 * 60_000) {
-    intentos.set(ip, { cuenta: 1, desde: ahora });
-    return true;
-  }
-  r.cuenta += 1;
-  return r.cuenta <= 8;
-}
+const permitido = crearLimite(8, 10 * 60_000);
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!permitido(ip)) return Response.json({ ok: false, error: "Demasiados intentos. Esperen 10 minutos." }, { status: 429 });
-
-  const esperada = process.env.ADMIN_CLAVE ?? (process.env.NODE_ENV === "production" ? "" : "pixi-admin");
-  let clave = "";
+  if (!permitido(request)) {
+    return Response.json({ ok: false, error: "Demasiados intentos. Esperen 10 minutos." }, { status: 429 });
+  }
+  let clave: unknown;
   try {
     ({ clave } = await request.json());
   } catch {
     return Response.json({ ok: false }, { status: 400 });
   }
-  if (!esperada || typeof clave !== "string") return Response.json({ ok: false }, { status: 401 });
-  const a = Buffer.from(clave);
-  const b = Buffer.from(esperada);
-  const ok = a.length === b.length && timingSafeEqual(a, b);
-  return Response.json({ ok }, { status: ok ? 200 : 401 });
+  if (typeof clave !== "string" || !claveCorrecta(clave)) return Response.json({ ok: false }, { status: 401 });
+
+  const seguro = (request.headers.get("x-forwarded-proto") ?? new URL(request.url).protocol).startsWith("https");
+  (await cookies()).set(COOKIE_ADMIN, crearSesion(), {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: seguro,
+    path: "/",
+    maxAge: DURACION_SEGUNDOS,
+  });
+  return Response.json({ ok: true });
+}
+
+export async function DELETE() {
+  (await cookies()).delete(COOKIE_ADMIN);
+  return Response.json({ ok: true });
 }

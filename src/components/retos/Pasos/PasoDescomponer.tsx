@@ -1,163 +1,180 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
+import { iAtras, iCheck, Icono, iFlecha } from "@/components/ui/Icono";
 import { useEstadoReto, type EstadoReto } from "@/lib/retos/estado-local";
 import { PREGUNTAS_DESCOMPONER } from "@/lib/retos/pasos";
+import { conPasoHecho, conTrabajo, planCompleto } from "@/lib/retos/progreso";
+import { sonar } from "@/lib/sonidos";
 import type { Reto } from "@/lib/retos/types";
+import { cn } from "@/lib/utils";
 
 interface PasoDescomponerProps {
   reto: Reto;
 }
 
-const CAMPO =
-  "mt-2 block w-full resize-y rounded-xl border border-border bg-perla px-4 py-3 text-[15px] text-noche outline-none transition-[box-shadow,border-color] placeholder:text-gris/70 focus:border-morado focus:ring-[3px] focus:ring-morado/25";
+type Plan = EstadoReto["plan"];
 
 interface FormularioPlanProps {
   reto: Reto;
-  inicial: EstadoReto["plan"];
-  onGuardar: (plan: EstadoReto["plan"]) => void;
+  inicial: Plan;
+  onBorrador: (plan: Plan) => void;
+  onTerminar: (plan: Plan) => void;
 }
 
-function FormularioPlan({ reto, inicial, onGuardar }: FormularioPlanProps) {
-  const baseId = useId();
-  const [prediccion, setPrediccion] = useState(inicial.prediccion);
-  const [respuestas, setRespuestas] = useState<string[]>(() =>
-    inicial.respuestas.length === PREGUNTAS_DESCOMPONER.length
-      ? inicial.respuestas
-      : PREGUNTAS_DESCOMPONER.map(() => ""),
-  );
-  const [instrucciones, setInstrucciones] = useState(inicial.instrucciones.join("\n"));
-  const [guardado, setGuardado] = useState(false);
+/** Una pantalla por pregunta: la predicción, las cinco preguntas y las instrucciones. */
+const PANTALLAS = [
+  {
+    titulo: "Antes de empezar: ¿cuál creen que es la solución?",
+    ayuda: "Con sus palabras. No importa si después cambia: lo importante es pensar primero.",
+    ejemplo: "Ejemplo: primero aparece, después saluda y al final se esconde.",
+  },
+  ...PREGUNTAS_DESCOMPONER.map((titulo, i) => ({
+    titulo,
+    ayuda: `Pregunta ${i + 1} de ${PREGUNTAS_DESCOMPONER.length}. Una respuesta corta está bien.`,
+    ejemplo: "Escriban su respuesta con sus palabras",
+  })),
+  {
+    titulo: "¿Cuáles pueden ser las instrucciones del código?",
+    ayuda: "Una instrucción por línea, en orden, y al menos dos. Después las compararán con sus bloques.",
+    ejemplo: "1. Cuando empiece el programa\n2. Mostrar el personaje\n3. Decir hola",
+  },
+];
+const ULTIMA = PANTALLAS.length - 1;
+const ESPERA_BORRADOR = 500;
 
-  const respondidas = respuestas.filter((texto) => texto.trim().length > 0).length;
-  const lineas = instrucciones
+const separar = (texto: string) =>
+  texto
     .split("\n")
     .map((linea) => linea.replace(/^\s*\d+[.)]\s*/, "").trim())
     .filter((linea) => linea.length > 0);
-  const completo =
-    prediccion.trim().length > 0 && respondidas === PREGUNTAS_DESCOMPONER.length && lineas.length >= 2;
+
+function FormularioPlan({ reto, inicial, onBorrador, onTerminar }: FormularioPlanProps) {
+  const id = useId();
+  const campo = useRef<HTMLTextAreaElement>(null);
+  const [textos, setTextos] = useState<string[]>(() => [
+    inicial.prediccion,
+    ...PREGUNTAS_DESCOMPONER.map((_, i) => inicial.respuestas[i] ?? ""),
+    inicial.instrucciones.join("\n"),
+  ]);
+  const listas = textos.map((texto, i) => (i === ULTIMA ? separar(texto).length >= 2 : texto.trim() !== ""));
+  /* Al volver, abre en la primera pregunta que falta. */
+  const [pantalla, setPantalla] = useState(() => Math.max(0, listas.indexOf(false)));
+  const [cambio, setCambio] = useState(false);
+
+  const plan: Plan = {
+    prediccion: textos[0].trim(),
+    respuestas: textos.slice(1, ULTIMA),
+    instrucciones: separar(textos[ULTIMA]),
+  };
+  const guardarBorrador = useRef(() => {});
+  useEffect(() => {
+    guardarBorrador.current = () => onBorrador(plan);
+  });
+
+  /* Lo que escriben se guarda solo: si se va la luz o cambian de página, no se pierde. */
+  useEffect(() => {
+    if (!cambio) return;
+    const espera = window.setTimeout(() => guardarBorrador.current(), ESPERA_BORRADOR);
+    return () => window.clearTimeout(espera);
+  }, [textos, cambio]);
+
+  function ir(destino: number) {
+    if (cambio) guardarBorrador.current();
+    setPantalla(destino);
+    window.requestAnimationFrame(() => campo.current?.focus());
+  }
+
+  const actual = PANTALLAS[pantalla];
+  const faltan = listas.filter((lista) => !lista).length;
 
   return (
     <form
       onSubmit={(evento) => {
         evento.preventDefault();
-        onGuardar({ prediccion: prediccion.trim(), respuestas, instrucciones: lineas });
-        setGuardado(true);
+        if (pantalla < ULTIMA) {
+          ir(pantalla + 1);
+          return;
+        }
+        if (!planCompleto(plan)) {
+          ir(listas.indexOf(false));
+          return;
+        }
+        onTerminar(plan);
       }}
-      className="space-y-7"
     >
       <p className="m-0 text-[15px] text-gris">
         El reto: <b className="text-noche">{reto.descripcion}</b>
       </p>
 
-      <section>
-        <label htmlFor={`${baseId}-prediccion`} className="text-[16px] font-semibold text-noche">
-          Antes de empezar: ¿cuál crees que es la solución?
-        </label>
-        <p className="mt-0.5 mb-0 text-[13px] text-gris">
-          Con tus palabras. No importa si después cambia: lo importante es pensar primero.
-        </p>
-        <textarea
-          id={`${baseId}-prediccion`}
-          rows={2}
-          value={prediccion}
-          onChange={(evento) => {
-            setPrediccion(evento.target.value);
-            setGuardado(false);
-          }}
-          placeholder="Ejemplo: cuando presione F, el animal tiene que aparecer, saludar y esconderse."
-          className={CAMPO}
-        />
-      </section>
+      <ol className="m-0 mt-4 flex list-none gap-1.5 p-0" aria-label="Preguntas del plan">
+        {PANTALLAS.map((p, i) => (
+          <li key={p.titulo} className="min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => ir(i)}
+              aria-label={`${p.titulo} ${listas[i] ? "Respondida" : "Sin responder"}`}
+              aria-current={i === pantalla ? "step" : undefined}
+              className={cn(
+                "grid h-9 w-full place-items-center rounded-xl text-[14px] font-bold transition-colors",
+                i === pantalla
+                  ? "bg-noche text-white"
+                  : listas[i]
+                    ? "bg-lima text-[#3F6B00]"
+                    : "bg-perla text-gris hover:bg-lila-c",
+              )}
+            >
+              {listas[i] && i !== pantalla ? <Icono icono={iCheck} className="size-4" trazo={3} /> : i + 1}
+            </button>
+          </li>
+        ))}
+      </ol>
 
-      <section>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="m-0 text-[16px] font-semibold text-noche">Las cinco preguntas</p>
-          <span className="rounded-full bg-perla px-3 py-1 text-[13px] font-semibold text-gris">
-            {respondidas} de {PREGUNTAS_DESCOMPONER.length} respondidas
-          </span>
-        </div>
-        <ol className="mt-3 space-y-4">
-          {PREGUNTAS_DESCOMPONER.map((pregunta, indice) => {
-            const id = `${baseId}-${indice}`;
-            return (
-              <li key={pregunta} className="flex gap-4">
-                <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-noche text-[13px] font-bold text-white">
-                  {indice + 1}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <label htmlFor={id} className="block text-[15px] font-semibold text-noche">
-                    {pregunta}
-                  </label>
-                  <textarea
-                    id={id}
-                    rows={2}
-                    value={respuestas[indice]}
-                    onChange={(evento) => {
-                      const valor = evento.target.value;
-                      setGuardado(false);
-                      setRespuestas((actual) =>
-                        actual.map((texto, posicion) => (posicion === indice ? valor : texto)),
-                      );
-                    }}
-                    placeholder="Escribe tu respuesta con tus palabras"
-                    className={CAMPO}
-                  />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      <label htmlFor={id} className="mt-6 block font-heading text-[clamp(20px,2vw,25px)] leading-tight font-semibold text-noche">
+        {actual.titulo}
+      </label>
+      <p id={`${id}-ayuda`} className="mt-1.5 mb-0 text-[15px] text-gris">
+        {actual.ayuda}
+      </p>
+      <textarea
+        id={id}
+        ref={campo}
+        rows={pantalla === ULTIMA ? 5 : 3}
+        value={textos[pantalla]}
+        aria-describedby={`${id}-ayuda`}
+        onChange={(evento) => {
+          const valor = evento.target.value;
+          setCambio(true);
+          setTextos((previos) => previos.map((texto, i) => (i === pantalla ? valor : texto)));
+        }}
+        onBlur={() => cambio && guardarBorrador.current()}
+        placeholder={actual.ejemplo}
+        className="mt-3 block w-full resize-y rounded-2xl border border-border bg-perla px-4 py-3 text-[17px] leading-relaxed text-noche outline-none transition-[box-shadow,border-color] placeholder:text-gris/80 focus:border-morado focus:ring-[3px] focus:ring-morado/25"
+      />
 
-      <section>
-        <label htmlFor={`${baseId}-instrucciones`} className="text-[16px] font-semibold text-noche">
-          ¿Cuáles pueden ser las instrucciones del código?
-        </label>
-        <p className="mt-0.5 mb-0 text-[13px] text-gris">
-          Una instrucción por línea, en orden. Después las compararás con tus bloques.
-        </p>
-        <textarea
-          id={`${baseId}-instrucciones`}
-          rows={5}
-          value={instrucciones}
-          onChange={(evento) => {
-            setInstrucciones(evento.target.value);
-            setGuardado(false);
-          }}
-          placeholder={"1. Cuando presionen la tecla F\n2. Mostrar el animal\n3. Decir hola\n4. Esperar un segundo\n5. Esconderlo"}
-          className={`${CAMPO} font-mono text-[14px]`}
-        />
-        {lineas.length > 0 && (
-          <p className="mt-1.5 mb-0 text-[13px] text-gris">
-            {lineas.length} {lineas.length === 1 ? "instrucción" : "instrucciones"} escritas.
-          </p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {pantalla > 0 && (
+          <BotonPixi type="button" tono="blanco" onClick={() => ir(pantalla - 1)}>
+            <Icono icono={iAtras} className="size-4" />
+            Anterior
+          </BotonPixi>
         )}
-      </section>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <BotonPixi type="submit" tono="lima" disabled={!completo}>
-          Guardar mi plan
+        <BotonPixi type="submit" tono="lima" disabled={!listas[pantalla]}>
+          {pantalla === ULTIMA ? (faltan === 0 ? "Guardar mi plan" : "Ver lo que falta") : "Siguiente"}
+          {pantalla < ULTIMA && <Icono icono={iFlecha} className="size-4" />}
         </BotonPixi>
-        {guardado && (
-          <p role="status" className="m-0 text-[15px] font-semibold text-morado-2">
-            ¡Tienes un plan! Pasa a ordenar los bloques y luego compara.
-          </p>
-        )}
-        {!completo && !guardado && (
-          <p className="m-0 text-[14px] text-gris">
-            Predice, responde las cinco preguntas y escribe al menos dos instrucciones.
-          </p>
-        )}
+        <p className="m-0 text-[14px] text-gris" role="status">
+          {faltan === 0 ? "¡Todo respondido!" : `${faltan === 1 ? "Falta" : "Faltan"} ${faltan} de ${PANTALLAS.length}.`} Se guarda solo.
+        </p>
       </div>
     </form>
   );
 }
 
 /**
- * Paso 1: antes de tocar un bloque, la pareja predice la solución,
- * responde las cinco preguntas y escribe las instrucciones con sus palabras.
+ * Paso 1: antes de tocar un bloque, la pareja predice la solución, responde las cinco
+ * preguntas y escribe las instrucciones con sus palabras, de a una por pantalla.
  * Ese plan se compara después con los bloques que armen.
  */
 export function PasoDescomponer({ reto }: PasoDescomponerProps) {
@@ -168,7 +185,11 @@ export function PasoDescomponer({ reto }: PasoDescomponerProps) {
       key={cargado ? "guardado" : "inicial"}
       reto={reto}
       inicial={estado.plan}
-      onGuardar={(plan) => actualizarReto((actual) => ({ ...actual, plan }))}
+      onBorrador={(plan) => actualizarReto((actual) => ({ ...conTrabajo(actual), plan }))}
+      onTerminar={(plan) => {
+        sonar("acierto");
+        actualizarReto((actual) => ({ ...conPasoHecho(actual, "descomponer"), plan }));
+      }}
     />
   );
 }

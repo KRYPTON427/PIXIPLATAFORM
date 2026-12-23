@@ -8,6 +8,7 @@ import { MASCOTAS } from "@/components/retos/mascotas";
 import { useEstadoLocal } from "@/lib/retos/estado-local";
 import { infoNivel } from "@/lib/retos/niveles";
 import { TOTAL_PASOS } from "@/lib/retos/pasos";
+import { pasosHechos, retosDePareja } from "@/lib/retos/progreso";
 import { formatoNota, notaBase } from "@/lib/retos/puntos-extra";
 import type { Clase, Nivel, PasoId } from "@/lib/retos/types";
 import { useClaseActiva } from "@/lib/retos/docente";
@@ -26,7 +27,6 @@ const MASCOTA_RETO: PasoId[] = ["descomponer", "encontrar-error", "construir"];
 /** Computadores que se muestran en el panel; el resto está en «Notas por computador». */
 const VISIBLES = 5;
 const NOMBRE_PLATAFORMA = { mblock: "mBlock", microbit: "micro:bit" } as const;
-const normalizar = (nombre: string) => nombre.trim().toLowerCase();
 
 /**
  * «Retos de la clase»: el docente elige el curso y el reto y ve la nota de cada computador.
@@ -51,30 +51,19 @@ export function RetosDeLaClase({
   const reto = retos.find((r) => r.slug === retoSlug) ?? retos[0];
   if (!clase || !reto) return null;
 
-  /** Pasos terminados por una pareja en el reto elegido. Primero lo guardado en este equipo, luego los datos de la clase. */
-  function pasosDe(pareja: [string, string]): number {
-    const nombres = pareja.map(normalizar).sort().join("|");
-    const clave = Object.keys(estado.retos).find((k) => {
-      const [id, slug] = k.split("::");
-      return slug === reto.slug && id.split("|").slice(1).map(normalizar).sort().join("|") === nombres;
-    });
-    if (clave) {
-      return Object.values(estado.retos[clave].metas).filter((meta) => meta === "cumplida").length;
-    }
-    const fila = clase.estudiantes.find((e) => normalizar(e.nombre) === normalizar(pareja.join(" y ")));
-    if (!fila || fila.retoActual !== reto.slug) return 0;
-    return fila.estado === "listo" ? TOTAL_PASOS : Math.max(0, fila.pasoActual - 1);
-  }
+  /** Pasos terminados por una pareja en un reto, según lo que de verdad han hecho. */
+  const pasosDe = (pareja: [string, string], slug: string) => pasosHechos(retosDePareja(estado.retos, pareja)[slug]).length;
 
   const filas = clase.computadores
     .map((computador) => {
-      const pasos = pasosDe(computador.estudiantes);
+      const pasos = pasosDe(computador.estudiantes, reto.slug);
       return { ...computador, pasos, nota: pasos > 0 ? notaBase(pasos, TOTAL_PASOS) : null };
     })
     .sort((a, b) => (b.nota ?? 0) - (a.nota ?? 0) || a.numero - b.numero);
   const conNota = filas.filter((f) => f.nota !== null);
   const promedio = conNota.length > 0 ? conNota.reduce((s, f) => s + (f.nota ?? 0), 0) / conNota.length : null;
-  const terminaron = (slug: string) => clase.avancePorReto.find((a) => a.reto === slug)?.listos ?? 0;
+  const terminaron = (slug: string) =>
+    clase.computadores.filter((pc) => pasosDe(pc.estudiantes, slug) === TOTAL_PASOS).length;
 
   return (
     <section aria-labelledby="retos-titulo" className="space-y-3">
@@ -155,8 +144,8 @@ export function RetosDeLaClase({
               <span className="w-24 shrink-0 text-gris">
                 {fila.pasos === 0 ? "Sin empezar" : `${fila.pasos} de ${TOTAL_PASOS} pasos`}
               </span>
-              <b className={cn("w-10 shrink-0 text-right text-[15px]", fila.nota === null ? "text-gris" : "text-noche")}>
-                {fila.nota !== null ? formatoNota(fila.nota) : "—"}
+              <b className={cn("w-16 shrink-0 text-right", fila.nota === null ? "text-[13px] font-normal text-gris" : "text-[15px] text-noche")}>
+                {fila.nota !== null ? formatoNota(fila.nota) : "Sin nota"}
               </b>
             </li>
           ))}
@@ -166,7 +155,7 @@ export function RetosDeLaClase({
             Ver los {filas.length} computadores
           </Link>
         )}
-        <p className="m-0 mt-2 text-[12px] text-gris">
+        <p className="m-0 mt-2 text-[13px] text-gris">
           La nota del reto sale de los pasos terminados: los 5 pasos son 5,0. Cada computador es una pareja.
         </p>
       </div>

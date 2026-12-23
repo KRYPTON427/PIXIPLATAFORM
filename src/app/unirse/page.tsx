@@ -32,7 +32,7 @@ export default async function UnirsePage() {
         ¿No vas a unirte a una clase?{" "}
         <Link
           href="/entrar/docente"
-          className="font-semibold text-morado underline underline-offset-4"
+          className="font-semibold text-morado-2 underline underline-offset-4"
         >
           Iniciar sesión
         </Link>

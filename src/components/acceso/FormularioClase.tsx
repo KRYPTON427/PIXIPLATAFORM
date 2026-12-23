@@ -1,8 +1,7 @@
 "use client";
 
 import { useClasesDocente } from "@/lib/retos/clases-docente";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDesktop } from "@fortawesome/free-solid-svg-icons";
+import { iComputador, Icono } from "@/components/ui/Icono";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
@@ -144,7 +143,7 @@ export function FormularioClase({ clases: clasesBase }: FormularioClaseProps) {
                 setComputador(null);
                 setBusqueda("");
               }}
-              className="text-[12.5px] font-semibold text-gris underline underline-offset-4"
+              className="text-[13px] font-semibold text-gris underline underline-offset-4"
             >
               Borrar código
             </button>
@@ -156,7 +155,7 @@ export function FormularioClase({ clases: clasesBase }: FormularioClaseProps) {
           </p>
         )}
         {(estadoCodigo === "error" || codigoDesconocido) && (
-          <p role="alert" className="mt-1.5 text-center text-[13px] font-semibold text-coral">
+          <p role="alert" className="mt-1.5 text-center text-[13px] font-semibold text-error">
             {codigoDesconocido ? "Ese código no es de ninguna clase. Revísenlo con su docente." : "Faltan letras: el código tiene seis."}
           </p>
         )}
@@ -167,8 +166,8 @@ export function FormularioClase({ clases: clasesBase }: FormularioClaseProps) {
           ¿En qué computador están?
         </label>
         <div className="relative mt-1.5">
-          <FontAwesomeIcon
-            icon={faDesktop}
+          <Icono
+            icono={iComputador}
             className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gris"
           />
           <input

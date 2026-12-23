@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iMas } from "@/components/ui/Icono";
 import { useState, type FormEvent } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 import { Selector } from "@/components/ui/Selector/Selector";
@@ -65,7 +64,7 @@ export function CrearCurso({ usados, alCrear, alCancelar }: CrearCursoProps) {
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <BotonPixi type="submit" tono="lima" className="h-11 text-[15px]" disabled={!nombre.trim()}>
-          <FontAwesomeIcon icon={faPlus} className="size-3.5" />
+          <Icono icono={iMas} className="size-3.5" />
           Crear curso
         </BotonPixi>
         {alCancelar && (

@@ -1,14 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCircleCheck,
-  faLightbulb,
-  faPlay,
-  faRotateLeft,
-  faStop,
-  faTriangleExclamation,
-} from "@fortawesome/free-solid-svg-icons";
+import { iAlerta, iBombillo, Icono, iDeshacer, iDetener, iListo, iReproducir } from "@/components/ui/Icono";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 import { ChipNivel } from "@/components/retos/ChipNivel";
@@ -169,12 +161,12 @@ export function EntornoPython({ actividad }: { actividad?: ActividadPython }) {
               onClick={() => void ejecutar()}
               disabled={motor.estado !== "listo"}
             >
-              <FontAwesomeIcon icon={faPlay} className="size-3.5" />
+              <Icono icono={iReproducir} className="size-3.5" />
               Ejecutar
             </BotonPixi>
             {ocupado && (
               <button type="button" className={styles.detener} onClick={motor.detener}>
-                <FontAwesomeIcon icon={faStop} className="size-3" />
+                <Icono icono={iDetener} className="size-3" />
                 Detener
               </button>
             )}
@@ -187,7 +179,7 @@ export function EntornoPython({ actividad }: { actividad?: ActividadPython }) {
               }}
               disabled={codigo === inicial}
             >
-              <FontAwesomeIcon icon={faRotateLeft} className="size-3" />
+              <Icono icono={iDeshacer} className="size-3" />
               Código inicial
             </button>
             <span className={styles.herramientas}>
@@ -314,7 +306,7 @@ export function EntornoPython({ actividad }: { actividad?: ActividadPython }) {
             {error && (
               <div className={styles.error} role="alert">
                 <p className={styles.errorTitulo}>
-                  <FontAwesomeIcon icon={faTriangleExclamation} />
+                  <Icono icono={iAlerta} />
                   {error.linea ? `Error en la línea ${error.linea}` : "El programa se detuvo"}
                 </p>
                 <p className={styles.errorTexto}>{error.explicacion}</p>
@@ -324,7 +316,7 @@ export function EntornoPython({ actividad }: { actividad?: ActividadPython }) {
 
             {revision?.tipo === "bien" && (
               <div className={styles.bien} role="status">
-                <FontAwesomeIcon icon={faCircleCheck} />
+                <Icono icono={iListo} />
                 <div>
                   <b>¡Lo lograron!</b>
                   <span>
@@ -341,7 +333,7 @@ export function EntornoPython({ actividad }: { actividad?: ActividadPython }) {
                 </p>
                 {verPista ? (
                   <p className={styles.pista}>
-                    <FontAwesomeIcon icon={faLightbulb} /> {actividad.pista}
+                    <Icono icono={iBombillo} /> {actividad.pista}
                   </p>
                 ) : (
                   <button type="button" onClick={() => setVerPista(true)}>

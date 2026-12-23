@@ -14,7 +14,15 @@
  */
 
 /* global loadPyodide */
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js");
+const VERSION = "0.27.2";
+/* Primero la copia que sirve la misma plataforma; si falta, la de internet. */
+let base = new URL(`/python/pyodide-${VERSION}/`, self.location.origin).href;
+try {
+  importScripts(`${base}pyodide.js`);
+} catch {
+  base = `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`;
+  importScripts(`${base}pyodide.js`);
+}
 
 const RECOGER_FIGURAS = `
 import io, base64
@@ -32,7 +40,7 @@ let pyodide = null;
 
 const listo = (async () => {
   try {
-    pyodide = await loadPyodide();
+    pyodide = await loadPyodide({ indexURL: base });
     // input() no está disponible: devuelve fin de archivo y Python lanza EOFError.
     pyodide.setStdin({ stdin: () => null });
     await pyodide.runPythonAsync("import warnings\nwarnings.filterwarnings('ignore')");

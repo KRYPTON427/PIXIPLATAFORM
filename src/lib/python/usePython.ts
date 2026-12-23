@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { leerConfigPlataforma } from "@/lib/admin/admin";
+import { leerConfigPlataforma, useConfigPlataforma } from "@/lib/admin/admin";
 import { errorDeTiempo, interpretarError, type ErrorPython } from "./errores";
 
 export type EstadoMotor = "cargando" | "listo" | "ocupado" | "fallo";
@@ -19,8 +19,6 @@ export interface ResultadoPython {
   detenido?: boolean;
 }
 
-/** Segundos que puede correr un programa antes de detenerlo (no cuenta la descarga de librerías). */
-const LIMITE_SEGUNDOS = 10;
 const RUTA_MOTOR = "/python/motor.js";
 /** Una figura válida es solo base64 de PNG; cualquier otra cosa se descarta. */
 const BASE64 = /^[A-Za-z0-9+/=]+$/;
@@ -38,6 +36,8 @@ interface Pendiente {
  * devuelve la salida, los gráficos y el error explicado. Se puede detener en cualquier momento.
  */
 export function usePython() {
+  /** Segundos que puede correr un programa (no cuenta la descarga de librerías). Los define el administrador. */
+  const { limitePython } = useConfigPlataforma();
   const [estado, setEstado] = useState<EstadoMotor>("cargando");
   const [fase, setFase] = useState<FaseEjecucion>(null);
   const [paquetes, setPaquetes] = useState<string[]>([]);
@@ -150,5 +150,5 @@ export function usePython() {
     [],
   );
 
-  return { estado, fase, paquetes, ejecutar, detener: () => detenerInterno(false), limite: LIMITE_SEGUNDOS };
+  return { estado, fase, paquetes, ejecutar, detener: () => detenerInterno(false), limite: limitePython };
 }

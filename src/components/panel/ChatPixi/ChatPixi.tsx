@@ -1,8 +1,8 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faVolumeHigh, faVolumeXmark, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
+import { iCerrar, Icono, iSilencio, iVoz } from "@/components/ui/Icono";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -129,7 +129,7 @@ export function ChatPixi() {
     computadores: estadoGlobal.configDocente.computadoresPorClase?.[c.codigo] ?? c.computadores,
   }));
   const marco = useMarcoPanel();
-  const sinMovimiento = useReducedMotion();
+  const sinMovimiento = useMovimientoReducido();
   const voz = useVozPixi();
   const funciones = useFunciones();
   const [abierto, setAbierto] = useState(false);
@@ -367,7 +367,7 @@ export function ChatPixi() {
                   aria-label={voz.silenciada ? "Activar la voz y los sonidos" : "Silenciar la voz y los sonidos"}
                   title={voz.silenciada ? "Activar la voz" : "Silenciar la voz"}
                 >
-                  <FontAwesomeIcon icon={voz.silenciada ? faVolumeXmark : faVolumeHigh} />
+                  <Icono icono={voz.silenciada ? iSilencio : iVoz} />
                 </button>
               )}
               <button
@@ -379,7 +379,7 @@ export function ChatPixi() {
                 }}
                 aria-label="Cerrar el chat"
               >
-                <FontAwesomeIcon icon={faXmark} />
+                <Icono icono={iCerrar} />
               </button>
             </header>
 

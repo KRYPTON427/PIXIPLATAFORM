@@ -39,6 +39,9 @@ export function DocentesAdmin() {
 
   return (
     <div className="space-y-4">
+        <p className="rounded-2xl bg-lila-c px-4 py-3 text-[14px] text-noche">
+          <b>Datos de ejemplo.</b> Esta lista será real cuando se conecte la base de datos.
+        </p>
       <div className="flex flex-wrap items-center gap-2">
         {[{ id: "todos", nombre: "Todos" }, ...colegios].map((c) => (
           <button
@@ -73,7 +76,7 @@ export function DocentesAdmin() {
       <div className="overflow-x-auto rounded-3xl bg-white shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
         <table className="w-full min-w-[860px] border-collapse text-left text-[14px]">
           <thead>
-            <tr className="text-[12.5px] text-gris">
+            <tr className="text-[13px] text-gris">
               <th className="px-5 py-3 font-semibold">Docente</th>
               <th className="px-3 py-3 font-semibold">Colegio</th>
               <th className="px-3 py-3 text-center font-semibold">Cursos</th>
@@ -103,7 +106,7 @@ export function DocentesAdmin() {
                       aria-label={`${puede ? "Quitar" : "Dar"} acceso a ${d.nombre}`}
                       onClick={() => alternarDocente(d.id)}
                       disabled={d.id === "local"}
-                      className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-semibold disabled:opacity-60", puede ? "bg-lima text-noche" : "bg-perla text-gris")}
+                      className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-semibold disabled:opacity-60", puede ? "bg-lima text-noche" : "bg-perla text-gris")}
                     >
                       <i className={cn("size-2 rounded-full", puede ? "bg-[#3F6B00]" : "bg-gris")} />
                       {puede ? "Activo" : "Sin acceso"}

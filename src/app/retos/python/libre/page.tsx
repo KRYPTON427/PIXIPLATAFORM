@@ -17,7 +17,7 @@ export default function PythonLibrePage() {
         ]}
       />
       <div className="px-[clamp(16px,3vw,40px)] py-6">
-        <h1 className="m-0 mb-4 font-heading text-[28px] font-semibold tracking-tight text-noche">Espacio libre</h1>
+        <h1 className="m-0 mb-4 font-heading text-[28px] leading-tight font-semibold tracking-tight text-noche">Espacio libre</h1>
         <EntornoPython />
       </div>
     </>

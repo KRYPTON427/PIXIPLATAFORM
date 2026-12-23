@@ -3,6 +3,9 @@
 import { useId, useState } from "react";
 import { BloquesSVG } from "@/components/retos/Bloques/BloquesSVG";
 import { BotonPixi } from "@/components/retos/BotonPixi";
+import { useEstadoReto } from "@/lib/retos/estado-local";
+import { conPasoHecho } from "@/lib/retos/progreso";
+import { sonar } from "@/lib/sonidos";
 import type { Reto } from "@/lib/retos/types";
 
 interface PasoModificarProps {
@@ -11,8 +14,27 @@ interface PasoModificarProps {
 
 /** Paso 5: cambiar algo del programa y contar qué pasó. */
 export function PasoModificar({ reto }: PasoModificarProps) {
+  const { reto: estado, actualizarReto, cargado } = useEstadoReto(reto.slug);
+  return (
+    <FormularioModificar
+      key={cargado ? "guardado" : "inicial"}
+      reto={reto}
+      inicial={estado.bitacora ?? ""}
+      onGuardar={(bitacora) => {
+        sonar("premio");
+        actualizarReto((actual) => ({ ...conPasoHecho(actual, "modificar"), bitacora }));
+      }}
+    />
+  );
+}
+
+function FormularioModificar({
+  reto,
+  inicial,
+  onGuardar,
+}: PasoModificarProps & { inicial: string; onGuardar: (bitacora: string) => void }) {
   const bitacoraId = useId();
-  const [bitacora, setBitacora] = useState("");
+  const [bitacora, setBitacora] = useState(inicial);
   const [hecho, setHecho] = useState(false);
 
   return (
@@ -33,6 +55,7 @@ export function PasoModificar({ reto }: PasoModificarProps) {
       <form
         onSubmit={(evento) => {
           evento.preventDefault();
+          onGuardar(bitacora.trim());
           setHecho(true);
         }}
         className="flex flex-col gap-4"
@@ -57,7 +80,7 @@ export function PasoModificar({ reto }: PasoModificarProps) {
           </BotonPixi>
           {hecho && (
             <p role="status" className="m-0 text-[15px] font-semibold text-morado-2">
-              ¡Reto completo! Primero pensaste, luego programaste.
+              Guardado. Su docente puede ver que terminaron este paso.
             </p>
           )}
         </div>

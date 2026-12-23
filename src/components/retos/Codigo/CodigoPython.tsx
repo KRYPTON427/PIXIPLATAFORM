@@ -1,7 +1,7 @@
 "use client";
 
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import styles from "./CodigoPython.module.css";
 
@@ -69,7 +69,7 @@ const VELOCIDAD = 34;
 
 /** Programa en Python con números de línea y colores. Puede escribirse letra por letra. */
 export function CodigoPython({ codigo, escribir, ventana, archivo, detalle, className, etiqueta }: CodigoPythonProps) {
-  const sinMovimiento = useReducedMotion();
+  const sinMovimiento = useMovimientoReducido();
   const lineas = codigo.replace(/\n+$/, "").split("\n");
   const total = lineas.reduce((suma, l) => suma + l.length, 0);
   const animar = Boolean(escribir) && !sinMovimiento;

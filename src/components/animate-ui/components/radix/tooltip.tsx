@@ -54,7 +54,7 @@ function TooltipContent({
       <TooltipContentPrimitive
         sideOffset={sideOffset}
         className={cn(
-          'bg-noche text-white z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-balance shadow-[0_10px_24px_-10px_rgba(14,10,24,0.6)]',
+          'bg-noche text-white z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-lg px-2.5 py-1.5 text-[13px] font-semibold text-balance shadow-[0_10px_24px_-10px_rgba(14,10,24,0.6)]',
           className,
         )}
         {...props}

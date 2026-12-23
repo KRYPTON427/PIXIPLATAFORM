@@ -1,8 +1,8 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
+import { iChevronDerecha, Icono } from "@/components/ui/Icono";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -186,7 +186,7 @@ const FILAS: Fila[] = [
 
 /** «Así funciona Pixi Code»: filas alternadas con una vista real de cada parte de la plataforma. */
 export function ComoFunciona() {
-  const sinMovimiento = useReducedMotion();
+  const sinMovimiento = useMovimientoReducido();
   const aparecer = (desdeIzquierda: boolean) =>
     sinMovimiento
       ? {}
@@ -218,7 +218,7 @@ export function ComoFunciona() {
                 <p>{fila.texto}</p>
                 <Link href={fila.enlace.href} className={styles.enlace}>
                   {fila.enlace.texto}
-                  <FontAwesomeIcon icon={faChevronRight} />
+                  <Icono icono={iChevronDerecha} />
                 </Link>
               </motion.div>
             </div>

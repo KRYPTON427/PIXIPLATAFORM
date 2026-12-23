@@ -29,8 +29,6 @@ export function claseDesdeCreada(c: ClaseCreada): Clase {
     codigo: c.codigo,
     nombre: `Clase ${c.nombre}`,
     grado: `Grado ${infoGrado(c.grado).nombre}, curso ${c.nombre}`,
-    estudiantes: [],
-    avancePorReto: [],
     computadores: c.computadores,
     ayudasPorReto: 3,
   };

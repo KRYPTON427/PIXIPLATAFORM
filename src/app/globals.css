@@ -19,6 +19,8 @@
   --gris: #5B5768;
   --cielo: #9FC8FF;
   --coral: #FF4D6D;
+  /* Coral oscuro para textos de error: se lee bien sobre fondos claros */
+  --error: #C4213F;
 
   /* Fondo holográfico suave (referencia Kard): rosa, azul, durazno y verde lima difuminados */
   --fondo-holo:
@@ -119,6 +121,7 @@
   --color-gris: var(--gris);
   --color-cielo: var(--cielo);
   --color-coral: var(--coral);
+  --color-error: var(--error);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -172,6 +175,15 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Íconos de Pixi: crecen con el texto si nadie les da tamaño */
+  .icono-pixi {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.18em;
   }
 
   button:not(:disabled),

@@ -7,8 +7,10 @@ import { useEstadoLocal } from "@/lib/retos/estado-local";
 import { gradoDePareja, infoGrado } from "@/lib/retos/grados";
 import { infoNivel } from "@/lib/retos/niveles";
 import { datosDePareja } from "@/lib/retos/parejas";
+import { TOTAL_PASOS } from "@/lib/retos/pasos";
+import { avanceDePareja } from "@/lib/retos/progreso";
 import { formatoBono, formatoNota } from "@/lib/retos/puntos-extra";
-import type { Computador, EstudianteClase } from "@/lib/retos/types";
+import type { Computador } from "@/lib/retos/types";
 import { useClaseActiva } from "@/lib/retos/docente";
 import { descargarCsv, nombreArchivo } from "@/lib/csv";
 import { cn } from "@/lib/utils";
@@ -17,7 +19,6 @@ interface ClasePerfiles {
   codigo: string;
   nombre: string;
   computadores: Computador[];
-  estudiantes: EstudianteClase[];
 }
 
 /**
@@ -91,9 +92,7 @@ export function PerfilesEstudiantes({ clases: clasesBase, titulos }: { clases: C
           );
           const avatar = AVATARES.find((a) => a.id === perfil.avatar);
           const fondo = FONDOS.find((f) => f.id === perfil.avatarFondo) ?? FONDOS[0];
-          const fila = clase.estudiantes.find(
-            (e) => e.nombre.toLowerCase() === computador.estudiantes.join(" y ").toLowerCase(),
-          );
+          const { actual } = avanceDePareja(estado.retos, computador.estudiantes);
           const historial = perfil.historialPixi ?? [];
           const grado = perfil.grado ?? gradoDePareja(clase.codigo, computador.estudiantes);
           return (
@@ -117,7 +116,7 @@ export function PerfilesEstudiantes({ clases: clasesBase, titulos }: { clases: C
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="m-0 text-[12.5px] font-semibold text-gris">Computador {computador.numero}</p>
+                  <p className="m-0 text-[13px] font-semibold text-gris">Computador {computador.numero}</p>
                   {perfil.apodo && (
                     <p className="m-0 truncate font-heading text-[18px] font-semibold text-noche">{perfil.apodo}</p>
                   )}
@@ -141,7 +140,9 @@ export function PerfilesEstudiantes({ clases: clasesBase, titulos }: { clases: C
                 <div>
                   <dt className="text-gris">Reto actual</dt>
                   <dd className="m-0 font-semibold text-noche">
-                    {fila ? `${titulos[fila.retoActual] ?? fila.retoActual}, paso ${fila.pasoActual}` : "Sin datos"}
+                    {actual
+                      ? `${titulos[actual.reto] ?? actual.reto}, ${actual.estado === "listo" ? "terminado" : `paso ${actual.pasoActual} de ${TOTAL_PASOS}`}`
+                      : "Sin empezar"}
                   </dd>
                 </div>
                 <div>

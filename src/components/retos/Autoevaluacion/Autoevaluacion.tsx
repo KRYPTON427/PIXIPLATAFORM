@@ -53,9 +53,9 @@ export function Autoevaluacion() {
                 ? `Ya hicieron la prueba. Acertaron ${perfil.aciertosPrueba} de ${PRUEBA_INICIAL.length}.`
                 : "Ya tienen un nivel."}
             </p>
-            <h2 className="mt-1 mb-0 font-heading text-[26px] font-semibold tracking-tight text-noche">
+            <h1 className="mt-1 mb-0 font-heading text-[26px] font-semibold tracking-tight text-noche">
               Su nivel: {actual.nombre}
-            </h2>
+            </h1>
             <p className="mt-2 mb-0 text-[15px] leading-relaxed text-noche">{actual.descripcion}</p>
           </div>
         </section>
@@ -117,9 +117,9 @@ export function Autoevaluacion() {
 
       {etapa === "percepcion" && (
         <section className="mt-6">
-          <h2 className="m-0 font-heading text-[28px] font-semibold tracking-tight text-noche">
+          <h1 className="m-0 font-heading text-[28px] leading-tight font-semibold tracking-tight text-noche">
             ¿Qué tan capaz te sientes programando con bloques?
-          </h2>
+          </h1>
           <p className="mt-2 mb-0 text-[15px] text-gris">
             No hay respuesta mala. Sirve para empezar en el nivel justo y crecer desde ahí.
           </p>
@@ -160,9 +160,9 @@ export function Autoevaluacion() {
             terminar();
           }}
         >
-          <h2 className="m-0 font-heading text-[28px] font-semibold tracking-tight text-noche">
+          <h1 className="m-0 font-heading text-[28px] leading-tight font-semibold tracking-tight text-noche">
             Tres preguntas rápidas
-          </h2>
+          </h1>
           {PRUEBA_INICIAL.map((pregunta, i) => (
             <fieldset key={pregunta.pregunta} className="rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
               <legend className="float-left mb-1 w-full p-0 text-[15px] leading-snug font-semibold text-noche">
@@ -203,9 +203,9 @@ export function Autoevaluacion() {
               <p className="m-0 text-[15px] font-semibold text-morado-2">
                 Acertaste {aciertos} de {PRUEBA_INICIAL.length}
               </p>
-              <h2 className="mt-1 mb-0 font-heading text-[26px] font-semibold tracking-tight text-noche">
+              <h1 className="mt-1 mb-0 font-heading text-[26px] font-semibold tracking-tight text-noche">
                 Nivel recomendado: {infoNivel(recomendacion.nivel).nombre}
-              </h2>
+              </h1>
               <p className="mt-2 mb-0 text-[15px] leading-relaxed text-noche">{recomendacion.mensaje}</p>
             </div>
           </div>

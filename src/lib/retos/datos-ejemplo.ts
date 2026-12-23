@@ -1,13 +1,5 @@
 import { bandera, bloque, entrada, menu, sombrero } from "./bloques";
-import type {
-  Carpeta,
-  Clase,
-  Docente,
-  Estudiante,
-  ProgresoReto,
-  ResumenProgreso,
-  Reto,
-} from "./types";
+import type { Carpeta, Clase, Docente, Reto } from "./types";
 
 /*
  * Datos de ejemplo para ver la interfaz funcionando.
@@ -372,51 +364,6 @@ export const RETOS: Reto[] = [
   },
 ];
 
-export const PROGRESO: ProgresoReto[] = [
-  {
-    reto: "tecla-f-aparece-el-animal",
-    pasoActual: 3,
-    estado: "en-curso",
-    completados: ["descomponer", "ordenar"],
-    actualizado: "Hace 12 min",
-  },
-  {
-    reto: "barra-de-volumen",
-    pasoActual: 1,
-    estado: "nuevo",
-    completados: [],
-    actualizado: "Hace 45 min",
-  },
-  {
-    reto: "semaforo-con-leds",
-    pasoActual: 5,
-    estado: "listo",
-    completados: ["descomponer", "ordenar", "encontrar-error", "construir", "modificar"],
-    actualizado: "Ayer",
-  },
-  {
-    reto: "gato-que-persigue",
-    pasoActual: 5,
-    estado: "en-curso",
-    completados: ["descomponer", "ordenar", "encontrar-error", "construir"],
-    actualizado: "Hace 2 días",
-  },
-  {
-    reto: "baile-con-musica",
-    pasoActual: 5,
-    estado: "listo",
-    completados: ["descomponer", "ordenar", "encontrar-error", "construir", "modificar"],
-    actualizado: "La semana pasada",
-  },
-  {
-    reto: "contador-de-pasos",
-    pasoActual: 1,
-    estado: "nuevo",
-    completados: [],
-    actualizado: "Sin empezar",
-  },
-];
-
 export const CARPETAS: Carpeta[] = [
   {
     slug: "mblock",
@@ -444,18 +391,6 @@ export const CARPETAS: Carpeta[] = [
   },
 ];
 
-export const RESUMEN: ResumenProgreso = {
-  completados: 2,
-  total: 6,
-  insignias: 3,
-};
-
-/* Trabajan de a dos por computador: la «estudiante» del panel es la pareja. */
-export const ESTUDIANTE: Estudiante = {
-  nombre: "Ana Pérez y Laura Gómez",
-  clase: "701",
-};
-
 export const DOCENTE: Docente = {
   nombre: "Albeiro Ramos Saldaña",
   institucion: "Liceo Femenino Mercedes Nariño",
@@ -467,22 +402,6 @@ export const CLASES: Clase[] = [
     codigo: "PIXI7A",
     nombre: "Clase 701",
     grado: "Grado séptimo, curso 701",
-    estudiantes: [
-      { id: "p1", nombre: "Ana Pérez y Laura Gómez", retoActual: "tecla-f-aparece-el-animal", pasoActual: 3, estado: "en-curso", retosCompletados: 2, ultimoAcceso: "Hace 12 min" },
-      { id: "p2", nombre: "Valentina Ruiz y Sofía Castro", retoActual: "gato-que-persigue", pasoActual: 5, estado: "en-curso", retosCompletados: 2, ultimoAcceso: "Hace 20 min" },
-      { id: "p3", nombre: "Isabella Mora y Mariana Díaz", retoActual: "semaforo-con-leds", pasoActual: 5, estado: "listo", retosCompletados: 3, ultimoAcceso: "Hace 1 h" },
-      { id: "p4", nombre: "Camila Rojas y Gabriela Torres", retoActual: "barra-de-volumen", pasoActual: 1, estado: "nuevo", retosCompletados: 1, ultimoAcceso: "Ayer" },
-      { id: "p5", nombre: "Daniela León y Juliana Vargas", retoActual: "tecla-f-aparece-el-animal", pasoActual: 2, estado: "en-curso", retosCompletados: 1, ultimoAcceso: "Ayer" },
-      { id: "p6", nombre: "Salomé Ortiz y Emma Pardo", retoActual: "baile-con-musica", pasoActual: 4, estado: "en-curso", retosCompletados: 2, ultimoAcceso: "Hace 2 días" },
-    ],
-    avancePorReto: [
-      { reto: "tecla-f-aparece-el-animal", listos: 3, enCurso: 2 },
-      { reto: "gato-que-persigue", listos: 2, enCurso: 1 },
-      { reto: "baile-con-musica", listos: 1, enCurso: 1 },
-      { reto: "barra-de-volumen", listos: 2, enCurso: 1 },
-      { reto: "semaforo-con-leds", listos: 3, enCurso: 1 },
-      { reto: "contador-de-pasos", listos: 1, enCurso: 0 },
-    ],
     computadores: [
       { numero: 1, estudiantes: ["Ana Pérez", "Laura Gómez"] },
       { numero: 2, estudiantes: ["Sara Camila García", "Danna Michell Perdomo"] },
@@ -498,19 +417,6 @@ export const CLASES: Clase[] = [
     codigo: "PIXI7B",
     nombre: "Clase 702",
     grado: "Grado séptimo, curso 702",
-    estudiantes: [
-      { id: "q1", nombre: "Antonella Ríos y Luciana Peña", retoActual: "tecla-f-aparece-el-animal", pasoActual: 4, estado: "en-curso", retosCompletados: 1, ultimoAcceso: "Hace 2 h" },
-      { id: "q2", nombre: "Martina Silva y Renata Osorio", retoActual: "tecla-f-aparece-el-animal", pasoActual: 2, estado: "en-curso", retosCompletados: 0, ultimoAcceso: "Ayer" },
-      { id: "q3", nombre: "Paula Herrera y Nicole Ramírez", retoActual: "barra-de-volumen", pasoActual: 1, estado: "nuevo", retosCompletados: 1, ultimoAcceso: "Hace 3 días" },
-    ],
-    avancePorReto: [
-      { reto: "tecla-f-aparece-el-animal", listos: 1, enCurso: 2 },
-      { reto: "gato-que-persigue", listos: 0, enCurso: 1 },
-      { reto: "baile-con-musica", listos: 0, enCurso: 0 },
-      { reto: "barra-de-volumen", listos: 1, enCurso: 1 },
-      { reto: "semaforo-con-leds", listos: 1, enCurso: 0 },
-      { reto: "contador-de-pasos", listos: 0, enCurso: 0 },
-    ],
     computadores: [
       { numero: 1, estudiantes: ["Antonella Ríos", "Luciana Peña"] },
       { numero: 2, estudiantes: ["Martina Silva", "Renata Osorio"] },
@@ -519,16 +425,3 @@ export const CLASES: Clase[] = [
     ayudasPorReto: 3,
   },
 ];
-
-/** Fecha de referencia de los datos de ejemplo (hoy en la clase de muestra). */
-export const FECHA_HOY = "2026-10-14";
-
-/** Pasos completados por la clase cada día de la semana actual. */
-export const ACTIVIDAD_SEMANA: { dia: string; pasos: number }[] = [
-  { dia: "Lu", pasos: 9 },
-  { dia: "Ma", pasos: 14 },
-  { dia: "Mi", pasos: 18 },
-  { dia: "Ju", pasos: 0 },
-  { dia: "Vi", pasos: 0 },
-];
-

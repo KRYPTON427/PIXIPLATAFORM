@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowDown, faArrowUp, faCubes, faListCheck, faPen, faPlus, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { iAbajo, iArriba, iBloque, iCerrar, Icono, iLapiz, iLista, iMas } from "@/components/ui/Icono";
 import { useState } from "react";
 import { BloquesSVG } from "@/components/retos/Bloques/BloquesSVG";
 import { BANCO_BLOQUES, ejercicioBloques } from "@/lib/retos/banco-bloques";
@@ -11,10 +10,10 @@ import { cn } from "@/lib/utils";
 
 type Pestana = "banco" | "bloques" | "propia";
 
-const PESTANAS: { id: Pestana; titulo: string; icono: typeof faListCheck }[] = [
-  { id: "banco", titulo: "Preguntas del banco", icono: faListCheck },
-  { id: "bloques", titulo: "Ordenar bloques", icono: faCubes },
-  { id: "propia", titulo: "Escribir una pregunta", icono: faPen },
+const PESTANAS: { id: Pestana; titulo: string; icono: typeof iLista }[] = [
+  { id: "banco", titulo: "Preguntas del banco", icono: iLista },
+  { id: "bloques", titulo: "Ordenar bloques", icono: iBloque },
+  { id: "propia", titulo: "Escribir una pregunta", icono: iLapiz },
 ];
 
 const LARGO = 200;
@@ -91,19 +90,19 @@ export function ConstructorPreguntas({ grado, items, alCambiar }: ConstructorPre
               const r = resumen(item);
               return (
                 <li key={`${item.tipo}-${item.id}`} className="flex items-center gap-2 rounded-xl bg-perla px-2 py-1.5">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-noche text-[12px] font-bold text-lima">{i + 1}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-noche text-[13px] font-bold text-lima">{i + 1}</span>
                   <span className="min-w-0 flex-1">
-                    <small className="block text-[11.5px] font-semibold text-morado-2">{r.tipo}</small>
+                    <small className="block text-[13px] font-semibold text-morado-2">{r.tipo}</small>
                     <span className="line-clamp-2 text-[13.5px] text-noche">{r.texto}</span>
                   </span>
                   <button type="button" onClick={() => mover(i, i - 1)} disabled={i === 0} className="grid size-7 place-items-center rounded-lg text-gris hover:bg-white disabled:opacity-30" aria-label={`Subir la pregunta ${i + 1}`}>
-                    <FontAwesomeIcon icon={faArrowUp} className="size-3" />
+                    <Icono icono={iArriba} className="size-3" />
                   </button>
                   <button type="button" onClick={() => mover(i, i + 1)} disabled={i === items.length - 1} className="grid size-7 place-items-center rounded-lg text-gris hover:bg-white disabled:opacity-30" aria-label={`Bajar la pregunta ${i + 1}`}>
-                    <FontAwesomeIcon icon={faArrowDown} className="size-3" />
+                    <Icono icono={iAbajo} className="size-3" />
                   </button>
-                  <button type="button" onClick={() => alCambiar(items.filter((_, k) => k !== i))} className="grid size-7 place-items-center rounded-lg text-gris hover:bg-white hover:text-coral" aria-label={`Quitar la pregunta ${i + 1}`}>
-                    <FontAwesomeIcon icon={faXmark} className="size-3" />
+                  <button type="button" onClick={() => alCambiar(items.filter((_, k) => k !== i))} className="grid size-7 place-items-center rounded-lg text-gris hover:bg-white hover:text-error" aria-label={`Quitar la pregunta ${i + 1}`}>
+                    <Icono icono={iCerrar} className="size-3" />
                   </button>
                 </li>
               );
@@ -125,7 +124,7 @@ export function ConstructorPreguntas({ grado, items, alCambiar }: ConstructorPre
               pestana === p.id ? "bg-noche text-white" : "bg-white text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.1)]",
             )}
           >
-            <FontAwesomeIcon icon={p.icono} className="size-3.5" />
+            <Icono icono={p.icono} className="size-3.5" />
             {p.titulo}
           </button>
         ))}
@@ -139,7 +138,7 @@ export function ConstructorPreguntas({ grado, items, alCambiar }: ConstructorPre
               <label className="flex cursor-pointer items-start gap-3 rounded-xl px-3 py-2 hover:bg-perla">
                 <input type="checkbox" className="mt-1 accent-morado" checked={tiene("banco", p.id)} onChange={() => alternar({ tipo: "banco", id: p.id })} />
                 <span className="text-[14px] leading-snug text-noche">
-                  <b className="mr-2 rounded-full bg-lila-c px-2 py-0.5 text-[11.5px] font-semibold text-morado-2">{p.tema}</b>
+                  <b className="mr-2 rounded-full bg-lila-c px-2 py-0.5 text-[13px] font-semibold text-morado-2">{p.tema}</b>
                   {p.pregunta}
                 </span>
               </label>
@@ -171,13 +170,13 @@ export function ConstructorPreguntas({ grado, items, alCambiar }: ConstructorPre
                     </span>
                   </span>
                   <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", elegido ? "bg-morado text-white" : "bg-white text-gris")}>
-                    <FontAwesomeIcon icon={elegido ? faXmark : faPlus} className="size-3" />
+                    <Icono icono={elegido ? iCerrar : iMas} className="size-3" />
                   </span>
                 </button>
               </li>
             );
           })}
-          <li className="text-[12.5px] text-gris">Se muestran en el orden correcto. A las estudiantes les salen mezclados.</li>
+          <li className="text-[13px] text-gris">Se muestran en el orden correcto. A las estudiantes les salen mezclados.</li>
         </ul>
       )}
 
@@ -227,7 +226,7 @@ export function ConstructorPreguntas({ grado, items, alCambiar }: ConstructorPre
             disabled={!propiaLista}
             className="inline-flex items-center gap-2 rounded-full bg-noche px-4 py-2 text-[13.5px] font-semibold text-white disabled:opacity-40"
           >
-            <FontAwesomeIcon icon={faPlus} className="size-3" />
+            <Icono icono={iMas} className="size-3" />
             Agregar al examen
           </button>
         </div>

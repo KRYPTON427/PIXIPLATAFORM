@@ -21,7 +21,7 @@ export default function RegistroDocentePage() {
       <RegistroDocente />
       <p className="mt-4 text-center text-[14px] text-gris">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/entrar/docente" className="font-semibold text-morado underline underline-offset-4">
+        <Link href="/entrar/docente" className="font-semibold text-morado-2 underline underline-offset-4">
           Entra aquí
         </Link>
       </p>

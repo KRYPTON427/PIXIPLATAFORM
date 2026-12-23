@@ -1,11 +1,13 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iExterno } from "@/components/ui/Icono";
 import { useState } from "react";
 import { Reflexion } from "@/components/retos/Reflexion/Reflexion";
 import { TaskList, type Task } from "@/components/ui/task-list";
 import { textoDeBloque } from "@/lib/retos/bloques";
+import { useEstadoReto } from "@/lib/retos/estado-local";
+import { conPasoHecho, conTrabajo } from "@/lib/retos/progreso";
+import { sonar } from "@/lib/sonidos";
 import type { Reto } from "@/lib/retos/types";
 
 interface PasoConstruirProps {
@@ -19,9 +21,30 @@ const EDITORES = {
 
 /** Paso 4: lista de tareas para construir el programa en el editor real, y reflexión al probarlo. */
 export function PasoConstruir({ reto }: PasoConstruirProps) {
+  const { reto: estado, actualizarReto, cargado } = useEstadoReto(reto.slug);
+  return (
+    <ListaConstruir
+      key={cargado ? "guardado" : "inicial"}
+      reto={reto}
+      marcadas={estado.tareas ?? []}
+      onCambiar={(tareas) =>
+        actualizarReto((actual) => {
+          const nuevo = { ...conTrabajo(actual), tareas };
+          return tareas.every(Boolean) ? conPasoHecho(nuevo, "construir") : nuevo;
+        })
+      }
+    />
+  );
+}
+
+function ListaConstruir({
+  reto,
+  marcadas,
+  onCambiar,
+}: PasoConstruirProps & { marcadas: boolean[]; onCambiar: (tareas: boolean[]) => void }) {
   const editor = EDITORES[reto.plataforma];
   const [tareas, setTareas] = useState<Task[]>(() =>
-    reto.tareasConstruir.map((label, indice) => ({ id: `tarea-${indice}`, label })),
+    reto.tareasConstruir.map((label, indice) => ({ id: `tarea-${indice}`, label, done: marcadas[indice] ?? false })),
   );
   const hechas = tareas.filter((tarea) => tarea.done).length;
   const todasHechas = hechas === tareas.length;
@@ -40,7 +63,11 @@ export function PasoConstruir({ reto }: PasoConstruirProps) {
           </div>
           <TaskList
             tasks={tareas}
-            onTasksChange={setTareas}
+            onTasksChange={(nuevas) => {
+              setTareas(nuevas);
+              onCambiar(nuevas.map((tarea) => Boolean(tarea.done)));
+              if (nuevas.every((tarea) => tarea.done)) sonar("premio");
+            }}
             size="lg"
             accent="var(--morado)"
             className="mt-4"
@@ -67,7 +94,7 @@ export function PasoConstruir({ reto }: PasoConstruirProps) {
             className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-noche px-5 text-[15px] font-semibold text-white shadow-[0_10px_20px_-12px_rgba(14,10,24,0.7)] transition-transform hover:-translate-y-px"
           >
             Abrir {editor.nombre}
-            <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
+            <Icono icono={iExterno} className="size-3.5" />
           </a>
         </aside>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight, faChevronUp, faHouse } from "@fortawesome/free-solid-svg-icons";
+import { iReto, iChevronArriba, iChevronDerecha, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import {
   Collapsible,
@@ -25,15 +24,15 @@ export function ArbolRetoActual({ actual, paso }: ArbolRetoActualProps) {
   return (
     <Collapsible defaultOpen>
       <CollapsibleTrigger className={styles.navOn}>
-        <FontAwesomeIcon icon={faHouse} />
+        <Icono icono={iReto} />
         Reto actual
-        <FontAwesomeIcon icon={faChevronUp} className={styles.chevNav} />
+        <Icono icono={iChevronArriba} className={styles.chevNav} />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className={styles.arbol}>
           <Link href={`/retos/${reto.slug}`} className={styles.rama}>
             {reto.titulo}
-            <FontAwesomeIcon icon={faChevronRight} />
+            <Icono icono={iChevronDerecha} />
           </Link>
           <Link
             href={`/retos/${reto.slug}/${paso.id}`}

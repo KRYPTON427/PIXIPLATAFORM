@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { iCheck, iChevronAbajo, Icono } from "@/components/ui/Icono";
 import { Select } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -40,8 +39,8 @@ export function Selector({ valor, opciones, alCambiar, etiqueta, forma = "campo"
           <Select.Value />
         </span>
         <Select.Icon asChild>
-          <FontAwesomeIcon
-            icon={faChevronDown}
+          <Icono
+            icono={iChevronAbajo}
             className="size-3 shrink-0 text-gris transition-transform group-data-[state=open]:rotate-180"
           />
         </Select.Icon>
@@ -68,10 +67,10 @@ export function Selector({ valor, opciones, alCambiar, etiqueta, forma = "campo"
               >
                 <span>
                   <Select.ItemText>{opcion.etiqueta}</Select.ItemText>
-                  {opcion.detalle && <small className="block text-[12px] font-normal text-gris">{opcion.detalle}</small>}
+                  {opcion.detalle && <small className="block text-[13px] font-normal text-gris">{opcion.detalle}</small>}
                 </span>
                 <Select.ItemIndicator className="absolute right-3">
-                  <FontAwesomeIcon icon={faCheck} className="size-3 text-morado" />
+                  <Icono icono={iCheck} className="size-3 text-morado-2" />
                 </Select.ItemIndicator>
               </Select.Item>
             ))}

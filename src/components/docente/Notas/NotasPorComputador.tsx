@@ -1,12 +1,11 @@
 "use client";
 
 import { useClasesDocente } from "@/lib/retos/clases-docente";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFileExcel, faPrint } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iExcel, iImprimir } from "@/components/ui/Icono";
 import { Fragment, useState } from "react";
 import { descargarCsv, nombreArchivo } from "@/lib/csv";
 import { useEstadoLocal, type RegistroPixi, type ResultadoExamen } from "@/lib/retos/estado-local";
-import { claveDeNombres, datosDePareja, nombresDeId } from "@/lib/retos/parejas";
+import { datosDePareja } from "@/lib/retos/parejas";
 import { calcularRanking } from "@/lib/retos/ranking";
 import { MINI_RETOS } from "@/lib/retos/mini-retos";
 import { formatoBono, formatoNota, notaBase } from "@/lib/retos/puntos-extra";
@@ -94,12 +93,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
     };
   });
 
-  const competencia = calcularRanking(clase, estado.perfiles ?? {}, (pareja) => {
-    const clave = claveDeNombres(pareja);
-    return Object.entries(estado.retos)
-      .filter(([llave]) => nombresDeId(llave.split("::")[0]) === clave)
-      .reduce((suma, [, reto]) => suma + Object.values(reto.metas).filter((m) => m === "cumplida").length, 0);
-  });
+  const competencia = calcularRanking(clase, estado.perfiles ?? {}, estado.retos);
   const ppDe = (numero: number) => competencia.find((c) => c.computador === numero);
 
   const ordenadas = [...filas].sort(
@@ -162,11 +156,11 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
           className="h-10 w-[min(280px,100%)] rounded-full bg-white px-4 text-[14px] text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.12)] outline-none focus:shadow-[0_0_0_2px_var(--morado)]"
         />
         <button type="button" onClick={exportar} className="ml-auto inline-flex items-center gap-2 rounded-full bg-lila-c px-4 py-2 text-[13.5px] font-semibold text-morado-2">
-          <FontAwesomeIcon icon={faFileExcel} className="size-3.5" />
+          <Icono icono={iExcel} className="size-3.5" />
           Descargar en Excel
         </button>
         <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.12)]">
-          <FontAwesomeIcon icon={faPrint} className="size-3.5" />
+          <Icono icono={iImprimir} className="size-3.5" />
           Imprimir
         </button>
       </div>
@@ -196,7 +190,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
       <div className="overflow-x-auto rounded-3xl bg-white shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
         <table className="w-full min-w-[1000px] border-collapse text-left text-[14px]">
           <thead>
-            <tr className="text-[12.5px] text-gris">
+            <tr className="text-[13px] text-gris">
               <th className="px-5 py-3 font-semibold">Puesto</th>
               <th className="px-3 py-3 font-semibold">Computador y pareja</th>
               <th className="px-3 py-3 text-center font-semibold">PixiPoints</th>
@@ -231,7 +225,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
                     </td>
                     <td className="px-3 py-3 text-center">
                       <b className="block text-noche">{ppDe(fila.computador)?.pixiPoints ?? 0}</b>
-                      <small className="text-[12px] text-gris">{ppDe(fila.computador)?.puesto}.º en la competencia</small>
+                      <small className="text-[13px] text-gris">{(ppDe(fila.computador)?.pixiPoints ?? 0) > 0 ? `${ppDe(fila.computador)?.puesto}.º en la competencia` : "Sin puntos aún"}</small>
                     </td>
                     <td className="px-3 py-3 text-center">
                       {fila.historial.length > 0 ? (
@@ -249,7 +243,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
                     </td>
                     <td className="px-3 py-3 text-center text-[13px] font-semibold">
                       <span className="text-[#3F6B00]">+{fila.ganados}</span>{" "}
-                      <span className="text-coral">{fila.perdidos < 0 ? conSigno(fila.perdidos) : "−0"}</span>
+                      <span className="text-error">{fila.perdidos < 0 ? conSigno(fila.perdidos) : "−0"}</span>
                       <small className="block font-medium text-gris">Sin usar {formatoBono(fila.pendientes)}</small>
                     </td>
                     <td className="px-3 py-3 text-center font-semibold text-noche">
@@ -265,7 +259,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
                     <td className="px-5 py-3 text-right">
                       {fila.promedio !== null && rango ? (
                         <span className="inline-flex items-center gap-2">
-                          <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-semibold", rango.clase)}>
+                          <span className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-semibold", rango.clase)}>
                             {rango.nombre}
                           </span>
                           <b className="text-[18px] text-noche">{formatoNota(fila.promedio)}</b>
@@ -285,7 +279,7 @@ export function NotasPorComputador({ clases: clasesBase }: { clases: ClaseNotas[
                               <span className="w-32 shrink-0 font-semibold text-noche">{NOMBRE_MODO[h.modo]}</span>
                               <span className="min-w-0 flex-1 text-[#3A3746]">{preguntaDe(h.retoId)}</span>
                               <span className="text-gris">{h.acierto ? "Al primer intento" : h.cambio > 0 ? "Con pistas" : "Fallaron"}</span>
-                              <b className={h.cambio > 0 ? "text-[#3F6B00]" : "text-coral"}>{conSigno(h.cambio)}</b>
+                              <b className={h.cambio > 0 ? "text-[#3F6B00]" : "text-error"}>{conSigno(h.cambio)}</b>
                             </li>
                           ))}
                         </ul>

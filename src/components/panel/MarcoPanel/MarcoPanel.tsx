@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faAnglesLeft, faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { iCerrar, Icono, iMenu, iPlegar } from "@/components/ui/Icono";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { sonar } from "@/lib/sonidos";
 
@@ -68,7 +67,7 @@ export function BotonPlegar({ className }: { className: string }) {
       aria-label="Plegar la barra lateral"
       aria-expanded={!marco?.plegada}
     >
-      <FontAwesomeIcon icon={faAnglesLeft} />
+      <Icono icono={iPlegar} />
     </button>
   );
 }
@@ -84,7 +83,7 @@ export function BotonMenu({ className }: { className: string }) {
       aria-expanded={marco?.menuAbierto}
       aria-label={marco?.menuAbierto ? "Cerrar el menú" : "Abrir el menú"}
     >
-      <FontAwesomeIcon icon={marco?.menuAbierto ? faXmark : faBars} />
+      <Icono icono={marco?.menuAbierto ? iCerrar : iMenu} />
     </button>
   );
 }

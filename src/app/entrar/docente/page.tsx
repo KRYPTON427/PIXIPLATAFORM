@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DisenoAcceso } from "@/components/acceso/DisenoAcceso";
 import { FormularioDocente } from "@/components/acceso/FormularioDocente";
 import { VolverTarjeta } from "@/components/acceso/VolverTarjeta";
@@ -20,12 +19,6 @@ export default function EntrarDocentePage() {
         <b className="text-noche">Pixi Code</b>.
       </p>
       <FormularioDocente />
-      <p className="mt-4 text-center text-[14px] text-gris">
-        ¿No tienes cuenta?{" "}
-        <Link href="/entrar/docente/registro" className="font-semibold text-morado underline underline-offset-4">
-          Regístrate
-        </Link>
-      </p>
     </DisenoAcceso>
   );
 }

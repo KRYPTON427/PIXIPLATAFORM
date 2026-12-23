@@ -1,5 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { iChevronAbajo, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { Fragment } from "react";
 
@@ -35,7 +34,7 @@ export function Migas({ items }: MigasProps) {
             {item.href && !ultimo ? (
               <Link href={item.href} className="inline-flex items-center gap-1.5 rounded-md transition-colors hover:text-noche">
                 {item.label}
-                {item.menu && <FontAwesomeIcon icon={faChevronDown} className="size-3" />}
+                {item.menu && <Icono icono={iChevronAbajo} className="size-3" />}
               </Link>
             ) : (
               <span
@@ -43,7 +42,7 @@ export function Migas({ items }: MigasProps) {
                 aria-current={ultimo ? "page" : undefined}
               >
                 {item.label}
-                {item.menu && <FontAwesomeIcon icon={faChevronDown} className="size-3" />}
+                {item.menu && <Icono icono={iChevronAbajo} className="size-3" />}
               </span>
             )}
             {item.chip !== undefined && (

@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { Computador, Nivel, PasoId } from "./types";
 import type { Percepcion } from "./niveles";
+import type { CuentaDocente } from "./cuenta-docente";
 import { claveDeNombres, nombresDeId } from "./parejas";
 
 /*
@@ -30,6 +31,14 @@ export interface EstadoReto {
   intentos: Partial<Record<PasoId, number>>;
   metas: Partial<Record<PasoId, "cumplida" | "pendiente">>;
   reflexiones: Partial<Record<PasoId, Reflexion>>;
+  /** Pasos terminados, con la fecha en que los terminaron por primera vez. */
+  hechos?: Partial<Record<PasoId, string>>;
+  /** Tareas marcadas en «Construir». */
+  tareas?: boolean[];
+  /** Lo que escribieron en «Modificar». */
+  bitacora?: string;
+  /** Última vez que trabajaron en el reto. */
+  ultimo?: string;
 }
 
 /** Pareja que está usando este computador ahora mismo. Se borra al salir. */
@@ -198,9 +207,12 @@ export interface EstadoLocal {
   avisosVistos?: string[];
   admin?: EstadoAdmin;
   /**
-   * El docente entró en este equipo. Es solo una protección de interfaz: mientras no haya
-   * cuentas reales (Supabase Auth), cualquiera con acceso al navegador podría activarla.
+   * Cuenta del docente en este equipo: correo y contraseña cifrada (nunca la contraseña).
+   * Evita que una estudiante abra el panel del docente. Las cuentas que sirven en cualquier
+   * computador llegarán con Supabase Auth.
    */
+  cuentaDocente?: CuentaDocente;
+  /** El docente entró en este equipo. */
   docenteActivo?: { iniciada: string };
   perfiles?: Record<string, Perfil>;
   retos: Record<string, EstadoReto>;
@@ -247,9 +259,8 @@ export function retoVacio(): EstadoReto {
   };
 }
 
-function leer(): EstadoLocal {
+function interpretar(crudo: string | null): EstadoLocal {
   try {
-    const crudo = window.localStorage.getItem(CLAVE);
     if (!crudo) return ESTADO_INICIAL;
     const guardado = JSON.parse(crudo) as Partial<EstadoLocal>;
     return {
@@ -265,10 +276,32 @@ function leer(): EstadoLocal {
 
 const oyentes = new Set<() => void>();
 let cache: EstadoLocal | null = null;
+/** Texto de localStorage del que salió «cache», para saber si otra pestaña lo cambió. */
+let crudoLeido: string | null = null;
+
+/** Vuelve a leer si otra pestaña guardó algo. Sin almacenamiento, el estado sigue en memoria. */
+function alDia(): EstadoLocal {
+  try {
+    const crudo = window.localStorage.getItem(CLAVE);
+    if (cache === null || crudo !== crudoLeido) {
+      cache = interpretar(crudo);
+      crudoLeido = crudo;
+    }
+  } catch {
+    cache ??= ESTADO_INICIAL;
+  }
+  return cache;
+}
 
 function obtenerSnapshot(): EstadoLocal {
-  if (cache === null) cache = leer();
-  return cache;
+  return cache ?? alDia();
+}
+
+/** Otra pestaña guardó cambios: esta los toma y se vuelve a pintar. */
+function alCambiarOtraPestana(evento: StorageEvent) {
+  if (evento.key !== null && evento.key !== CLAVE) return;
+  alDia();
+  oyentes.forEach((oyente) => oyente());
 }
 
 function obtenerSnapshotServidor(): EstadoLocal {
@@ -276,16 +309,20 @@ function obtenerSnapshotServidor(): EstadoLocal {
 }
 
 function suscribir(oyente: () => void): () => void {
+  if (oyentes.size === 0) window.addEventListener("storage", alCambiarOtraPestana);
   oyentes.add(oyente);
   return () => {
     oyentes.delete(oyente);
+    if (oyentes.size === 0) window.removeEventListener("storage", alCambiarOtraPestana);
   };
 }
 
 function publicar(nuevo: EstadoLocal) {
   cache = nuevo;
   try {
-    window.localStorage.setItem(CLAVE, JSON.stringify(nuevo));
+    const crudo = JSON.stringify(nuevo);
+    window.localStorage.setItem(CLAVE, crudo);
+    crudoLeido = crudo;
   } catch {
     /* sin almacenamiento: el estado vive solo en memoria */
   }
@@ -316,7 +353,8 @@ export function useEstadoLocal(): [EstadoLocal, (fn: Actualizador) => void, bool
   );
 
   const actualizar = useCallback((fn: Actualizador) => {
-    publicar(fn(obtenerSnapshot()));
+    /* Siempre sobre lo último guardado, para no borrar lo que hizo otra pestaña. */
+    publicar(fn(alDia()));
   }, []);
 
   return [estado, actualizar, cargado];

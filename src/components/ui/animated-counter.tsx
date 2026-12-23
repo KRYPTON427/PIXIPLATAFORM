@@ -1,5 +1,6 @@
 "use client";
 
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import {
@@ -7,7 +8,6 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
   type Transition,
 } from "motion/react";
@@ -313,7 +313,7 @@ export function AnimatedCounter({
   className,
   ...props
 }: AnimatedCounterProps) {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = useMovimientoReducido();
 
   const shape = measure(value, decimals, padStart, duration);
   const chars = format(shape, separator, decimalSeparator, grouping);

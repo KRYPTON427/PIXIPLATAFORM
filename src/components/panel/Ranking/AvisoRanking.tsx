@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowTrendUp, faTrophy, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { iCerrar, Icono, iGrafica, iTrofeo } from "@/components/ui/Icono";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,14 +20,17 @@ export function AvisoRanking() {
   const [aviso, setAviso] = useState<{ titulo: string; texto: string; subio: boolean } | null>(null);
   const puestoAnterior = useRef<number | null>(null);
   const puntosAnteriores = useRef<number | null>(null);
+  /** El aviso de «quién va arriba» sale una sola vez por visita, para no distraer en cada paso. */
+  const yaAvisado = useRef(false);
   const firma = mio ? `${mio.puesto}-${mio.pixiPoints}` : "";
 
   /* Al entrar a un reto: muestra quién va justo arriba de ellas. */
   useEffect(() => {
-    if (!mio || !/^\/retos\/[^/]+/.test(ruta) || ruta.startsWith("/retos/nivel") || ruta.startsWith("/retos/examen")) return;
+    if (yaAvisado.current || !mio || ranking[0].pixiPoints === 0 || !/^\/retos\/[^/]+/.test(ruta) || ruta.startsWith("/retos/nivel") || ruta.startsWith("/retos/examen")) return;
     const arriba = ranking[mio.puesto - 2];
     const lider = ranking[0];
     const id = window.setTimeout(() => {
+      yaAvisado.current = true;
       setAviso(
         arriba
           ? {
@@ -86,7 +88,7 @@ export function AvisoRanking() {
           className="fixed top-20 right-6 z-[45] flex w-[min(340px,calc(100vw-32px))] gap-3 rounded-2xl bg-noche p-4 text-white shadow-[0_24px_48px_-20px_rgba(14,10,24,0.7)]"
         >
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lima text-noche">
-            <FontAwesomeIcon icon={aviso.subio ? faArrowTrendUp : faTrophy} className="size-4" />
+            <Icono icono={aviso.subio ? iGrafica : iTrofeo} className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
             <b className="block text-[14.5px]">{aviso.titulo}</b>
@@ -96,7 +98,7 @@ export function AvisoRanking() {
             </Link>
           </div>
           <button type="button" onClick={() => setAviso(null)} className="self-start text-[#CFC9DE]" aria-label="Cerrar aviso">
-            <FontAwesomeIcon icon={faXmark} className="size-3.5" />
+            <Icono icono={iCerrar} className="size-3.5" />
           </button>
         </motion.div>
       )}

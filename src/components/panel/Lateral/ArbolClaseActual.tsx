@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight, faChevronUp, faHouse } from "@fortawesome/free-solid-svg-icons";
+import { iCasa, iChevronArriba, iChevronDerecha, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import {
   Collapsible,
@@ -17,9 +16,9 @@ export function ArbolClaseActual({ clase }: { clase: Clase }) {
   return (
     <Collapsible defaultOpen>
       <CollapsibleTrigger className={styles.navOn}>
-        <FontAwesomeIcon icon={faHouse} />
+        <Icono icono={iCasa} />
         Clase actual
-        <FontAwesomeIcon icon={faChevronUp} className={styles.chevNav} />
+        <Icono icono={iChevronArriba} className={styles.chevNav} />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className={styles.arbol}>
@@ -29,11 +28,11 @@ export function ArbolClaseActual({ clase }: { clase: Clase }) {
           </Link>
           <Link href="/docente/notas" className={styles.rama}>
             Notas por computador
-            <FontAwesomeIcon icon={faChevronRight} />
+            <Icono icono={iChevronDerecha} />
           </Link>
           <Link href="/docente/parejas" className={styles.rama}>
             Parejas por computador
-            <FontAwesomeIcon icon={faChevronRight} />
+            <Icono icono={iChevronDerecha} />
           </Link>
         </div>
       </CollapsibleContent>

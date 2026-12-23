@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWandMagicSparkles } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iVarita } from "@/components/ui/Icono";
 import Image from "next/image";
 import { MASCOTAS } from "@/components/retos/mascotas";
 import { usePerfil } from "@/lib/retos/estado-local";
@@ -83,7 +82,7 @@ export function PixiExtra() {
       )}
 
       <button type="button" className={styles.promoBoton} onClick={abrirChatPixi}>
-        <FontAwesomeIcon icon={faWandMagicSparkles} />
+        <Icono icono={iVarita} />
         {aviso?.boton ?? "Jugar con Pixi"}
       </button>
     </div>

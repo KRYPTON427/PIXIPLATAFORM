@@ -1,12 +1,11 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faTrashCan, faUpload } from "@fortawesome/free-solid-svg-icons";
+import { iBasura, Icono, iDescargar, iSubir } from "@/components/ui/Icono";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useAdmin } from "@/lib/admin/admin";
 import { useValorCliente } from "@/lib/hooks/useValorCliente";
-import type { FuncionesPlataforma } from "@/lib/retos/estado-local";
+import { useEstadoLocal, type FuncionesPlataforma } from "@/lib/retos/estado-local";
 import { Interruptor } from "./Interruptor";
 
 const FUNCIONES: { clave: keyof FuncionesPlataforma; titulo: string; detalle: string }[] = [
@@ -26,6 +25,7 @@ export function DesarrolloAdmin() {
   const archivo = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [aviso, setAviso] = useState("");
+  const [estado, actualizar] = useEstadoLocal();
   const [confirmar, setConfirmar] = useState(false);
 
   function exportar() {
@@ -75,11 +75,11 @@ export function DesarrolloAdmin() {
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={exportar} className="inline-flex items-center gap-2 rounded-full bg-lila-c px-4 py-2 text-[13.5px] font-semibold text-morado-2">
-              <FontAwesomeIcon icon={faDownload} className="size-3.5" />
+              <Icono icono={iDescargar} className="size-3.5" />
               Descargar respaldo
             </button>
             <button type="button" onClick={() => archivo.current?.click()} className="inline-flex items-center gap-2 rounded-full bg-perla px-4 py-2 text-[13.5px] font-semibold text-noche">
-              <FontAwesomeIcon icon={faUpload} className="size-3.5" />
+              <Icono icono={iSubir} className="size-3.5" />
               Restaurar respaldo
             </button>
             <input ref={archivo} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} onChange={(e) => e.target.files?.[0] && void importar(e.target.files[0])} />
@@ -92,14 +92,14 @@ export function DesarrolloAdmin() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
-            <small className="block text-[12px] font-semibold text-gris">Espacio usado en este equipo</small>
+            <small className="block text-[13px] font-semibold text-gris">Espacio usado en este equipo</small>
             <b className="font-heading text-[22px] text-noche">{(usado / 1024).toFixed(1).replace(".", ",")} KB</b>
-            <small className="block text-[12px] text-gris">de unos 5.000 KB que permite el navegador</small>
+            <small className="block text-[13px] text-gris">de unos 5.000 KB que permite el navegador</small>
           </div>
           <div className="rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
-            <small className="block text-[12px] font-semibold text-gris">Versión</small>
+            <small className="block text-[13px] font-semibold text-gris">Versión</small>
             <b className="font-heading text-[22px] text-noche">Pixi Code 0.9</b>
-            <small className="block text-[12px] text-gris">Next.js 16, datos en el navegador</small>
+            <small className="block text-[13px] text-gris">Next.js 16, datos en el navegador</small>
           </div>
         </div>
         <div className="rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
@@ -119,6 +119,32 @@ export function DesarrolloAdmin() {
             </ul>
           )}
         </div>
+        <div className="space-y-2 rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
+          <b className="block text-[15px] text-noche">Contraseña del docente en este equipo</b>
+          {estado.cuentaDocente ? (
+            <>
+              <p className="m-0 text-[13.5px] text-gris">
+                Cuenta de {estado.cuentaDocente.correo}. Al restablecerla, el docente crea otra contraseña y conserva sus cursos.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  actualizar(({ cuentaDocente: _fuera, docenteActivo: _cerrada, ...resto }) => {
+                    void _fuera;
+                    void _cerrada;
+                    return resto;
+                  });
+                  setAviso("Contraseña restablecida. El docente ya puede crear una nueva.");
+                }}
+                className="text-[14px] font-semibold text-morado-2 underline underline-offset-4"
+              >
+                Restablecer contraseña
+              </button>
+            </>
+          ) : (
+            <p className="m-0 text-[13.5px] text-gris">Todavía no hay una cuenta de docente en este equipo.</p>
+          )}
+        </div>
         <div className="space-y-2 rounded-2xl bg-[#FFF1EC] p-4 shadow-[0_0_0_1px_rgba(229,72,77,0.2)]">
           <b className="block text-[15px] text-[#B5321F]">Borrar todos los datos de este equipo</b>
           <p className="m-0 text-[13px] text-[#7A3A2E]">Borra cursos, parejas, notas, exámenes y la sesión. No se puede deshacer.</p>
@@ -133,7 +159,7 @@ export function DesarrolloAdmin() {
             </div>
           ) : (
             <button type="button" onClick={() => setConfirmar(true)} className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#B5321F]">
-              <FontAwesomeIcon icon={faTrashCan} className="size-3.5" />
+              <Icono icono={iBasura} className="size-3.5" />
               Borrar datos
             </button>
           )}

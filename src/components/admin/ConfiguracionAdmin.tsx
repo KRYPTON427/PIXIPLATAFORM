@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faPause, faPlay } from "@fortawesome/free-solid-svg-icons";
+import { iCheck, Icono, iPausa, iReproducir } from "@/components/ui/Icono";
 import { useEffect, useRef, useState } from "react";
 import { Selector } from "@/components/ui/Selector/Selector";
 import { useAdmin } from "@/lib/admin/admin";
@@ -19,7 +18,7 @@ function Fila({ titulo, detalle, children }: { titulo: string; detalle: string; 
     <div className="flex flex-wrap items-center gap-3 border-t border-[rgba(14,10,24,0.06)] py-3 first:border-0 first:pt-0">
       <span className="min-w-[220px] flex-1">
         <b className="block text-[14.5px] text-noche">{titulo}</b>
-        <small className="text-[12.5px] text-gris">{detalle}</small>
+        <small className="text-[13px] text-gris">{detalle}</small>
       </span>
       <span className="w-[200px]">{children}</span>
     </div>
@@ -76,23 +75,23 @@ function VozPixi() {
                 className="grid size-10 shrink-0 place-items-center rounded-full bg-noche text-lima"
                 aria-label={sonando === v.id ? `Detener la muestra de ${v.nombre}` : `Escuchar a ${v.nombre}`}
               >
-                <FontAwesomeIcon icon={sonando === v.id ? faPause : faPlay} className="size-3.5" />
+                <Icono icono={sonando === v.id ? iPausa : iReproducir} className="size-3.5" />
               </button>
               <span className="min-w-0 flex-1">
                 <b className="block text-[14px] text-noche">
                   {v.nombre} <small className="font-normal text-gris">{v.acento}</small>
                 </b>
-                <small className="block text-[12.5px] leading-snug text-gris">{v.descripcion}</small>
+                <small className="block text-[13px] leading-snug text-gris">{v.descripcion}</small>
               </span>
               <button
                 type="button"
                 onClick={() => guardarConfig({ vozPixi: v.id })}
                 aria-pressed={elegida}
-                className={cn("shrink-0 rounded-full px-3 py-1 text-[12.5px] font-semibold", elegida ? "bg-morado text-white" : "bg-white text-noche")}
+                className={cn("shrink-0 rounded-full px-3 py-1 text-[13px] font-semibold", elegida ? "bg-morado text-white" : "bg-white text-noche")}
               >
                 {elegida ? (
                   <>
-                    <FontAwesomeIcon icon={faCheck} className="mr-1 size-3" />
+                    <Icono icono={iCheck} className="mr-1 size-3" />
                     Elegida
                   </>
                 ) : (
@@ -153,7 +152,7 @@ export function ConfiguracionAdmin() {
           </Fila>
           <div className="border-t border-[rgba(14,10,24,0.06)] pt-3">
             <b className="block text-[14.5px] text-noche">Grados habilitados</b>
-            <small className="text-[12.5px] text-gris">Solo en estos grados se pueden crear cursos.</small>
+            <small className="text-[13px] text-gris">Solo en estos grados se pueden crear cursos.</small>
             <div className="mt-2 flex flex-wrap gap-2">
               {GRADOS.map((g) => {
                 const activo = config.gradosHabilitados.includes(g.numero);
@@ -184,7 +183,7 @@ export function ConfiguracionAdmin() {
           <h2 id="com-titulo" className="m-0 mb-3 font-heading text-[19px] font-semibold tracking-tight text-noche">Comunicación</h2>
           <label className="block space-y-1.5">
             <span className="text-[14px] font-semibold text-noche">Anuncio para todos los paneles</span>
-            <small className="block text-[12.5px] text-gris">Lo ven docentes y estudiantes arriba de su panel. Vacío no se muestra.</small>
+            <small className="block text-[13px] text-gris">Lo ven docentes y estudiantes arriba de su panel. Vacío no se muestra.</small>
             <textarea rows={2} maxLength={180} className={campo} value={config.anuncio} onChange={(e) => guardarConfig({ anuncio: e.target.value })} placeholder="Por ejemplo: El viernes hay feria de proyectos de programación." />
           </label>
           <label className="mt-3 block space-y-1.5">
@@ -193,7 +192,7 @@ export function ConfiguracionAdmin() {
           </label>
           {config.anuncio.trim() && (
             <div className="mt-3">
-              <small className="mb-1 block text-[12px] font-semibold text-gris">Así lo verán:</small>
+              <small className="mb-1 block text-[13px] font-semibold text-gris">Así lo verán:</small>
               <p className="m-0 rounded-xl bg-lila-c px-4 py-2 text-center text-[13.5px] font-semibold text-morado-2">{config.anuncio}</p>
             </div>
           )}

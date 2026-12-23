@@ -1,7 +1,9 @@
 /** Descarga una tabla como CSV que Excel abre con tildes (BOM UTF-8 y punto y coma). */
 export function descargarCsv(nombre: string, filas: (string | number | null | undefined)[][]) {
   const celda = (v: string | number | null | undefined) => {
-    const t = v === null || v === undefined ? "" : String(v);
+    const crudo = v === null || v === undefined ? "" : String(v);
+    /* Excel ejecuta como fórmula lo que empieza por = + - @; el apóstrofo lo deja como texto. */
+    const t = typeof v === "string" && /^[=+\-@\t\r]/.test(crudo) ? `'${crudo}` : crudo;
     return /[";\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
   };
   const texto = "﻿" + filas.map((f) => f.map(celda).join(";")).join("\n");

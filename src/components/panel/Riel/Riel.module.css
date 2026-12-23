@@ -2,20 +2,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: calc(100svh / var(--escala, 1));
-  padding: 20px 0 14px;
+  padding: 16px 0 10px;
   overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.riel::-webkit-scrollbar {
+  display: none;
 }
 
 .pista {
   position: relative;
-  width: 40px;
+  flex: none;
+  width: 84px;
 }
 
 .indicador {
   position: absolute;
-  inset: 0;
+  inset: 0 auto auto 22px;
 }
 
 .lista {
@@ -23,14 +29,33 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Botón con su nombre debajo: así nadie tiene que adivinar qué es cada ícono */
+.boton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  height: 56px;
+  color: #4A4658;
+}
+
+.nombre {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
 .rb {
   position: relative;
+  flex: none;
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -48,25 +73,55 @@
     box-shadow 0.2s;
 }
 
-.rb:not(.rbOn):hover {
+.boton:hover,
+.activo {
+  color: var(--noche);
+}
+
+.boton:hover .rb,
+.rb:hover {
   background: var(--lila-c);
   color: var(--morado-2);
 }
 
 .rb svg {
-  width: 16px;
-  height: 16px;
+  width: 19px;
+  height: 19px;
 }
 
-.rbOn {
+.activo .rb,
+.activo:hover .rb {
   background: transparent;
   color: #fff;
   box-shadow: none;
 }
 
+.activo .nombre {
+  font-weight: 700;
+}
+
+/* Marca de que la página se abre aparte */
+.externo {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--lima);
+  color: var(--noche);
+}
+
+.externo svg {
+  width: 10px;
+  height: 10px;
+}
+
 .activoBarra {
   position: absolute;
-  left: -12px;
+  left: 0;
   width: 3px;
   height: 20px;
   border-radius: 0 4px 4px 0;
@@ -77,17 +132,28 @@
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   align-items: center;
 }
 
-.fantasma {
+.fantasma .rb {
   background: transparent;
   box-shadow: none;
 }
 
-.fantasma:hover {
+.fantasma:hover .rb {
   background: #fff;
+}
+
+.fantasmaOn,
+.fantasmaOn:hover {
+  color: var(--noche);
+}
+
+.fantasmaOn .rb,
+.fantasmaOn:hover .rb {
+  background: var(--noche);
+  color: #fff;
 }
 
 @media (max-width: 860px) {
@@ -98,18 +164,16 @@
     z-index: 75;
     flex-direction: row;
     justify-content: flex-start;
-    height: 64px;
-    padding: 12px 12px;
+    gap: 4px;
+    height: 70px;
+    padding: 7px 8px;
     overflow: auto hidden;
-    background: rgba(246, 246, 248, 0.94);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 rgba(14, 10, 24, 0.06);
+    background: #F6F6F8;
+    box-shadow: 0 1px 0 rgba(14, 10, 24, 0.08);
   }
 
-  .sep,
   .indicador,
-  .activoBarra,
-  .abajo {
+  .activoBarra {
     display: none;
   }
 
@@ -121,10 +185,23 @@
   .lista {
     position: static;
     flex-direction: row;
+    gap: 5px;
   }
 
-  .rbOn {
+  .boton {
+    width: auto;
+    min-width: 46px;
+  }
+
+  .activo .rb,
+  .activo:hover .rb {
     background: var(--noche);
+  }
+
+  .abajo {
+    flex-direction: row;
+    align-items: flex-start;
+    margin: 0 0 0 auto;
   }
 }
 
@@ -146,7 +223,7 @@
 
 .avisosPanel {
   position: fixed;
-  left: 76px;
+  left: 92px;
   bottom: 70px;
   z-index: 60;
   width: 300px;
@@ -203,7 +280,7 @@
 
 .avisoFila small {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--gris);
 }
 
@@ -224,12 +301,17 @@
 }
 
 /* Sección bloqueada hasta elegir un curso */
-.rbBloqueado,
-.rbBloqueado:hover {
-  background: #F1F0F4;
-  color: #C4BFD1;
-  box-shadow: none;
+.bloqueado,
+.bloqueado:hover {
+  color: #6F6A7D;
   cursor: not-allowed;
+}
+
+.bloqueado .rb,
+.bloqueado:hover .rb {
+  background: #F1F0F4;
+  color: #A9A3B8;
+  box-shadow: none;
 }
 
 /* Botón de menú: solo en el celular */
@@ -240,8 +322,16 @@
 @media (max-width: 860px) {
   .menuMovil {
     display: grid;
-    flex: none;
+  }
+
+  .menuMovil,
+  .menuMovil:hover {
     background: var(--noche);
     color: #fff;
+  }
+
+  .avisosPanel {
+    inset: 78px 12px auto;
+    width: auto;
   }
 }

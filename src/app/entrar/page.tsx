@@ -42,7 +42,7 @@ export default function EntrarPage() {
 
       <p className="mt-10 text-center text-[14px] text-gris">
         ¿Aún no tienes cuenta?{" "}
-        <Link href="/entrar/docente/registro" className="font-semibold text-morado underline underline-offset-4">
+        <Link href="/entrar/docente/registro" className="font-semibold text-morado-2 underline underline-offset-4">
           Regístrate
         </Link>
       </p>

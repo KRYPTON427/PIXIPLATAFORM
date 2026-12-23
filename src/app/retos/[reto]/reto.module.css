@@ -2,8 +2,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 24px 28px 36px;
+  gap: 18px;
+  padding: 16px 28px 28px;
 }
 
 .cabecera {
@@ -143,7 +143,7 @@
   place-items: center;
   background: #ECEAF2;
   color: #4A4658;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -180,9 +180,9 @@
 }
 
 .pasoMascota {
-  width: 96px;
-  height: 96px;
-  border-radius: 24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
   display: grid;
   place-items: center;
   flex: none;
@@ -193,7 +193,7 @@
 }
 
 .pasoMascota img {
-  height: 70px;
+  height: 54px;
   width: auto;
 }
 
@@ -201,7 +201,7 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--morado);
+  color: var(--morado-2);
 }
 
 .pixiDice {
@@ -267,12 +267,6 @@
   height: 13px;
 }
 
-.navSiguiente {
-  background: var(--noche);
-  color: #fff;
-  box-shadow: 0 10px 20px -12px rgba(14, 10, 24, 0.7);
-}
-
 @media (max-width: 900px) {
   .cabecera {
     flex-direction: column;
@@ -293,12 +287,12 @@
     padding: 18px;
   }
 
-  .pasoMascota {
-    width: 72px;
-    height: 72px;
+  .pasoCabecera {
+    gap: 14px;
   }
 
-  .pasoMascota img {
-    height: 52px;
+  .stepperItem {
+    padding-right: 11px;
+    font-size: 13px;
   }
 }

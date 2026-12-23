@@ -48,3 +48,6 @@ node_modules/
 .env
 .env.local
 *.log
+
+# Python que copia scripts/copiar-python.mjs
+/public/python/pyodide-*/

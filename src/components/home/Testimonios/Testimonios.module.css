@@ -17,7 +17,7 @@
 }
 
 .resalte {
-  color: var(--morado);
+  color: var(--morado-2);
 }
 
 .sub {
@@ -108,7 +108,7 @@
 }
 
 .autor small {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--gris);
 }
 
@@ -176,7 +176,7 @@
 
 .nota {
   margin: 14px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gris);
 }
 

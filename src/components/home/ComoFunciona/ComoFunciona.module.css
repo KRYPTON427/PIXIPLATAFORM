@@ -17,7 +17,7 @@
 }
 
 .resalte {
-  color: var(--morado);
+  color: var(--morado-2);
 }
 
 .sub {
@@ -178,7 +178,7 @@
   flex: none;
   background: var(--noche);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -274,7 +274,7 @@
 }
 
 .docenteNombre small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gris);
 }
 

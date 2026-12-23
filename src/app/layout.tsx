@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
 import { MantenimientoGlobal } from "@/components/admin/Mantenimiento";
 import { siteMeta } from "@/content/home";
 import { cn } from "@/lib/utils";
 import "./globals.css";
-
-/* Los iconos de Font Awesome ya traen su CSS arriba; evita que lo inyecten de nuevo. */
-config.autoAddCss = false;
 
 /* Tipografía base de Pixi Code (Fontshare, alojada en el propio sitio). */
 const textFont = localFont({

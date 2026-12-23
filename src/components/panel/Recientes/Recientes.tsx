@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { MASCOTAS } from "@/components/retos/mascotas";
 import { infoNivel } from "@/lib/retos/niveles";
 import { estadoDelPaso, PASOS, TOTAL_PASOS } from "@/lib/retos/pasos";
+import { useRetosConProgreso } from "@/lib/retos/progreso";
 import type { RetoConProgreso } from "@/lib/retos/types";
 import { cn } from "@/lib/utils";
 import styles from "./Recientes.module.css";
@@ -23,9 +26,10 @@ function avanceTexto(item: RetoConProgreso): string {
 
 /** Retos como carpetas: mascota del paso actual, título, nivel y el avance real de los cinco pasos. */
 export function Recientes({ retos }: RecientesProps) {
+  const { lista } = useRetosConProgreso(retos);
   return (
     <div className={styles.rejilla}>
-      {retos.map((item, indice) => {
+      {lista.map((item, indice) => {
         const { reto, progreso } = item;
         const paso = PASOS[Math.min(progreso.pasoActual, TOTAL_PASOS) - 1];
         const tono = TONOS[indice % TONOS.length];
@@ -51,7 +55,7 @@ export function Recientes({ retos }: RecientesProps) {
               </span>
               <b className={styles.titulo}>{reto.titulo}</b>
               <span className={styles.detalle}>
-                Nivel {infoNivel(reto.nivel).numero}: {infoNivel(reto.nivel).nombre}. {progreso.actualizado}
+                Nivel {infoNivel(reto.nivel).numero}: {infoNivel(reto.nivel).nombre}
               </span>
               <span className={styles.pie}>
                 <span className={styles.avance}>{avanceTexto(item)}</span>
@@ -61,7 +65,7 @@ export function Recientes({ retos }: RecientesProps) {
                     return (
                       <i
                         key={p.id}
-                        className={cn(estado === "listo" && styles.listo, estado === "en-curso" && styles.enCurso)}
+                        className={cn(estado === "listo" && styles.listo, progreso.estado !== "nuevo" && estado === "en-curso" && styles.enCurso)}
                       />
                     );
                   })}

@@ -30,7 +30,9 @@
   min-width: 0;
 }
 
-.prog b {
+.nombre {
+  display: inline;
+  margin: 0;
   font-family: var(--font-pixi-display), sans-serif;
   font-size: 18px;
   font-weight: 600;
@@ -52,7 +54,6 @@
 
 .barra > * {
   background: linear-gradient(90deg, var(--morado-2), var(--morado));
-  box-shadow: 0 0 12px rgba(134, 82, 253, 0.6);
 }
 
 @media (max-width: 640px) {

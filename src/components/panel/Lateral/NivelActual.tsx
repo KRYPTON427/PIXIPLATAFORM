@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight, faGaugeHigh } from "@fortawesome/free-solid-svg-icons";
+import { iChevronDerecha, Icono, iNivel } from "@/components/ui/Icono";
 import Link from "next/link";
 import { usePerfil } from "@/lib/retos/estado-local";
 import { infoNivel } from "@/lib/retos/niveles";
@@ -14,10 +13,10 @@ export function NivelActual() {
 
   return (
     <Link href="/retos/nivel" className={styles.carp}>
-      <FontAwesomeIcon icon={faGaugeHigh} />
+      <Icono icono={iNivel} />
       {nivel ? `Tu nivel: ${nivel.nombre}` : "Descubre tu nivel"}
       {nivel && <span className={styles.num}>N{nivel.numero}</span>}
-      <FontAwesomeIcon icon={faChevronRight} className={styles.chev} />
+      <Icono icono={iChevronDerecha} className={styles.chev} />
     </Link>
   );
 }

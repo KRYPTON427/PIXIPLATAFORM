@@ -1,8 +1,9 @@
 "use client";
 
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
 import { useState } from "react";
 import type { ComponentProps, CSSProperties } from "react";
-import { motion, useReducedMotion, type Transition } from "motion/react";
+import { motion, type Transition } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -81,7 +82,7 @@ const CARD =
 const FOCUS = `outline-none focus-visible:ring-2 focus-visible:ring-[var(${ACCENT_VAR})] focus-visible:ring-offset-2`;
 
 function useTiming() {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = useMovimientoReducido();
   return (transition: Transition) => (reduced ? INSTANT : transition);
 }
 
@@ -321,7 +322,7 @@ export function TaskList({
     );
     if (tasks === undefined) setOwn(next);
     onTasksChange?.(next);
-    setAnnouncement(`${task.label} ${done ? "completed" : "reopened"}`);
+    setAnnouncement(`${task.label} ${done ? "terminada" : "sin terminar"}`);
   };
 
   // a parked row that is no longer done, or gone, was changed from outside

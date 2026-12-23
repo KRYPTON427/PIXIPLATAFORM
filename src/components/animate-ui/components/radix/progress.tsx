@@ -18,7 +18,7 @@ function Progress({ className, ...props }: ProgressProps) {
       )}
       {...props}
     >
-      <ProgressIndicatorPrimitive className="bg-primary rounded-full h-full w-full flex-1" />
+      <ProgressIndicatorPrimitive initial={false} className="bg-primary rounded-full h-full w-full flex-1" />
     </ProgressPrimitive>
   );
 }

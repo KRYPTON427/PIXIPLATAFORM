@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBullseye, faRotateRight } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iDiana, iRepetir } from "@/components/ui/Icono";
 import Image from "next/image";
 import { useState } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
@@ -43,7 +42,7 @@ export function MetaReto({ meta, intentos, resultado, preguntaPausa, onReintenta
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="m-0 inline-flex items-center gap-2 text-[15px] font-bold text-noche">
-          <FontAwesomeIcon icon={faBullseye} className="size-4 text-morado" />
+          <Icono icono={iDiana} className="size-4 text-morado-2" />
           Meta: {meta.descripcion}
         </p>
         <span className="text-[13px] font-semibold text-gris" aria-live="polite">
@@ -62,7 +61,7 @@ export function MetaReto({ meta, intentos, resultado, preguntaPausa, onReintenta
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {onReintentar && (
             <BotonPixi type="button" tono="lima" className="h-10 text-[14px]" onClick={onReintentar}>
-              <FontAwesomeIcon icon={faRotateRight} className="size-3.5" />
+              <Icono icono={iRepetir} className="size-3.5" />
               Inténtalo otra vez
             </BotonPixi>
           )}

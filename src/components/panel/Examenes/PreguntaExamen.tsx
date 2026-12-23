@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { iAbajo, iArriba, Icono } from "@/components/ui/Icono";
 import { BloquesSVG } from "@/components/retos/Bloques/BloquesSVG";
 import { preguntaDelBanco } from "@/lib/retos/banco-examen";
 import { ejercicioBloques, ordenMezclado } from "@/lib/retos/banco-bloques";
@@ -55,7 +54,7 @@ export function PreguntaExamen({ item, numero, respuesta, alResponder }: Pregunt
                     className="grid size-7 place-items-center rounded-lg bg-white text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.1)] disabled:opacity-30"
                     aria-label={`Subir el bloque ${posicion + 1}`}
                   >
-                    <FontAwesomeIcon icon={faArrowUp} className="size-3" />
+                    <Icono icono={iArriba} className="size-3" />
                   </button>
                   <button
                     type="button"
@@ -64,7 +63,7 @@ export function PreguntaExamen({ item, numero, respuesta, alResponder }: Pregunt
                     className="grid size-7 place-items-center rounded-lg bg-white text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.1)] disabled:opacity-30"
                     aria-label={`Bajar el bloque ${posicion + 1}`}
                   >
-                    <FontAwesomeIcon icon={faArrowDown} className="size-3" />
+                    <Icono icono={iAbajo} className="size-3" />
                   </button>
                 </span>
                 <BloquesSVG programa={[ejercicio.bloques[indice]]} escala={0.7} etiqueta={`Bloque ${posicion + 1}`} />

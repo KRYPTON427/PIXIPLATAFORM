@@ -17,7 +17,7 @@ export default function ErrorDePagina({ error, reset }: { error: Error & { diges
           Pixi encontró un error en esta página
         </h1>
         <p className="m-0 mt-3 text-[15px] text-[#3A3746]">Su progreso está guardado. Intenten de nuevo o vuelvan al inicio.</p>
-        {error.digest && <p className="m-0 mt-2 text-[12px] text-gris">Código del error: {error.digest}</p>}
+        {error.digest && <p className="m-0 mt-2 text-[13px] text-gris">Código del error: {error.digest}</p>}
         <div className="mt-6 flex justify-center gap-3 text-[15px] font-semibold">
           <button type="button" onClick={reset} className="rounded-full bg-noche px-5 py-2.5 text-white">
             Intentar de nuevo

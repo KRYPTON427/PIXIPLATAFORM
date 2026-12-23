@@ -2,16 +2,16 @@
 
 import { Progress } from "@/components/animate-ui/components/radix/progress";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import type { ResumenProgreso } from "@/lib/retos/types";
+import { TOTAL_PASOS } from "@/lib/retos/pasos";
+import { useRetosConProgreso } from "@/lib/retos/progreso";
+import type { RetoConProgreso } from "@/lib/retos/types";
 import styles from "./Progreso.module.css";
 
-interface ProgresoProps {
-  resumen: ResumenProgreso;
-}
-
-/** Cabecera del panel: nube, retos completados y barra de avance (guía «Panel de retos»). */
-export function Progreso({ resumen }: ProgresoProps) {
-  const porcentaje = Math.round((resumen.completados / resumen.total) * 100);
+/** Cabecera del panel: retos terminados y barra que avanza con cada paso (guía «Panel de retos»). */
+export function Progreso({ retos }: { retos: RetoConProgreso[] }) {
+  const { lista, completados } = useRetosConProgreso(retos);
+  const pasos = lista.reduce((suma, { progreso }) => suma + progreso.completados.length, 0);
+  const porcentaje = Math.round((pasos / Math.max(1, lista.length * TOTAL_PASOS)) * 100);
 
   return (
     <header className={styles.cab}>
@@ -21,20 +21,16 @@ export function Progreso({ resumen }: ProgresoProps) {
         </svg>
       </span>
       <div className={styles.prog}>
-        <b>Tu progreso</b>
+        <h1 className={styles.nombre}>Tu progreso</h1>
         <span className={styles.conteo}>
           <AnimatedCounter
-            value={resumen.completados}
+            value={completados}
             className="font-semibold text-noche"
-            aria-label={`${resumen.completados} retos completados`}
+            aria-label={`${completados} retos completados`}
           />{" "}
-          / {resumen.total} retos
+          de {lista.length} retos
         </span>
-        <Progress
-          value={porcentaje}
-          className={styles.barra}
-          aria-label={`Avance: ${porcentaje} por ciento`}
-        />
+        <Progress value={porcentaje} className={styles.barra} aria-label={`Avance: ${porcentaje} por ciento`} />
       </div>
     </header>
   );

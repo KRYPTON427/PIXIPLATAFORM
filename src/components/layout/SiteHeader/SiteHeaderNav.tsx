@@ -1,12 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBars,
-  faChevronDown,
-  faChevronRight,
-  faXmark,
-} from "@fortawesome/free-solid-svg-icons";
+import { iCerrar, iChevronAbajo, iChevronDerecha, Icono, iMenu } from "@/components/ui/Icono";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -74,7 +68,7 @@ function MenuDesplegable({
         onClick={() => setAbierto(true)}
       >
         {entry.label}
-        <FontAwesomeIcon icon={faChevronDown} className={styles.chevron} />
+        <Icono icono={iChevronAbajo} className={styles.chevron} />
       </button>
       <AnimatePresence>
         {abierto && (
@@ -132,7 +126,7 @@ export function SiteHeaderNav({ content }: SiteHeaderNavProps) {
         <EnlaceNav link={content.signIn} className={styles.entrar} />
         <Link className={styles.cta} href={content.cta.href}>
           {content.cta.label}
-          <FontAwesomeIcon icon={faChevronRight} />
+          <Icono icono={iChevronDerecha} />
         </Link>
       </div>
 
@@ -144,7 +138,7 @@ export function SiteHeaderNav({ content }: SiteHeaderNavProps) {
         aria-label={movilAbierto ? "Cerrar menú" : "Abrir menú"}
         onClick={() => setMovilAbierto((valor) => !valor)}
       >
-        <FontAwesomeIcon icon={movilAbierto ? faXmark : faBars} />
+        <Icono icono={movilAbierto ? iCerrar : iMenu} />
       </button>
 
       <div id={movilId} className={styles.movil} data-abierto={movilAbierto}>
@@ -171,7 +165,7 @@ export function SiteHeaderNav({ content }: SiteHeaderNavProps) {
           <EnlaceNav link={content.signIn} className={styles.cta} />
           <Link className={styles.cta} href={content.cta.href}>
             {content.cta.label}
-            <FontAwesomeIcon icon={faChevronRight} />
+            <Icono icono={iChevronDerecha} />
           </Link>
         </div>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
+import { iCheck, Icono, iCopiar } from "@/components/ui/Icono";
 import { useEffect, useState } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 
@@ -31,12 +30,13 @@ export function CodigoClase({ codigo }: CodigoClaseProps) {
 
   return (
     <div className="space-y-2.5">
-      <p
-        className="m-0 rounded-2xl bg-white/[0.06] px-3 py-2 text-center font-mono text-[22px] font-semibold tracking-[0.2em] text-lima shadow-[0_0_0_1px_rgba(255,255,255,0.1)_inset]"
+      <div
+        role="img"
+        className="mt-2 rounded-2xl bg-white/[0.06] px-3 py-1 text-center font-mono text-[22px] font-semibold tracking-[0.2em] text-lima shadow-[0_0_0_1px_rgba(255,255,255,0.1)_inset]"
         aria-label={`Código de la clase: ${codigo.split("").join(" ")}`}
       >
         {codigo}
-      </p>
+      </div>
       <button
         type="button"
         onClick={async () => {
@@ -48,12 +48,12 @@ export function CodigoClase({ codigo }: CodigoClaseProps) {
             setEnlace(false);
           }
         }}
-        className="w-full text-center text-[12.5px] font-semibold text-lima underline underline-offset-4"
+        className="w-full text-center text-[13px] font-semibold text-lima underline underline-offset-4"
       >
         {enlace ? "¡Enlace copiado!" : "Copiar enlace de invitación"}
       </button>
       <BotonPixi type="button" tono="lima" className="h-10 w-full text-[13px]" onClick={copiar}>
-        <FontAwesomeIcon icon={copiado ? faCheck : faCopy} className="size-4" />
+        <Icono icono={copiado ? iCheck : iCopiar} className="size-4" />
         {copiado ? "¡Copiado!" : "Copiar código"}
       </BotonPixi>
     </div>

@@ -1,5 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { iAtras, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { PixiCodeLogo } from "@/components/brand/PixiCodeLogo";
 
@@ -13,7 +12,7 @@ export function CabeceraAcceso() {
         href="/"
         className="inline-flex items-center gap-2 text-[15px] font-semibold text-noche/70 transition-colors hover:text-noche"
       >
-        <FontAwesomeIcon icon={faArrowLeft} className="size-3.5" />
+        <Icono icono={iAtras} className="size-3.5" />
         Volver al inicio
       </Link>
     </header>

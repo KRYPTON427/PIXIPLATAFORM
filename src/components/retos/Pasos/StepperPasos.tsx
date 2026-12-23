@@ -1,19 +1,21 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
+"use client";
+
+import { iCheck, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { estadoDelPaso, PASOS } from "@/lib/retos/pasos";
-import type { PasoId, ProgresoReto } from "@/lib/retos/types";
+import { useProgresoReto } from "@/lib/retos/progreso";
+import type { PasoId } from "@/lib/retos/types";
 import { cn } from "@/lib/utils";
 import styles from "@/app/retos/[reto]/reto.module.css";
 
 interface StepperPasosProps {
   retoSlug: string;
-  progreso: ProgresoReto;
   actual: PasoId;
 }
 
 /** Fila compacta con los cinco pasos; el actual va en oscuro. */
-export function StepperPasos({ retoSlug, progreso, actual }: StepperPasosProps) {
+export function StepperPasos({ retoSlug, actual }: StepperPasosProps) {
+  const progreso = useProgresoReto(retoSlug);
   return (
     <nav aria-label="Pasos del reto">
       <ol className={styles.stepper}>
@@ -33,7 +35,7 @@ export function StepperPasos({ retoSlug, progreso, actual }: StepperPasosProps) 
               >
                 <span className={styles.stepperNumero} aria-hidden="true">
                   {estado === "listo" && !esActual ? (
-                    <FontAwesomeIcon icon={faCheck} />
+                    <Icono icono={iCheck} />
                   ) : (
                     paso.numero
                   )}

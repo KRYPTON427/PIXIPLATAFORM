@@ -1,19 +1,22 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+"use client";
+
+import { Icono, iFlecha } from "@/components/ui/Icono";
 import Image from "next/image";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 import { MASCOTAS } from "@/components/retos/mascotas";
 import { estadoDelPaso, PASOS, TOTAL_PASOS } from "@/lib/retos/pasos";
+import { useRetosConProgreso } from "@/lib/retos/progreso";
 import type { RetoConProgreso } from "@/lib/retos/types";
 import { cn } from "@/lib/utils";
 import styles from "./Continuar.module.css";
 
 interface ContinuarProps {
-  actual: RetoConProgreso;
+  retos: RetoConProgreso[];
 }
 
 /** «Sigue donde quedaste»: el reto en curso, sus cinco pasos y un solo botón para retomarlo. */
-export function Continuar({ actual }: ContinuarProps) {
+export function Continuar({ retos }: ContinuarProps) {
+  const { actual, completados } = useRetosConProgreso(retos);
   const { reto, progreso } = actual;
   const paso = PASOS[Math.min(progreso.pasoActual, TOTAL_PASOS) - 1];
 
@@ -23,7 +26,9 @@ export function Continuar({ actual }: ContinuarProps) {
         <Image src={MASCOTAS[paso.id]} alt="" />
       </span>
       <div className={styles.texto}>
-        <p className={styles.antes}>Sigue donde quedaron</p>
+        <p className={styles.antes}>
+          {progreso.estado === "nuevo" ? (completados > 0 ? "Su siguiente reto" : "Empiecen por aquí") : progreso.estado === "listo" ? "¡Terminaron todos los retos!" : "Sigan donde quedaron"}
+        </p>
         <h2 id="continuar-titulo" className={styles.titulo}>
           {reto.titulo}
         </h2>
@@ -48,8 +53,8 @@ export function Continuar({ actual }: ContinuarProps) {
         </ol>
       </div>
       <BotonPixi href={`/retos/${reto.slug}/${paso.id}`} tono="lima" className={styles.boton}>
-        Continuar
-        <FontAwesomeIcon icon={faArrowRight} className="size-3.5" />
+        {progreso.estado === "nuevo" ? "Empezar" : progreso.estado === "listo" ? "Repasar" : "Continuar"}
+        <Icono icono={iFlecha} className="size-3.5" />
       </BotonPixi>
     </section>
   );

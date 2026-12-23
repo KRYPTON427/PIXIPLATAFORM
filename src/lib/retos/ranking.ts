@@ -1,9 +1,10 @@
 "use client";
 
 import { CLASES } from "./datos-ejemplo";
-import { useEstadoLocal, type Perfil } from "./estado-local";
+import { useEstadoLocal, type EstadoLocal, type Perfil } from "./estado-local";
 import { claveDeNombres, nombresDeId } from "./parejas";
-import type { Clase, Computador } from "./types";
+import { totalPasosDe } from "./progreso";
+import type { Clase } from "./types";
 
 /*
  * Competencia de PixiPoints entre los computadores de una clase.
@@ -21,12 +22,6 @@ export interface PuestoRanking {
 }
 
 const PUNTOS_POR_PASO = 2;
-
-/** PixiPoints de ejemplo para que la competencia se vea con datos mientras no hay base de datos. */
-const BASE_EJEMPLO: Record<string, number> = {
-  "PIXI7A-1": 18, "PIXI7A-2": 26, "PIXI7A-3": 31, "PIXI7A-4": 42, "PIXI7A-5": 9, "PIXI7A-6": 14, "PIXI7A-7": 22,
-  "PIXI7B-1": 16, "PIXI7B-2": 24, "PIXI7B-3": 11,
-};
 
 function puntosDePerfil(perfil: Perfil | undefined): number {
   if (!perfil) return 0;
@@ -51,19 +46,19 @@ function claseDePareja(
 export function calcularRanking(
   clase: Pick<Clase, "codigo" | "computadores">,
   perfiles: Record<string, Perfil>,
-  pasosLocales: (pareja: Computador["estudiantes"]) => number,
+  retos: EstadoLocal["retos"],
   propia?: readonly string[],
 ): PuestoRanking[] {
   const clavePropia = propia ? claveDeNombres(propia) : null;
   const filas = clase.computadores.map((pc) => {
     const clave = claveDeNombres(pc.estudiantes);
     const perfil = Object.entries(perfiles).find(([id]) => nombresDeId(id) === clave)?.[1];
-    const total =
-      (BASE_EJEMPLO[`${clase.codigo}-${pc.numero}`] ?? 0) + puntosDePerfil(perfil) + pasosLocales(pc.estudiantes) * PUNTOS_POR_PASO;
+    const total = puntosDePerfil(perfil) + totalPasosDe(retos, pc.estudiantes) * PUNTOS_POR_PASO;
     return { computador: pc.numero, pareja: pc.estudiantes, pixiPoints: total, propia: clave === clavePropia };
   });
   filas.sort((a, b) => b.pixiPoints - a.pixiPoints || a.computador - b.computador);
-  return filas.map((f, i) => ({ ...f, puesto: i + 1 }));
+  /* Con los mismos puntos comparten el puesto. */
+  return filas.map((f) => ({ ...f, puesto: filas.findIndex((otra) => otra.pixiPoints === f.pixiPoints) + 1 }));
 }
 
 /** Ranking de la clase de la pareja que tiene la sesión abierta. */
@@ -81,13 +76,7 @@ export function useRanking() {
   const clase = base ? { ...base, computadores: porClase[base.codigo] ?? base.computadores } : undefined;
   if (!clase) return { cargado, clase: undefined, ranking: [] as PuestoRanking[], mio: undefined };
 
-  const pasosLocales = (pareja: readonly string[]) => {
-    const clave = claveDeNombres(pareja);
-    return Object.entries(estado.retos)
-      .filter(([llave]) => nombresDeId(llave.split("::")[0]) === clave)
-      .reduce((s, [, reto]) => s + Object.values(reto.metas).filter((m) => m === "cumplida").length, 0);
-  };
-  const ranking = calcularRanking(clase, estado.perfiles ?? {}, pasosLocales, sesion.pareja);
+  const ranking = calcularRanking(clase, estado.perfiles ?? {}, estado.retos, sesion.pareja);
   return { cargado, clase, ranking, mio: ranking.find((r) => r.propia) };
 }
 

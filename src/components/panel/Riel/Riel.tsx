@@ -1,27 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faAnglesRight,
-  faBullseye,
-  faFileCircleCheck,
-  faIdBadge,
-  faRankingStar,
-  faChalkboardUser,
-  faClipboardCheck,
-  faGear,
-  faRightFromBracket,
-  faTableCellsLarge,
-  faChartLine,
-  faSchool,
-  faSliders,
-  faCode,
-  faScrewdriverWrench,
-  faTrophy,
-  faUserGroup,
-  type IconDefinition,
-} from "@fortawesome/free-solid-svg-icons";
-import { faPython } from "@fortawesome/free-brands-svg-icons";
+import { iAjustes, iBoletin, iCarne, iCasa, iCodigo, iColegio, Icono, iDesplegar, iDiagnostico, iDocente, iExamen, iExterno, iGrafica, iHerramienta, iPareja, iNivel, iPython, iReto, iSalir, iTrofeo, type IconoPixi } from "@/components/ui/Icono";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense } from "react";
@@ -39,46 +18,48 @@ import { IndicadorLiquido } from "./IndicadorLiquido";
 import { Notificaciones } from "./Notificaciones";
 import styles from "./Riel.module.css";
 
-
-
 export interface Seccion {
   id: string;
   etiqueta: string;
-  icono: IconDefinition;
+  /** Nombre breve que se lee debajo del ícono. */
+  corto: string;
+  icono: IconoPixi;
   href?: string;
 }
 
 /** Secciones del administrador. */
 export const SECCIONES_ADMIN: Seccion[] = [
-  { id: "resumen", etiqueta: "Actividad", icono: faChartLine, href: "/admin" },
-  { id: "docentes", etiqueta: "Docentes", icono: faChalkboardUser, href: "/admin/docentes" },
-  { id: "colegios", etiqueta: "Colegios vinculados", icono: faSchool, href: "/admin/colegios" },
-  { id: "desarrollo", etiqueta: "Opciones de desarrollo", icono: faCode, href: "/admin/desarrollo" },
-  { id: "configuracion", etiqueta: "Configuración", icono: faSliders, href: "/admin/configuracion" },
-  { id: "mantenimiento", etiqueta: "Mantenimiento", icono: faScrewdriverWrench, href: "/admin/mantenimiento" },
+  { id: "resumen", corto: "Actividad", etiqueta: "Actividad", icono: iGrafica, href: "/admin" },
+  { id: "docentes", corto: "Docentes", etiqueta: "Docentes", icono: iDocente, href: "/admin/docentes" },
+  { id: "colegios", corto: "Colegios", etiqueta: "Colegios vinculados", icono: iColegio, href: "/admin/colegios" },
+  { id: "desarrollo", corto: "Desarrollo", etiqueta: "Opciones de desarrollo", icono: iCodigo, href: "/admin/desarrollo" },
+  { id: "configuracion", corto: "Ajustes", etiqueta: "Configuración", icono: iAjustes, href: "/admin/configuracion" },
+  { id: "mantenimiento", corto: "Mantenimiento", etiqueta: "Mantenimiento", icono: iHerramienta, href: "/admin/mantenimiento" },
+];
+
+/** Secciones del espacio del docente. */
+export const SECCIONES_DOCENTE: Seccion[] = [
+  { id: "panel", corto: "Inicio", etiqueta: "Panel docente", icono: iCasa, href: "/docente" },
+  { id: "estudiantes", corto: "Perfiles", etiqueta: "Perfiles de las estudiantes", icono: iCarne, href: "/docente/estudiantes" },
+  { id: "parejas", corto: "Parejas", etiqueta: "Parejas por computador", icono: iPareja, href: "/docente/parejas" },
+  { id: "examenes", corto: "Exámenes", etiqueta: "Exámenes", icono: iExamen, href: "/docente/examenes" },
+  { id: "notas", corto: "Notas", etiqueta: "Notas", icono: iBoletin, href: "/docente/notas" },
+  { id: "retos", corto: "Retos", etiqueta: "Retos", icono: iReto, href: "/docente/retos" },
+  { id: "diagnostico", corto: "Diagnóstico", etiqueta: "Diagnóstico", icono: iDiagnostico, href: "https://diagnostico-liceo-femenino.vercel.app/" },
 ];
 
 /** Secciones del espacio de las estudiantes. */
-/** Secciones del espacio del docente. */
-export const SECCIONES_DOCENTE: Seccion[] = [
-  { id: "panel", etiqueta: "Panel docente", icono: faTableCellsLarge, href: "/docente" },
-  { id: "estudiantes", etiqueta: "Perfiles de las estudiantes", icono: faIdBadge, href: "/docente/estudiantes" },
-  { id: "parejas", etiqueta: "Parejas por computador", icono: faUserGroup, href: "/docente/parejas" },
-  { id: "examenes", etiqueta: "Exámenes", icono: faFileCircleCheck, href: "/docente/examenes" },
-  { id: "notas", etiqueta: "Notas", icono: faRankingStar, href: "/docente/notas" },
-  { id: "retos", etiqueta: "Retos", icono: faChalkboardUser, href: "/docente/retos" },
-  { id: "diagnostico", etiqueta: "Diagnóstico", icono: faClipboardCheck, href: "https://diagnostico-liceo-femenino.vercel.app/" },
-];
-
 export const SECCIONES_ESTUDIANTE: Seccion[] = [
-  { id: "panel", etiqueta: "Panel", icono: faTableCellsLarge, href: "/retos" },
-  { id: "python", etiqueta: "Python", icono: faPython, href: "/retos/python" },
-  { id: "competencia", etiqueta: "Competencia", icono: faTrophy, href: "/retos/competencia" },
-  { id: "nivel", etiqueta: "Mi nivel", icono: faBullseye, href: "/retos/nivel" },
+  { id: "panel", corto: "Inicio", etiqueta: "Panel", icono: iCasa, href: "/retos" },
+  { id: "python", corto: "Python", etiqueta: "Python", icono: iPython, href: "/retos/python" },
+  { id: "competencia", corto: "Competencia", etiqueta: "Competencia", icono: iTrofeo, href: "/retos/competencia" },
+  { id: "nivel", corto: "Mi nivel", etiqueta: "Mi nivel", icono: iNivel, href: "/retos/nivel" },
 ];
 
-/** Alto de cada botón más la separación. */
-const PASO = 50;
+/** Alto de cada botón con su nombre más la separación. */
+const PASO = 62;
+
+const EN_AJUSTES = -1;
 
 interface RielProps {
   /** Página de ajustes; si no hay, el botón de ajustes no aparece. */
@@ -92,59 +73,54 @@ interface RielProps {
 
 function BotonRiel({
   seccion,
-  resaltado,
   activo,
-  onResaltar,
   bloqueado,
 }: {
   seccion: Seccion;
-  resaltado: boolean;
   activo: boolean;
-  onResaltar: () => void;
   /** Sin curso elegido, las secciones del docente no se pueden abrir. */
   bloqueado?: boolean;
 }) {
-  const clase = cn(styles.rb, resaltado && styles.rbOn, bloqueado && styles.rbBloqueado);
-  const icono = <FontAwesomeIcon icon={seccion.icono} />;
+  const clase = cn(styles.boton, activo && styles.activo, bloqueado && styles.bloqueado);
+  const externo = seccion.href?.startsWith("http");
+  const contenido = (
+    <>
+      <span className={styles.rb}>
+        <Icono icono={seccion.icono} />
+        {externo && (
+          <span className={styles.externo}>
+            <Icono icono={iExterno} />
+          </span>
+        )}
+      </span>
+      <span className={styles.nombre}>{seccion.corto}</span>
+    </>
+  );
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        {bloqueado ? (
-          <button type="button" className={clase} aria-label={`${seccion.etiqueta}: primero elijan un curso`} aria-disabled="true">
-            {icono}
+        {bloqueado || !seccion.href ? (
+          <button type="button" className={clase} aria-label={`${seccion.corto}: primero elijan un curso`} aria-disabled="true">
+            {contenido}
           </button>
-        ) : seccion.href ? (
-          <Link
-            href={seccion.href}
-            className={clase}
-            aria-label={seccion.etiqueta}
-            aria-current={activo ? "page" : undefined}
-            onMouseEnter={onResaltar}
-            onFocus={onResaltar}
-          >
-            {icono}
-          </Link>
+        ) : externo ? (
+          <a href={seccion.href} target="_blank" rel="noreferrer" className={clase} aria-label={`${seccion.corto}, se abre en otra pestaña`}>
+            {contenido}
+          </a>
         ) : (
-          <button
-            type="button"
-            className={clase}
-            aria-label={seccion.etiqueta}
-            onMouseEnter={onResaltar}
-            onFocus={onResaltar}
-          >
-            {icono}
-          </button>
+          <Link href={seccion.href} className={clase} aria-current={activo ? "page" : undefined}>
+            {contenido}
+          </Link>
         )}
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={14}>
-        {bloqueado ? `${seccion.etiqueta}: primero elijan un curso` : seccion.etiqueta}
+        {bloqueado ? `${seccion.etiqueta}: primero elijan un curso` : externo ? `${seccion.etiqueta}, se abre en otra pestaña` : seccion.etiqueta}
       </TooltipContent>
     </Tooltip>
   );
 }
 
-/** Riel de secciones: el indicador líquido sigue al botón bajo el cursor. */
 /** Sección que corresponde a la ruta abierta: la de href más largo que sea prefijo de la ruta. */
 function seccionActiva(secciones: Seccion[], ruta: string): number {
   let mejor = 0;
@@ -164,7 +140,9 @@ function seccionActiva(secciones: Seccion[], ruta: string): number {
 function RielConRuta(props: RielProps) {
   const ruta = usePathname();
   const secciones = props.secciones ?? SECCIONES_ESTUDIANTE;
-  return <RielBase {...props} activo={seccionActiva(secciones, ruta)} />;
+  /* En «Ajustes» se marca su botón de abajo y ninguna sección. */
+  const activo = ruta === props.ajustesHref ? EN_AJUSTES : seccionActiva(secciones, ruta);
+  return <RielBase {...props} activo={activo} />;
 }
 
 /** Riel de secciones. Marca la sección de la página abierta; mientras lee la ruta usa la primera. */
@@ -177,8 +155,6 @@ export function Riel(props: RielProps) {
 }
 
 function RielBase({ secciones: todas = SECCIONES_ESTUDIANTE, activo = 0, rol = "estudiante", ajustesHref }: RielProps) {
-  /* La pastilla oscura marca solo la sección abierta; al pasar el cursor el botón se aclara. */
-  const indice = activo;
   const router = useRouter();
   const { cerrar } = useSesion();
   const { salir: salirDocente } = useSesionDocente();
@@ -204,24 +180,20 @@ function RielBase({ secciones: todas = SECCIONES_ESTUDIANTE, activo = 0, rol = "
 
         <div
           className={styles.pista}
-          style={{ height: secciones.length * PASO - 10 }}
+          style={{ height: secciones.length * PASO - 6 }}
         >
           <div className={styles.indicador} aria-hidden="true">
-            <IndicadorLiquido indice={indice} paso={PASO} />
+            {activo !== EN_AJUSTES && <IndicadorLiquido indice={activo} paso={PASO} />}
           </div>
-          <span
-            className={styles.activoBarra}
-            style={{ top: activo * PASO + 10 }}
-            aria-hidden="true"
-          />
+          {activo !== EN_AJUSTES && (
+            <span className={styles.activoBarra} style={{ top: activo * PASO + 10 }} aria-hidden="true" />
+          )}
           <ul className={styles.lista}>
             {secciones.map((seccion, posicion) => (
               <li key={seccion.id}>
                 <BotonRiel
                   seccion={seccion}
-                  resaltado={posicion === indice}
                   activo={posicion === activo}
-                  onResaltar={() => {}}
                   bloqueado={sinCurso && posicion !== 0}
                 />
               </li>
@@ -239,7 +211,7 @@ function RielBase({ secciones: todas = SECCIONES_ESTUDIANTE, activo = 0, rol = "
                 aria-label="Mostrar la barra lateral"
                 aria-expanded={false}
               >
-                <FontAwesomeIcon icon={faAnglesRight} />
+                <Icono icono={iDesplegar} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="right" sideOffset={14}>
@@ -249,34 +221,32 @@ function RielBase({ secciones: todas = SECCIONES_ESTUDIANTE, activo = 0, rol = "
         )}
 
         <div className={styles.abajo}>
-          {rol === "estudiante" && <Notificaciones />}
-          {ajustesHref && !sinCurso && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link href={ajustesHref} className={cn(styles.rb, styles.fantasma)} aria-label="Ajustes">
-                  <FontAwesomeIcon icon={faGear} />
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent side="right" sideOffset={14}>
-                Ajustes
-              </TooltipContent>
-            </Tooltip>
+          {rol === "estudiante" && (
+            <div className={styles.boton}>
+              <Notificaciones />
+              <span className={styles.nombre} aria-hidden="true">
+                Avisos
+              </span>
+            </div>
           )}
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                onClick={salir}
-                className={cn(styles.rb, styles.fantasma)}
-                aria-label={rol === "docente" ? "Salir del panel docente" : "Salir y cerrar la sesión de la pareja"}
-              >
-                <FontAwesomeIcon icon={faRightFromBracket} />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="right" sideOffset={14}>
-              Salir
-            </TooltipContent>
-          </Tooltip>
+          {ajustesHref && !sinCurso && (
+            <Link
+              href={ajustesHref}
+              className={cn(styles.boton, styles.fantasma, activo === EN_AJUSTES && styles.fantasmaOn)}
+              aria-current={activo === EN_AJUSTES ? "page" : undefined}
+            >
+              <span className={styles.rb}>
+                <Icono icono={iAjustes} />
+              </span>
+              <span className={styles.nombre}>Ajustes</span>
+            </Link>
+          )}
+          <button type="button" onClick={salir} className={cn(styles.boton, styles.fantasma)}>
+            <span className={styles.rb}>
+              <Icono icono={iSalir} />
+            </span>
+            <span className={styles.nombre}>Salir</span>
+          </button>
         </div>
       </nav>
     </TooltipProvider>

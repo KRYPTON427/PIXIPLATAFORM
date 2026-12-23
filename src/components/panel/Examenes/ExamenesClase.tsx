@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClock, faFileCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iExamen, iReloj } from "@/components/ui/Icono";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 import { useAhora } from "@/lib/hooks/useAhora";
 import { estadoDelExamen, fechaDelExamen, useExamenes } from "@/lib/retos/examenes";
@@ -35,7 +34,7 @@ export function ExamenesClase() {
             className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]"
           >
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lila-c text-morado-2">
-              <FontAwesomeIcon icon={faFileCircleCheck} className="size-5" />
+              <Icono icono={iExamen} className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
               <h4 className="m-0 text-[16px] font-bold text-noche">{examen.titulo}</h4>
@@ -54,7 +53,7 @@ export function ExamenesClase() {
             </div>
             {resultado ? (
               <span className="rounded-2xl bg-lima px-4 py-2 text-center">
-                <small className="block text-[11.5px] font-semibold text-noche/70">Nota</small>
+                <small className="block text-[13px] font-semibold text-noche/70">Nota</small>
                 <b className="text-[22px] text-noche">{formatoNota(resultado.nota)}</b>
               </span>
             ) : estado === "abierto" ? (
@@ -63,7 +62,7 @@ export function ExamenesClase() {
               </BotonPixi>
             ) : (
               <span className="inline-flex items-center gap-2 rounded-full bg-perla px-3 py-1.5 text-[13px] font-semibold text-gris">
-                <FontAwesomeIcon icon={faClock} className="size-3.5" />
+                <Icono icono={iReloj} className="size-3.5" />
                 Programado
               </span>
             )}

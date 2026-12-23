@@ -58,6 +58,11 @@ export function esPasoId(valor: string): valor is PasoId {
   return PASOS.some((paso) => paso.id === valor);
 }
 
+/** Un reto que la pareja todavía no ha empezado. */
+export function progresoVacio(reto: string): ProgresoReto {
+  return { reto, pasoActual: 1, estado: "nuevo", completados: [], actualizado: "Sin empezar" };
+}
+
 export function estadoDelPaso(paso: Paso, progreso: ProgresoReto): EstadoPaso {
   if (progreso.completados.includes(paso.id)) return "listo";
   if (progreso.estado !== "listo" && paso.numero === progreso.pasoActual) {

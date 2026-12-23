@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { iBuscar, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -76,7 +75,7 @@ export function Buscador({ opciones, placeholder, tono = "claro", className }: B
             : "bg-white text-noche shadow-[0_0_0_1px_rgba(14,10,24,0.1)] focus-within:shadow-[0_0_0_2px_var(--morado)]",
         )}
       >
-        <FontAwesomeIcon icon={faMagnifyingGlass} className={cn("size-3.5 shrink-0", oscuro ? "text-[#BFB9D0]" : "text-gris")} />
+        <Icono icono={iBuscar} className={cn("size-3.5 shrink-0", oscuro ? "text-[#BFB9D0]" : "text-gris")} />
         <input
           value={texto}
           onChange={(e) => {
@@ -134,7 +133,7 @@ export function Buscador({ opciones, placeholder, tono = "claro", className }: B
                   className={cn("block rounded-xl px-3 py-2", i === activo && "bg-lila-c")}
                 >
                   <b className="block text-[14px] font-semibold text-noche">{resultado.etiqueta}</b>
-                  {resultado.detalle && <small className="block text-[12.5px] text-gris">{resultado.detalle}</small>}
+                  {resultado.detalle && <small className="block text-[13px] text-gris">{resultado.detalle}</small>}
                 </Link>
               </li>
             ))

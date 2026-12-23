@@ -1,8 +1,7 @@
 "use client";
 
 import { useClasesDocente } from "@/lib/retos/clases-docente";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faFolder, faFolderOpen, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { iCarpeta, iCarpetaAbierta, iCheck, Icono, iMas } from "@/components/ui/Icono";
 import { useEstadoLocal } from "@/lib/retos/estado-local";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -67,10 +66,10 @@ export function ClasesDocente({ clases: clasesBase }: { clases: Clase[] }) {
             aria-current={activa ? "true" : undefined}
             className={cn(styles.carp, styles.carpBoton, activa && styles.carpActiva)}
           >
-            <FontAwesomeIcon icon={activa ? faFolderOpen : faFolder} />
+            <Icono icono={activa ? iCarpetaAbierta : iCarpeta} />
             {c.nombre}
             <span className={styles.num}>{c.computadores.length}</span>
-            {activa && <FontAwesomeIcon icon={faCheck} className={styles.chev} />}
+            {activa && <Icono icono={iCheck} className={styles.chev} />}
           </button>
         );
       })}
@@ -82,7 +81,7 @@ export function ClasesDocente({ clases: clasesBase }: { clases: Clase[] }) {
         }}
         className={cn(styles.carp, styles.carpBoton, styles.carpNuevo)}
       >
-        <FontAwesomeIcon icon={faPlus} />
+        <Icono icono={iMas} />
         Nuevo curso
       </button>
     </>

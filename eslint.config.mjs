@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python copiado desde el paquete «pyodide».
+    "public/python/pyodide-*/**",
   ]),
   {
     // Código instalado desde los registros de Animate UI y Rare UI (shadcn CLI).

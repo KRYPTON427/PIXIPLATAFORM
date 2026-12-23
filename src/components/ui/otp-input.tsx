@@ -1,7 +1,8 @@
 "use client";
 
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
 import { useRef, useState, type ComponentProps } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const PATTERNS = {
@@ -114,7 +115,7 @@ export function OtpInput({
   const cells = useRef<(HTMLDivElement | null)[]>([]);
   // the slot the user deliberately moved to, so a full code only changes on purpose
   const editingAt = useRef<number | null>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMovimientoReducido();
 
   // padded, not joined: joining would close a gap left by a mid-code backspace
   const slots =

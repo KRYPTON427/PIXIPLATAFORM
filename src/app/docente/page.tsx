@@ -25,7 +25,7 @@ export default async function PanelDocentePage() {
         </div>
         <div className={styles.herramientas}>
           <BuscadorDocente
-            className="w-[min(320px,100%)]"
+            className="w-[300px] max-w-full"
             placeholder="Buscar pareja o reto"
             clases={clases}
             extra={[
@@ -35,9 +35,9 @@ export default async function PanelDocentePage() {
         </div>
       </header>
 
-      <div className="grid gap-4 px-[clamp(16px,2.4vw,32px)] pt-4 pb-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-[clamp(16px,2.4vw,32px)] pt-4 pb-6">
         <TarjetasResumen clases={clases} />
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
           <RetosDeLaClase
             clases={clases}
             retos={retos.map(({ reto }) => ({
@@ -47,7 +47,7 @@ export default async function PanelDocentePage() {
               plataforma: reto.plataforma,
             }))}
           />
-          <aside className="grid content-start gap-4" aria-label="Resumen">
+          <aside className="grid grid-cols-[minmax(0,1fr)] content-start gap-4 md:max-xl:grid-cols-2" aria-label="Resumen">
             <CompetenciaMini clases={clases} />
             <ParaRevisar clases={clases} titulos={titulos} />
             <a
@@ -58,8 +58,8 @@ export default async function PanelDocentePage() {
             >
               <span>
                 <b className="block font-heading text-[17px] font-semibold">Diagnóstico de la clase</b>
-                <small className="block text-[12.5px] text-[#CFC9DE]">Mide el punto de partida de cada pareja.</small>
-                <span className="mt-2 inline-block rounded-full bg-lima px-3 py-1 text-[12.5px] font-bold text-noche">
+                <small className="block text-[13px] text-[#CFC9DE]">Mide el punto de partida de cada pareja.</small>
+                <span className="mt-2 inline-block rounded-full bg-lima px-3 py-1 text-[13px] font-bold text-noche">
                   Abrir diagnóstico
                 </span>
               </span>

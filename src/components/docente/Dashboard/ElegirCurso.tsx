@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faDesktop, faPlus, faTrashCan } from "@fortawesome/free-solid-svg-icons";
+import { iBasura, iComputador, Icono, iFlecha, iMas } from "@/components/ui/Icono";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { CrearCurso } from "@/components/docente/Cursos/CrearCurso";
@@ -49,9 +48,9 @@ export function ElegirCurso({ clases: clasesBase, children }: { clases: Clase[];
     <>
       <CambioClase nombre={cambiando} />
       <section className="px-[clamp(16px,3vw,40px)] py-10" aria-labelledby="elegir-curso">
-        <h2 id="elegir-curso" className="m-0 font-heading text-[clamp(28px,3vw,38px)] font-semibold tracking-tight text-noche">
-          {sinCursos ? `Bienvenido, ${perfil.nombre.split(" ")[0]}. Creen su primer curso` : "¿Qué curso quieren ver?"}
-        </h2>
+        <h1 id="elegir-curso" className="m-0 font-heading text-[clamp(28px,3vw,38px)] font-semibold tracking-tight text-noche">
+          {sinCursos ? `¡Hola, ${perfil.nombre.split(" ")[0]}! Crea tu primer curso` : "¿Qué curso quieren ver?"}
+        </h1>
         <p className="m-0 mt-1 max-w-[680px] text-[15px] text-[#3A3746]">
           {sinCursos
             ? "Cada curso tiene su propio código para que las estudiantes entren. Después suben el listado de parejas por computador."
@@ -89,19 +88,19 @@ export function ElegirCurso({ clases: clasesBase, children }: { clases: Clase[];
                   <span className="font-heading text-[26px] leading-none font-semibold text-noche">{clase.nombre}</span>
                   <span className="text-[14px] text-gris">{clase.grado}</span>
                   <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-noche">
-                    <FontAwesomeIcon icon={faDesktop} className="size-3.5" />
+                    <Icono icono={iComputador} className="size-3.5" />
                     {clase.computadores.length === 1 ? "1 computador" : `${clase.computadores.length} computadores`}, código {clase.codigo}
                   </span>
                   <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-noche px-4 py-2 text-[13.5px] font-bold text-white transition-colors group-hover:bg-morado">
                     Ver este curso
-                    <FontAwesomeIcon icon={faArrowRight} className="size-3 transition-transform group-hover:translate-x-1" />
+                    <Icono icono={iFlecha} className="size-3 transition-transform group-hover:translate-x-1" />
                   </span>
                 </button>
                 {esCreada(clase.codigo) &&
                   (borrarCodigo === clase.codigo ? (
-                    <div className="absolute top-3 right-3 flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12.5px] shadow-[0_8px_20px_-10px_rgba(14,10,24,0.5)]">
+                    <div className="absolute top-3 right-3 flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] shadow-[0_8px_20px_-10px_rgba(14,10,24,0.5)]">
                       ¿Borrar el curso?
-                      <button type="button" className="font-bold text-coral" onClick={() => borrar(clase.codigo)}>
+                      <button type="button" className="font-bold text-error" onClick={() => borrar(clase.codigo)}>
                         Sí
                       </button>
                       <button type="button" className="font-semibold text-gris" onClick={() => setBorrarCodigo(null)}>
@@ -112,10 +111,10 @@ export function ElegirCurso({ clases: clasesBase, children }: { clases: Clase[];
                     <button
                       type="button"
                       onClick={() => setBorrarCodigo(clase.codigo)}
-                      className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-coral"
+                      className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-error"
                       aria-label={`Borrar ${clase.nombre}`}
                     >
-                      <FontAwesomeIcon icon={faTrashCan} className="size-3.5" />
+                      <Icono icono={iBasura} className="size-3.5" />
                     </button>
                   ))}
               </li>
@@ -128,7 +127,7 @@ export function ElegirCurso({ clases: clasesBase, children }: { clases: Clase[];
                   className="flex h-full min-h-[360px] w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-[rgba(134,82,253,0.35)] text-morado-2 transition-colors hover:border-morado hover:bg-lila-c/50"
                 >
                   <span className="grid size-14 place-items-center rounded-full bg-lila-c">
-                    <FontAwesomeIcon icon={faPlus} className="size-5" />
+                    <Icono icono={iMas} className="size-5" />
                   </span>
                   <b className="font-heading text-[22px] font-semibold">Crear un curso</b>
                   <span className="text-[13.5px] text-gris">Con su propio código y su listado</span>

@@ -1,8 +1,8 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrashCan, faUser } from "@fortawesome/free-solid-svg-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
+import { iBasura, Icono, iUsuario } from "@/components/ui/Icono";
+import { motion } from "motion/react";
 import { Tilt, TiltContent } from "@/components/animate-ui/primitives/effects/tilt";
 import type { Computador } from "@/lib/retos/types";
 import { cn } from "@/lib/utils";
@@ -42,7 +42,7 @@ function Monitor({ numero, indice }: { numero: number; indice: number }) {
 
 /** Tarjeta de un computador: el monitor arriba y los nombres de la pareja abajo, editables. */
 export function TarjetaComputador({ computador, indice, repetidos, alCambiar, alQuitar }: TarjetaComputadorProps) {
-  const sinMovimiento = useReducedMotion();
+  const sinMovimiento = useMovimientoReducido();
   return (
     <motion.li
       layout={!sinMovimiento}
@@ -57,10 +57,10 @@ export function TarjetaComputador({ computador, indice, repetidos, alCambiar, al
           <button
             type="button"
             onClick={alQuitar}
-            className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-coral"
+            className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-gris hover:bg-perla hover:text-error"
             aria-label={`Quitar el computador ${computador.numero}`}
           >
-            <FontAwesomeIcon icon={faTrashCan} className="size-3.5" />
+            <Icono icono={iBasura} className="size-3.5" />
           </button>
           <Monitor numero={computador.numero} indice={indice} />
           <b className="font-heading text-[17px] font-semibold text-noche">Computador {computador.numero}</b>
@@ -76,7 +76,7 @@ export function TarjetaComputador({ computador, indice, repetidos, alCambiar, al
                     repetido && "shadow-[0_0_0_2px_var(--coral)]",
                   )}
                 >
-                  <FontAwesomeIcon icon={faUser} className="size-3 shrink-0 text-lila" />
+                  <Icono icono={iUsuario} className="size-3 shrink-0 text-lila" />
                   <span className="sr-only">
                     Estudiante {posicion + 1} del computador {computador.numero}
                   </span>

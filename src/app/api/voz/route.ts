@@ -8,28 +8,17 @@ import { connection } from "next/server";
  * POST /api/voz { texto }  → audio/mpeg con la frase dicha por Pixi
  */
 
+import { crearLimite } from "@/lib/limite-ip";
 import { esVozPermitida, VOZ_POR_DEFECTO } from "@/lib/voces-pixi";
 const MODELO = "eleven_multilingual_v2";
 const LARGO_MAXIMO = 400;
 
-/** Límite sencillo por IP para que nadie gaste los créditos llamando sin parar. */
-const LIMITE_POR_MINUTO = 40;
-const pedidos = new Map<string, { cuenta: number; desde: number }>();
+/** Para que nadie gaste los créditos llamando sin parar. */
+const permitido = crearLimite(40, 60_000);
 
 /** Las frases de Pixi se repiten mucho: se guardan las últimas en memoria. */
 const CACHE_MAXIMO = 300;
 const cache = new Map<string, ArrayBuffer>();
-
-function permitido(ip: string): boolean {
-  const ahora = Date.now();
-  const registro = pedidos.get(ip);
-  if (!registro || ahora - registro.desde > 60_000) {
-    pedidos.set(ip, { cuenta: 1, desde: ahora });
-    return true;
-  }
-  registro.cuenta += 1;
-  return registro.cuenta <= LIMITE_POR_MINUTO;
-}
 
 export async function GET() {
   await connection();
@@ -40,8 +29,7 @@ export async function POST(request: Request) {
   const clave = process.env.ELEVENLABS_API_KEY;
   if (!clave) return Response.json({ error: "Sin voz de ElevenLabs configurada" }, { status: 503 });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!permitido(ip)) return Response.json({ error: "Demasiadas frases seguidas" }, { status: 429 });
+  if (!permitido(request)) return Response.json({ error: "Demasiadas frases seguidas" }, { status: 429 });
 
   let texto: unknown;
   let vozPedida: unknown;

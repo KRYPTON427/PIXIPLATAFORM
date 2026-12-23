@@ -176,7 +176,6 @@ export const footer: FooterContent = {
     links: [
       { label: "Descubre tu nivel", href: "/retos/nivel" },
       { label: "Retos de la clase", href: "/retos" },
-      { label: "Manual", href: "#manual" },
     ],
   },
   practice: {

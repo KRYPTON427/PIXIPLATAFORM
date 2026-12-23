@@ -30,6 +30,8 @@ export function FormularioAdmin() {
         return;
       }
       entrar();
+      /* Olvida lo que el navegador guardó antes de entrar y abre el panel. */
+      router.refresh();
       router.push("/admin");
     } catch {
       setError("No pudimos comprobar la clave. Revisen la conexión.");
@@ -45,7 +47,7 @@ export function FormularioAdmin() {
       </label>
       {mayus && <p className="m-0 px-4 text-[13px] font-semibold text-[#7A5A0D]">Las mayúsculas están activadas.</p>}
       {error && (
-        <p role="alert" className="m-0 text-[14px] font-semibold text-coral">
+        <p role="alert" className="m-0 text-[14px] font-semibold text-error">
           {error}
         </p>
       )}

@@ -8,6 +8,8 @@ import { MetaReto } from "@/components/retos/Meta/MetaReto";
 import { Reflexion } from "@/components/retos/Reflexion/Reflexion";
 import { textoDeBloque } from "@/lib/retos/bloques";
 import { useEstadoReto } from "@/lib/retos/estado-local";
+import { conPasoHecho } from "@/lib/retos/progreso";
+import { sonar } from "@/lib/sonidos";
 import type { Reto } from "@/lib/retos/types";
 
 interface PasoEncontrarErrorProps {
@@ -37,8 +39,9 @@ export function PasoEncontrarError({ reto }: PasoEncontrarErrorProps) {
   const intentosUsados = probados.length + (resuelto ? 1 : 0);
 
   function registrar(correcto: boolean, intentosTotales: number) {
+    sonar(correcto ? "acierto" : "error");
     actualizarReto((actual) => ({
-      ...actual,
+      ...(correcto ? conPasoHecho(actual, "encontrar-error") : actual),
       intentos: { ...actual.intentos, "encontrar-error": intentosTotales },
       metas: correcto
         ? {
@@ -108,7 +111,7 @@ export function PasoEncontrarError({ reto }: PasoEncontrarErrorProps) {
                 ? `Sin intentos: ${INTENTOS} de ${INTENTOS}`
                 : probados.length === 0
                   ? `Intento 1 de ${INTENTOS}`
-                  : `Te queda ${INTENTOS - probados.length} intento`}
+                  : `Les queda ${INTENTOS - probados.length} intento`}
           </p>
           <div>
             <BotonPixi
@@ -126,13 +129,13 @@ export function PasoEncontrarError({ reto }: PasoEncontrarErrorProps) {
             </p>
           )}
           {sinIntentos && (
-            <p role="status" className="m-0 rounded-2xl bg-coral/10 px-4 py-3 text-[15px] font-semibold text-coral">
+            <p role="status" className="m-0 rounded-2xl bg-coral/10 px-4 py-3 text-[15px] font-semibold text-error">
               Se acabaron los intentos. El bloque que fallaba era «{textoErroneo}»: debía ser «
               {textoCorrecto}».
             </p>
           )}
           {!terminado && probados.length > 0 && (
-            <p role="status" className="m-0 text-[15px] font-semibold text-coral">
+            <p role="status" className="m-0 text-[15px] font-semibold text-error">
               Ese bloque está bien. Prueba con otro.
             </p>
           )}

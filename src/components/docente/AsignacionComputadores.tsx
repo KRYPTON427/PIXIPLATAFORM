@@ -1,15 +1,7 @@
 "use client";
 
 import { useClasesDocente } from "@/lib/retos/clases-docente";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCircleCheck,
-  faDownload,
-  faFileExcel,
-  faPlus,
-  faRotateLeft,
-  faTriangleExclamation,
-} from "@fortawesome/free-solid-svg-icons";
+import { iAlerta, Icono, iDescargar, iDeshacer, iExcel, iListo, iMas } from "@/components/ui/Icono";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { descargarCsv, nombreArchivo } from "@/lib/csv";
 import { BotonPixi } from "@/components/retos/BotonPixi";
@@ -17,7 +9,7 @@ import { AnimatePresence } from "motion/react";
 import { TarjetaComputador } from "@/components/docente/Cursos/TarjetaComputador";
 import { useComputadores, type ClaseComputadores } from "@/lib/retos/computadores";
 import { useClaseActiva } from "@/lib/retos/docente";
-import { listadoDesdeFilas, PLANTILLA_CSV, type ResultadoListado } from "@/lib/retos/listado-excel";
+import { filasDeCsv, listadoDesdeFilas, PLANTILLA_CSV, type ResultadoListado } from "@/lib/retos/listado-excel";
 import type { Computador } from "@/lib/retos/types";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +34,8 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
   async function leer(archivo: File) {
     setError("");
     setVista(null);
-    if (!/\.xlsx$/i.test(archivo.name)) {
-      setError("El archivo debe ser de Excel (.xlsx).");
+    if (!/\.(xlsx|csv)$/i.test(archivo.name)) {
+      setError("El archivo debe ser de Excel: .xlsx o .csv.");
       return;
     }
     if (archivo.size > MAX_BYTES) {
@@ -52,8 +44,9 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
     }
     setLeyendo(true);
     try {
-      const { default: leerXlsx } = await import("read-excel-file");
-      const filas = (await leerXlsx(archivo)) as unknown[][];
+      const filas = /\.csv$/i.test(archivo.name)
+        ? filasDeCsv(await archivo.arrayBuffer())
+        : ((await (await import("read-excel-file")).default(archivo)) as unknown[][]);
       setVista({ ...listadoDesdeFilas(filas), archivo: archivo.name });
     } catch {
       setError("No pudimos leer el archivo. Ábranlo en Excel, guárdenlo otra vez como .xlsx y súbanlo.");
@@ -88,7 +81,7 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
           onClick={descargarPlantilla}
           className="inline-flex items-center gap-2 rounded-full bg-lila-c px-4 py-2 text-[13.5px] font-semibold text-morado-2"
         >
-          <FontAwesomeIcon icon={faDownload} className="size-3.5" />
+          <Icono icono={iDescargar} className="size-3.5" />
           Descargar plantilla
         </button>
       </div>
@@ -112,14 +105,14 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
           encima ? "border-morado bg-lila-c" : "border-[rgba(14,10,24,0.15)] bg-perla hover:border-morado/60",
         )}
       >
-        <FontAwesomeIcon icon={faFileExcel} className="size-8 text-[#1D7044]" />
+        <Icono icono={iExcel} className="size-8 text-[#1D7044]" />
         <b className="text-[15px] text-noche">{leyendo ? "Leyendo el archivo…" : "Arrastren el Excel aquí o hagan clic para elegirlo"}</b>
-        <span className="text-[13px] text-gris">Archivo .xlsx de máximo 2 MB</span>
+        <span className="text-[13px] text-gris">Archivo .xlsx o .csv de máximo 2 MB</span>
       </button>
       <input
         ref={entrada}
         type="file"
-        accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         className="sr-only"
         tabIndex={-1}
         onChange={(e) => {
@@ -130,8 +123,8 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
       />
 
       {error && (
-        <p role="alert" className="m-0 mt-3 flex items-center gap-2 text-[14px] font-semibold text-coral">
-          <FontAwesomeIcon icon={faTriangleExclamation} />
+        <p role="alert" className="m-0 mt-3 flex items-center gap-2 text-[14px] font-semibold text-error">
+          <Icono icono={iAlerta} />
           {error}
         </p>
       )}
@@ -139,7 +132,7 @@ function ImportarExcel({ alUsar }: { alUsar: (lista: Computador[]) => void }) {
       {vista && (
         <div className="mt-4 rounded-2xl bg-perla p-4">
           <p className="m-0 text-[14px] font-semibold text-noche">
-            {vista.archivo}: {vista.computadores.length} computadores y {vista.computadores.length * 2} puestos.
+            {vista.archivo}: {vista.computadores.length === 1 ? "1 computador" : `${vista.computadores.length} computadores`} con sus parejas.
           </p>
           {vista.avisos.map((aviso) => (
             <p key={aviso} className="m-0 mt-1 text-[13px] text-[#7A5A0D]">
@@ -232,7 +225,7 @@ function EditorComputadores({ clase, inicial, editada, onGuardar, onRestaurar }:
         </h2>
         {editada && (
           <button type="button" onClick={onRestaurar} className="inline-flex items-center gap-2 text-[13px] font-semibold text-gris hover:text-noche">
-            <FontAwesomeIcon icon={faRotateLeft} className="size-3" />
+            <Icono icono={iDeshacer} className="size-3" />
             Volver al listado original
           </button>
         )}
@@ -263,7 +256,7 @@ function EditorComputadores({ clase, inicial, editada, onGuardar, onRestaurar }:
       )}
 
       {!valido && (
-        <p role="alert" className="m-0 mt-3 text-[13px] font-semibold text-coral">
+        <p role="alert" className="m-0 mt-3 text-[13px] font-semibold text-error">
           {repetidos.size > 0
             ? "Hay una estudiante en dos puestos a la vez. Revisen los nombres marcados en rojo."
             : "Falta escribir algún nombre. Cada computador lleva dos estudiantes."}
@@ -322,12 +315,12 @@ function EditorComputadores({ clase, inicial, editada, onGuardar, onRestaurar }:
           }}
           className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-morado-2"
         >
-          <FontAwesomeIcon icon={faPlus} className="size-3" />
+          <Icono icono={iMas} className="size-3" />
           Agregar computador
         </button>
         {guardado && (
           <p role="status" className="m-0 inline-flex items-center gap-2 text-[14px] font-semibold text-[#3F6B00]">
-            <FontAwesomeIcon icon={faCircleCheck} />
+            <Icono icono={iListo} />
             Guardado. Las parejas ya ven su computador al entrar.
           </p>
         )}

@@ -1,7 +1,7 @@
 import type { Computador } from "./types";
 
 /*
- * Lee el listado de estudiantes de un Excel (.xlsx) y lo convierte en parejas por computador.
+ * Lee el listado de estudiantes de un Excel (.xlsx o .csv) y lo convierte en parejas por computador.
  * Acepta dos formas:
  *  1. Columnas «Computador», «Estudiante 1», «Estudiante 2» (los nombres de columna pueden variar).
  *  2. Una sola columna de nombres: se arman parejas en orden (1 y 2 en el computador 1, 3 y 4 en el 2…).
@@ -87,6 +87,35 @@ export function listadoDesdeFilas(filas: unknown[][]): ResultadoListado {
   if (filas.length > MAX_FILAS + 1) avisos.push(`Solo se leyeron las primeras ${MAX_FILAS} filas.`);
   if (computadores.length === 0) avisos.push("No encontramos nombres en el archivo. Revisen que la primera hoja tenga el listado.");
   return { computadores, avisos };
+}
+
+/** Filas de un archivo .csv guardado por Excel: con tildes, separado por punto y coma o por coma. */
+export function filasDeCsv(datos: ArrayBuffer): string[][] {
+  let contenido: string;
+  try {
+    contenido = new TextDecoder("utf-8", { fatal: true }).decode(datos);
+  } catch {
+    contenido = new TextDecoder("windows-1252").decode(datos);
+  }
+  const primera = contenido.split(/\r?\n/, 1)[0];
+  const separador = primera.includes(";") ? ";" : primera.includes("\t") ? "\t" : ",";
+  const filas: string[][] = [[""]];
+  let entreComillas = false;
+  for (let i = 0; i < contenido.length; i += 1) {
+    const c = contenido[i];
+    const fila = filas[filas.length - 1];
+    if (entreComillas) {
+      if (c !== '"') fila[fila.length - 1] += c;
+      else if (contenido[i + 1] === '"') {
+        fila[fila.length - 1] += c;
+        i += 1;
+      } else entreComillas = false;
+    } else if (c === '"') entreComillas = true;
+    else if (c === separador) fila.push("");
+    else if (c === "\n") filas.push([""]);
+    else if (c !== "\r") fila[fila.length - 1] += c;
+  }
+  return filas;
 }
 
 /** Plantilla en CSV que Excel abre directamente. */

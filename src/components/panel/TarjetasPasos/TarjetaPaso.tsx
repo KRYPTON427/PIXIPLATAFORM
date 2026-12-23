@@ -1,5 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { iCheck, Icono } from "@/components/ui/Icono";
 import Image from "next/image";
 import Link from "next/link";
 import { MASCOTAS } from "@/components/retos/mascotas";
@@ -39,7 +38,7 @@ export function TarjetaPaso({ paso, estado, href }: TarjetaPasoProps) {
       </span>
       <b>{paso.titulo}</b>
       <small>
-        {estado === "listo" && <FontAwesomeIcon icon={faCheck} />}
+        {estado === "listo" && <Icono icono={iCheck} />}
         {ETIQUETA[estado]}
       </small>
     </Link>

@@ -17,7 +17,7 @@ export function LateralDocente({ docente, clases }: LateralDocenteProps) {
     <aside className={styles.lateral} aria-label="Panel docente">
       <div className={styles.latTop}>
         <BotonPlegar className={styles.circulo} />
-        <h1>Panel docente</h1>
+        <p className={styles.nombre}>Panel docente</p>
       </div>
 
       <NombreDocente docente={docente} className={styles.sesion} />

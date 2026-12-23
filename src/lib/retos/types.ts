@@ -111,34 +111,7 @@ export interface Carpeta {
   cantidad: number;
 }
 
-export interface ResumenProgreso {
-  completados: number;
-  total: number;
-  insignias: number;
-}
-
-export interface Estudiante {
-  nombre: string;
-  clase: string;
-}
-
 /* Espacio del docente */
-
-export interface EstudianteClase {
-  id: string;
-  nombre: string;
-  retoActual: string;
-  pasoActual: number;
-  estado: EstadoReto;
-  retosCompletados: number;
-  ultimoAcceso: string;
-}
-
-export interface AvanceReto {
-  reto: string;
-  listos: number;
-  enCurso: number;
-}
 
 /** Computador de la sala con la pareja que el docente le asignó. */
 export interface Computador {
@@ -150,8 +123,6 @@ export interface Clase {
   codigo: string;
   nombre: string;
   grado: string;
-  estudiantes: EstudianteClase[];
-  avancePorReto: AvanceReto[];
   /** Lista de computadores con sus parejas, para que las estudiantes se reconozcan al entrar. */
   computadores: Computador[];
   /** Ayudas que el docente da por reto; al agotarse, un examen de dos preguntas devuelve una. */

@@ -1,5 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { iAtras, Icono, iFlecha } from "@/components/ui/Icono";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -55,7 +54,7 @@ async function ContenidoActividad({ params }: ActividadPageProps) {
         <nav className="mt-5 flex flex-wrap justify-between gap-3" aria-label="Otras actividades">
           {anterior ? (
             <Link href={`/retos/python/${anterior.id}`} className={enlace}>
-              <FontAwesomeIcon icon={faArrowLeft} className="size-3" />
+              <Icono icono={iAtras} className="size-3" />
               {anterior.titulo}
             </Link>
           ) : (
@@ -64,7 +63,7 @@ async function ContenidoActividad({ params }: ActividadPageProps) {
           {siguiente && (
             <Link href={`/retos/python/${siguiente.id}`} className={enlace}>
               {siguiente.titulo}
-              <FontAwesomeIcon icon={faArrowRight} className="size-3" />
+              <Icono icono={iFlecha} className="size-3" />
             </Link>
           )}
         </nav>

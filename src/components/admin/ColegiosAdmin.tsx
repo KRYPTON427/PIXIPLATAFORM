@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faSchool } from "@fortawesome/free-solid-svg-icons";
+import { iColegio, Icono, iMas } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { descargarCsv } from "@/lib/csv";
@@ -52,6 +51,9 @@ export function ColegiosAdmin() {
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-3">
+        <p className="rounded-2xl bg-lila-c px-4 py-3 text-[14px] text-noche">
+          <b>Datos de ejemplo.</b> Esta lista será real cuando se conecte la base de datos.
+        </p>
       <div className="flex flex-wrap items-center gap-2">
         <input
           value={buscar}
@@ -79,15 +81,15 @@ export function ColegiosAdmin() {
           <li key={c.id} className="rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(14,10,24,0.06)]">
             <div className="flex items-start gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lila-c text-morado-2">
-                <FontAwesomeIcon icon={faSchool} className="size-4" />
+                <Icono icono={iColegio} className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
                 <b className="block text-[15px] leading-tight text-noche">{c.nombre}</b>
-                <small className="text-[12.5px] text-gris">
+                <small className="text-[13px] text-gris">
                   {c.ciudad}. Vinculado desde el {fecha(c.desde)}.
                 </small>
               </span>
-              <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold", NOMBRE_ESTADO[c.estado].clase)}>
+              <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[13px] font-semibold", NOMBRE_ESTADO[c.estado].clase)}>
                 {NOMBRE_ESTADO[c.estado].texto}
               </span>
             </div>
@@ -142,7 +144,7 @@ export function ColegiosAdmin() {
           <input className={campo} value={ciudad} maxLength={40} onChange={(e) => setCiudad(e.target.value)} placeholder="Bogotá" />
         </label>
         <BotonPixi type="submit" tono="lima" className="h-11 w-full text-[14px]" disabled={!nombre.trim() || !ciudad.trim()}>
-          <FontAwesomeIcon icon={faPlus} className="size-3.5" />
+          <Icono icono={iMas} className="size-3.5" />
           Vincular colegio
         </BotonPixi>
         {aviso && (
@@ -150,7 +152,7 @@ export function ColegiosAdmin() {
             {aviso}
           </p>
         )}
-        <p className="m-0 text-[12.5px] text-gris">Los colegios nuevos empiezan en prueba. Pausar un colegio no borra sus datos.</p>
+        <p className="m-0 text-[13px] text-gris">Los colegios nuevos empiezan en prueba. Pausar un colegio no borra sus datos.</p>
       </form>
     </div>
   );

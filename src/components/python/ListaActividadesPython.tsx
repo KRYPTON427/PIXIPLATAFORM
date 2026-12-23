@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faCode } from "@fortawesome/free-solid-svg-icons";
+import { iCheck, iCodigo, Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { ACTIVIDADES_PYTHON } from "@/lib/python/actividades";
 import { usePerfil } from "@/lib/retos/estado-local";
@@ -24,7 +23,7 @@ export function ListaActividadesPython() {
           className="group flex items-center gap-4 rounded-3xl bg-noche p-5 text-white transition-transform hover:-translate-y-0.5"
         >
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lima text-noche">
-            <FontAwesomeIcon icon={faCode} className="size-5" />
+            <Icono icono={iCodigo} className="size-5" />
           </span>
           <span>
             <b className="block font-heading text-[19px] font-semibold">Espacio libre</b>
@@ -43,7 +42,7 @@ export function ListaActividadesPython() {
                 <i key={a.id} className={cn("h-2 rounded-full", hechas.includes(a.id) ? "bg-lima-o" : "bg-lila-c")} />
               ))}
             </div>
-            <p className="m-0 mt-2 text-[12.5px] text-gris">
+            <p className="m-0 mt-2 text-[13px] text-gris">
               Cada actividad resuelta por primera vez da 1 punto extra para el examen.
             </p>
             {siguiente && (
@@ -79,14 +78,14 @@ export function ListaActividadesPython() {
                         )}
                         aria-label={hecha ? "Resuelta" : undefined}
                       >
-                        {hecha ? <FontAwesomeIcon icon={faCheck} className="size-3.5" /> : "py"}
+                        {hecha ? <Icono icono={iCheck} className="size-3.5" /> : "py"}
                       </span>
                       <span className="min-w-0">
                         <b className="block text-[15px] text-noche">{actividad.titulo}</b>
                         <span className="text-[13px] text-gris">
                           {actividad.tema}
                           {actividad.libreria && (
-                            <code className="ml-2 rounded-full bg-noche px-2 py-0.5 font-mono text-[11px] text-lima">
+                            <code className="ml-2 rounded-full bg-noche px-2 py-0.5 font-mono text-[13px] text-lima">
                               {actividad.libreria}
                             </code>
                           )}

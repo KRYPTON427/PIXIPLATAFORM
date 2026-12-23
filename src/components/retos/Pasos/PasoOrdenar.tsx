@@ -8,6 +8,8 @@ import { MetaReto } from "@/components/retos/Meta/MetaReto";
 import { Reflexion } from "@/components/retos/Reflexion/Reflexion";
 import { bloque, entrada, menu, textoDeBloque } from "@/lib/retos/bloques";
 import { useEstadoReto } from "@/lib/retos/estado-local";
+import { conPasoHecho } from "@/lib/retos/progreso";
+import { sonar } from "@/lib/sonidos";
 import type { Bloque, Reto } from "@/lib/retos/types";
 import estilosBloques from "@/components/retos/Bloques/Bloques.module.css";
 
@@ -92,8 +94,9 @@ export function PasoOrdenar({ reto }: PasoOrdenarProps) {
       );
     const nuevosIntentos = intentos + 1;
     setResultado(correcto ? "exito" : "fallo");
+    sonar(correcto ? "acierto" : "error");
     actualizarReto((actual) => ({
-      ...actual,
+      ...(correcto ? conPasoHecho(actual, "ordenar") : actual),
       intentos: { ...actual.intentos, ordenar: nuevosIntentos },
       metas: correcto
         ? { ...actual.metas, ordenar: nuevosIntentos <= meta.intentosObjetivo ? "cumplida" : "pendiente" }

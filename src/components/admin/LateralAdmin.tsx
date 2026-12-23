@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight, faCircle } from "@fortawesome/free-solid-svg-icons";
+import { iChevronDerecha, Icono, iPunto } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -18,7 +17,7 @@ export function LateralAdmin() {
     <aside className={styles.lateral} aria-label="Administración">
       <div className={styles.latTop}>
         <BotonPlegar className={styles.circulo} />
-        <h1>Administración</h1>
+        <p className={styles.nombre}>Administración</p>
       </div>
       <p className={styles.sesion}>
         <b>Pixi Code</b>
@@ -27,9 +26,9 @@ export function LateralAdmin() {
       <nav aria-label="Secciones de administración">
         {SECCIONES_ADMIN.map((s) => (
           <Link key={s.id} href={s.href ?? "/admin"} className={styles.carp}>
-            <FontAwesomeIcon icon={s.icono} />
+            <Icono icono={s.icono} />
             {s.etiqueta}
-            <FontAwesomeIcon icon={faChevronRight} className={styles.chev} />
+            <Icono icono={iChevronDerecha} className={styles.chev} />
           </Link>
         ))}
       </nav>
@@ -37,7 +36,7 @@ export function LateralAdmin() {
       <Link href="/admin/mantenimiento" className={cn(styles.promo, styles.promoSinMascota)}>
         <h2>Estado de la plataforma</h2>
         <p className={cn(styles.promoFrase, "!mb-0 flex items-center gap-2")}>
-          <FontAwesomeIcon icon={faCircle} className={cn("size-2.5", mantenimiento.activo ? "text-[#FF8068]" : "text-lima")} />
+          <Icono icono={iPunto} className={cn("size-2.5", mantenimiento.activo ? "text-[#FF8068]" : "text-lima")} />
           {mantenimiento.activo ? "En mantenimiento" : "Funcionando normal"}
         </p>
       </Link>

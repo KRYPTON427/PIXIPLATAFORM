@@ -1,8 +1,8 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { useMovimientoReducido } from "@/lib/hooks/useMovimientoReducido";
+import { iAtras, Icono, iFlecha } from "@/components/ui/Icono";
+import { motion } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
 import { A11y, Autoplay, Keyboard, Navigation, Pagination } from "swiper/modules";
@@ -74,7 +74,7 @@ export function Testimonios() {
   const [anterior, setAnterior] = useState<HTMLButtonElement | null>(null);
   const [siguiente, setSiguiente] = useState<HTMLButtonElement | null>(null);
   const [puntos, setPuntos] = useState<HTMLDivElement | null>(null);
-  const sinMovimiento = useReducedMotion();
+  const sinMovimiento = useMovimientoReducido();
   const aparecer = (retardo: number) =>
     sinMovimiento
       ? {}
@@ -98,7 +98,7 @@ export function Testimonios() {
 
       <motion.div className={styles.carrusel} {...aparecer(0.2)}>
         <button ref={setAnterior} type="button" className={styles.flecha} aria-label="Opinión anterior">
-          <FontAwesomeIcon icon={faArrowLeft} />
+          <Icono icono={iAtras} />
         </button>
 
         {!(anterior && siguiente && puntos) && (
@@ -161,7 +161,7 @@ export function Testimonios() {
         )}
 
         <button ref={setSiguiente} type="button" className={styles.flecha} aria-label="Opinión siguiente">
-          <FontAwesomeIcon icon={faArrowRight} />
+          <Icono icono={iFlecha} />
         </button>
       </motion.div>
       <div ref={setPuntos} className={styles.puntos} />

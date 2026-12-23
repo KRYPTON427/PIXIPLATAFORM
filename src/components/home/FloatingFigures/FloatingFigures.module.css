@@ -94,12 +94,18 @@
 }
 
 @media (max-width: 860px) {
+  /* En el celular van en fila debajo del botón, sin tapar el título ni el texto */
   .figuras {
-    opacity: 0.35;
+    inset: auto 0 14px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
   }
 
   .fig {
-    width: 64px;
+    position: static;
+    flex: 0 1 56px;
+    width: 56px;
   }
 }
 

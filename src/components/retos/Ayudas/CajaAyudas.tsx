@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLightbulb } from "@fortawesome/free-solid-svg-icons";
+import { iBombillo, Icono } from "@/components/ui/Icono";
 import { useState } from "react";
 import { BotonPixi } from "@/components/retos/BotonPixi";
 import { useEstadoReto } from "@/lib/retos/estado-local";
@@ -74,8 +73,8 @@ export function CajaAyudas({
           id={`ayudas-${pasoId}`}
           className="m-0 inline-flex items-center gap-2 text-[15px] font-bold text-noche"
         >
-          <FontAwesomeIcon
-            icon={faLightbulb}
+          <Icono
+            icono={iBombillo}
             className="size-4 text-[#CF8B17]"
           />
           Caja de ayudas
@@ -214,7 +213,7 @@ export function CajaAyudas({
             {resultadoExamen === "fallido" && (
               <p
                 role="alert"
-                className="m-0 text-[14px] font-semibold text-coral"
+                className="m-0 text-[14px] font-semibold text-error"
               >
                 {MENSAJES.examenFallido}
               </p>

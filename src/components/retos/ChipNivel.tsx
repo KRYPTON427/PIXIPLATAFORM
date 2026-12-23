@@ -16,7 +16,7 @@ export function ChipNivel({ nivel, className }: { nivel: Nivel; className?: stri
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-bold whitespace-nowrap",
+        "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold whitespace-nowrap",
         TONOS[nivel],
         className,
       )}

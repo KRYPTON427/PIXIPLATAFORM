@@ -1,7 +1,6 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { Icono, iSalir } from "@/components/ui/Icono";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -135,7 +134,7 @@ export function PerfilDocente({ docente }: { docente: Docente }) {
               ))}
             </div>
 
-            <p className="mt-3 mb-0 text-[12px] text-gris">
+            <p className="mt-3 mb-0 text-[13px] text-gris">
               Los cambios se guardan solos. ¿Ayuda? <a href={`mailto:${config.correoSoporte}`} className="font-semibold text-morado-2 underline">{config.correoSoporte}</a>
             </p>
 
@@ -147,7 +146,7 @@ export function PerfilDocente({ docente }: { docente: Docente }) {
               }}
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border py-2.5 text-[14px] font-semibold text-noche transition-colors hover:bg-perla"
             >
-              <FontAwesomeIcon icon={faRightFromBracket} className="size-3.5" />
+              <Icono icono={iSalir} className="size-3.5" />
               Salir
             </button>
           </motion.div>

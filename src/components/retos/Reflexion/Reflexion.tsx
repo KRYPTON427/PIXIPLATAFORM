@@ -120,7 +120,7 @@ function FormularioReflexion({
         ) : (
           <div className="mt-2 grid gap-4 md:grid-cols-2">
             <div className="rounded-xl bg-white p-3">
-              <p className="m-0 text-[12px] font-bold text-gris">
+              <p className="m-0 text-[13px] font-bold text-gris">
                 Lo que escribiste
               </p>
               <ol className="mt-2 space-y-1.5">
@@ -146,13 +146,13 @@ function FormularioReflexion({
                   </li>
                 ))}
               </ol>
-              <p className="mt-2 mb-0 text-[12px] text-gris">
+              <p className="mt-2 mb-0 text-[13px] text-gris">
                 Marca las que sí estaban en tus bloques: {coinciden} de {instrucciones.length}.
               </p>
             </div>
             {bloques && bloques.length > 0 && (
               <div className="rounded-xl bg-white p-3">
-                <p className="m-0 text-[12px] font-bold text-gris">
+                <p className="m-0 text-[13px] font-bold text-gris">
                   Lo que armaste
                 </p>
                 <ol className="mt-2 space-y-1.5 text-[14px] text-noche">
